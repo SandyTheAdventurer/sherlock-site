@@ -19,10 +19,11 @@ The public face of **Holmes** (part of the **Sherlock** project): a 7.4M-paramet
 
 ## The page
 
-One page, built like a chat with Holmes, with panels that slide over it.
+One page: the case file on the left, the chat with Holmes on the right, and panels that slide over both.
 
 | Part | What it is | Content from |
 |---|---|---|
+| Case file | Side panel with New case, the saved cases (marked by how Holmes did), the four panels, and the research commit. Drag its edge to resize; click the edge, the fold button or press `[` to fold it to a spine. Width and fold are remembered per browser. On phones it is a drawer | `examples.json`, `site.json` |
 | Chat | Holmes introduces himself and replays a saved case. Visitors write facts and a question; Holmes solves it live through the API, with every lookup and step shown. Each reply reads as plain English by default (`holmes.english.plain_en`; site-side word fixes in `ENGLISH` in `api/holmes_api/solver.py`) and switches to your words, Holmes's words or the model's slot tokens | the API; saved cases in `examples.json` when the laptop is off |
 | Chips above the composer | every saved case, replayed exactly as solved (green: right and valid; red: a slip) | `sync/examples.toml` |
 | **About** panel (`#about`, key `A`) | the idea, how it works, two evidence charts | `site.json` |

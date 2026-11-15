@@ -32,10 +32,10 @@ const chapters = site.chapters.map((ch: any, i: number) => {
 
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 22px 0 6px; }
-  .filters button { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); padding: 6px 12px; font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .filters button { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); padding: 6px 12px; font: 500 .88rem var(--sans); cursor: pointer; }
   .filters button[aria-pressed="true"] { background: var(--yellow); color: #000; border-color: var(--yellow); }
   .chapter { margin-top: 28px; }
-  .chapter h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .chapter h3 { font-size: var(--t1); margin-bottom: 4px; }
   .cards { display: grid; gap: 8px; margin-top: 12px; }
   @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
   .nav { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 18px; }

@@ -7,7 +7,7 @@ const { id, title, code, wide = false } = Astro.props;
   <div class="scrim" data-close></div>
   <div class="sheet" tabindex="-1">
     <header class="bar">
-      <span class="code">{code}</span>
+      <kbd class="code" title={`Press ${code} to open`}>{code}</kbd>
       <h2 id={`ov-${id}-t`}>{title}</h2>
       <button type="button" class="x" data-close aria-label="Close">
         <kbd>esc</kbd><span aria-hidden="true">✕</span>
@@ -30,8 +30,8 @@ const { id, title, code, wide = false } = Astro.props;
   .wide .sheet { width: min(1080px, 100%); }
   .sheet::before { content: ""; position: absolute; left: -1px; top: 0; width: 4px; height: 120px; background: var(--yellow); }
   .bar { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: rgba(10, 11, 16, .6); }
-  .code { font: 600 .66rem/1 var(--mono); letter-spacing: .16em; color: var(--yellow); padding: 4px 6px; border: 1px solid var(--yellow-dim); }
-  .bar h2 { margin: 0; font-size: 1.4rem; flex: 1; }
+  .code { font: 500 .8rem/1 var(--mono); color: var(--yellow); padding: 4px 7px; border-color: var(--yellow-dim); }
+  .bar h2 { margin: 0; font-size: var(--t2); flex: 1; }
   .x { display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line-2); color: var(--ink-2); padding: 6px 10px; cursor: pointer; font-size: .9rem; }
   .x:hover { color: var(--red); border-color: var(--red); }
   .body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 48px; }

@@ -1,56 +1,86 @@
-/* A trace: Holmes's lines as terminal output, the store's replies as cyan data blocks, the answer as a stamp. */
-.tr { font-family: var(--mono); font-size: .8rem; line-height: 1.6; }
-.tr .who { font: 600 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+/* A trace as a deduction wire: one rail down Holmes's reasoning. Store lookups hang off it as cyan nodes with the
+   rules they returned (cyan is always the store); steps are numbered yellow nodes (they are a sequence); the verdict
+   stamp ends the wire in its own colour. Baker layers are monospace (the model's language); English is the body face. */
+.tr { font-family: var(--mono); font-size: .82rem; line-height: 1.6; --rail: 11px; --gut: 30px; }
+.tr .who { font: 600 .85rem/1.2 var(--sans); color: var(--ink-3); margin-bottom: 4px; }
 .tr .sw { color: var(--ink-3); }
-.tr .case { padding: 10px 12px; border-left: 2px solid var(--yellow); background: var(--yellow-soft); margin-bottom: 12px; }
+
+.tr .case { padding: 10px 14px; border-left: 2px solid var(--yellow); background: var(--yellow-soft); margin-bottom: 14px; }
 .tr .case .who { color: var(--yellow); }
 .tr .case ol { list-style: none; margin: 0; padding: 0; }
 .tr .case li { overflow-wrap: anywhere; }
 .tr .case li.question { color: var(--yellow); font-weight: 600; margin-top: 2px; }
-.tr .lines { display: flex; flex-direction: column; gap: 9px; }
-.tr .b { overflow-wrap: anywhere; }
+
+/* the rail */
+.tr .lines { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: var(--gut); }
+.tr .lines:not(:empty)::before {
+  content: ""; position: absolute; left: var(--rail); top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(var(--line-2), var(--line-2) calc(100% - 24px), transparent);
+}
+.tr .b { position: relative; overflow-wrap: anywhere; }
 .tr .b.fresh { animation: tr-in .3s ease both; }
-@keyframes tr-in { from { opacity: 0; transform: translateX(-6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
-.tr .ask .q::before { content: "> "; color: var(--yellow); }
+@keyframes tr-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* a lookup: a cyan node on the rail, the question beside it, the store's rules branching off */
+.tr .ask::before {
+  content: ""; position: absolute; left: calc(var(--rail) + 1px - var(--gut) - 5px); top: 6px; width: 10px; height: 10px;
+  background: var(--bg-2); border: 2px solid var(--cyan); transform: rotate(45deg);
+}
+.tr .ask .who { color: var(--ink-2); }
 .tr .ask .q .verb { color: var(--ink-3); }
-.tr .ask .q b { color: var(--ink); font-weight: 600; }
-.tr .store { margin: 6px 0 0 14px; padding: 7px 12px; border-left: 2px solid var(--cyan); background: var(--cyan-soft); }
-.tr .store .who.s { color: var(--cyan); }
+.tr .ask .q b { color: var(--ink); font-weight: 500; }
+.tr .store { position: relative; margin: 6px 0 0; padding: 7px 12px; border-left: 2px solid var(--cyan); background: var(--cyan-soft); }
+.tr .store .who.s { color: var(--cyan); font-weight: 500; }
 .tr .store ul { margin: 0; padding: 0; list-style: none; }
 .tr .store li { color: var(--ink-2); }
 .tr .store li.extra { display: none; }
 .tr .store.open li.extra { display: list-item; }
 .tr .store li.none { color: var(--ink-3); font-style: italic; }
-.tr .more { margin-top: 3px; background: none; border: 0; color: var(--cyan); font: 600 .7rem var(--mono); cursor: pointer; padding: 2px 0; letter-spacing: .06em; }
-.tr .step { display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--ink); }
-.tr .step .no { flex: none; min-width: 22px; height: 18px; display: grid; place-items: center; background: var(--yellow); color: #000; font-size: .64rem; font-weight: 700; clip-path: var(--chamfer-sm); }
-.tr .answer { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-.tr .answer .who { margin: 0; }
-.tr .stamp {
-  font: 700 1.05rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; padding: 7px 14px 6px;
-  border: 2px solid currentColor; color: var(--red); transform: rotate(-2deg); text-shadow: 0 0 12px rgba(255, 0, 60, .5);
+.tr .more { margin-top: 3px; background: none; border: 0; color: var(--cyan); font: 500 .8rem var(--sans); cursor: pointer; padding: 2px 0; }
+.tr .more:hover { text-decoration: underline; }
+
+/* a step: the number sits on the rail, the line beside it */
+.tr .step { padding: 6px 10px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--ink); }
+.tr .step .no {
+  position: absolute; left: calc(var(--rail) + 1px - var(--gut) - 11px); top: 5px; width: 22px; height: 20px;
+  display: grid; place-items: center; background: var(--yellow); color: #000;
+  font: 700 .72rem/1 var(--sans); font-variant-numeric: tabular-nums; clip-path: var(--chamfer-sm);
 }
-.tr .stamp.true { color: var(--mint); text-shadow: 0 0 12px rgba(0, 255, 159, .4); }
-.tr .stamp.unknown { color: var(--ink-2); text-shadow: none; }
-.tr .verdict { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--sans); font-size: .84rem; }
+
+/* the verdict: the wire ends in its colour */
+.tr .answer { display: flex; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; --v: var(--red); }
+.tr .answer.true { --v: var(--mint); }
+.tr .answer.unknown { --v: var(--ink-2); }
+.tr .answer::before {
+  content: ""; position: absolute; left: calc(var(--rail) + 1px - var(--gut) - 7px); top: 13px; width: 14px; height: 14px;
+  background: var(--v); box-shadow: 0 0 10px var(--v);
+}
+.tr .answer .who { margin: 0; color: var(--ink-2); }
+.tr .stamp {
+  font: 700 1.05rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 7px 14px 6px;
+  border: 2px solid currentColor; color: var(--v); transform: rotate(-2deg); text-shadow: 0 0 12px var(--v);
+}
+.tr .answer.unknown .stamp { text-shadow: none; }
+.tr .answer .said { color: var(--ink); font: 500 .98rem var(--sans); }
+
+.tr .other { color: var(--ink-2); }
+
+.tr .verdict { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--sans); font-size: .88rem; }
 .tr .verdict .v-text { color: var(--ink-2); flex-basis: 100%; }
 .tr .verdict .v-text b { color: var(--ink); }
-.tr .verdict details { flex-basis: 100%; font-size: .78rem; color: var(--ink-2); }
+.tr .verdict details { flex-basis: 100%; font-size: .82rem; color: var(--ink-2); }
+.tr .verdict code { font-size: .78rem; }
 .tr .thinking { display: flex; gap: 5px; padding: 8px 2px; }
 .tr .thinking i { width: 8px; height: 3px; background: var(--yellow); animation: tr-dot 1s infinite steps(2); }
 .tr .thinking i:nth-child(2) { animation-delay: .2s; } .tr .thinking i:nth-child(3) { animation-delay: .4s; }
 @keyframes tr-dot { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
 
-.layers { display: inline-flex; border: 1px solid var(--line-2); flex-wrap: wrap; }
-.layers button {
-  border: 0; background: none; padding: 5px 10px; font: 600 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink-3); cursor: pointer;
-}
-.layers button:hover { color: var(--ink); }
-.layers button[aria-pressed="true"] { background: var(--cyan); color: #000; }
+/* English: sentences, so the body face and a little more room */
+.tr[data-layer="english"] { font-family: var(--sans); font-size: .95rem; line-height: 1.5; }
+.tr[data-layer="english"] .case li.question { font-weight: 600; }
 
-/* English: sentences, so the body face and a little more room; the answer says itself beside the stamp */
-.tr[data-layer="english"] { font-family: var(--sans); font-size: .9rem; line-height: 1.5; }
-.tr[data-layer="english"] .who, .tr[data-layer="english"] .more, .tr[data-layer="english"] .step .no { font-family: var(--mono); }
-.tr .answer { flex-wrap: wrap; }
-.tr .answer .said { color: var(--ink); font: 500 .95rem var(--sans); }
+/* view switch */
+.layers { display: inline-flex; border: 1px solid var(--line-2); flex-wrap: wrap; }
+.layers button { border: 0; background: none; padding: 6px 11px; font: 500 .82rem/1 var(--sans); color: var(--ink-3); cursor: pointer; }
+.layers button:hover { color: var(--ink); }
+.layers button[aria-pressed="true"] { background: var(--yellow); color: #000; }

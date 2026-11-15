@@ -36,31 +36,31 @@ blurb = "ProofWriter, relational and multi-variable rules, self-improvement and 
 [[chapter]]
 from = 17
 id = "step-1"
-title = "Step 1 · Open language"
+title = "Step 1: Open language"
 blurb = "Names Holmes has never seen. The fix that worked: translate every case onto his own words."
 
 [[chapter]]
 from = 28
 id = "step-2"
-title = "Step 2 · Knowledge stores"
+title = "Step 2: Knowledge stores"
 blurb = "Shared shelves of rules he looks up. A held-out shelf and edited rules test that knowledge stays outside the weights."
 
 [[chapter]]
 from = 30
 id = "step-3"
-title = "Step 3 · English"
+title = "Step 3: English"
 blurb = "A from-scratch translator from English into Baker, Holmes's language. Five runs, five honest fails."
 
 [[chapter]]
 from = 36
 id = "step-3b"
-title = "Step 3b · Abduction"
+title = "Step 3b: Abduction"
 blurb = "The most likely explanation, with an exact probability. Six levels, a scratchstore for arithmetic, and finding hidden facts."
 
 [[chapter]]
 from = 52
 id = "general"
-title = "Release 1 · General knowledge"
+title = "Release 1: General knowledge"
 blurb = "Widening Baker and the stores towards textbooks, Wikipedia and an open-book MMLU-Pro final test."
 
 # Roadmap status (and, where idea.md's wording needs its context, `name`, `what` or `bar`), keyed by the step number in idea.md §0's table. status: done | passed | rerouted | active | next | planned

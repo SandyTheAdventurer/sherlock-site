@@ -47,13 +47,13 @@ function blockHtml(b: Block, layer: Layer, stepNo: number): string {
     const more = b.got.length - SHOWN;
     const gots = b.got.map((g, i) =>
       `<li${i >= SHOWN ? ' class="extra"' : ""}>${show(g, layer, "got")}</li>`).join("");
-    const none = b.got.length === 0 ? '<li class="none">no answer</li>' : "";
+    const none = b.got.length === 0 ? '<li class="none">nothing on this</li>' : "";
     return `<div class="b ask">
       <div class="who">Holmes asks</div>
       <div class="q">${layer === "english" ? "" : '<span class="verb">ask rules</span> '}<b>${show(b.ask, layer, layer === "slots" ? null : "ask")}</b></div>
-      <div class="store"><div class="who s">Store · ${b.got.length} rule${b.got.length === 1 ? "" : "s"}</div>
+      <div class="store"><div class="who s">The store returns ${b.got.length || "no"} rule${b.got.length === 1 ? "" : "s"}</div>
         <ul>${gots}${none}</ul>
-        ${more > 0 ? `<button type="button" class="more" aria-expanded="false">+ ${more} more</button>` : ""}
+        ${more > 0 ? `<button type="button" class="more" aria-expanded="false">Show ${more} more</button>` : ""}
       </div></div>`;
   }
   if (b.type === "step")
@@ -61,7 +61,7 @@ function blockHtml(b: Block, layer: Layer, stepNo: number): string {
   if (b.type === "answer") {
     const a = b.line.words.replace(/^answer\s*:?\s*/, "").replace(/\s\.$/, "");
     const said = layer === "english" && b.line.english ? `<span class="said">${esc(b.line.english)}</span>` : "";
-    return `<div class="b answer"><span class="who">Answer</span><span class="stamp ${esc(a)}">${esc(a)}</span>${said}</div>`;
+    return `<div class="b answer ${esc(a)}"><span class="who">Answer</span><span class="stamp ${esc(a)}">${esc(a)}</span>${said}</div>`;
   }
   return `<div class="b other">${show(b.line, layer)}</div>`;
 }
@@ -72,7 +72,7 @@ export function verdictHtml(sol: Solution): string {
   return `<div class="verdict">
     <span class="chip ${right ? "pass" : "fail"}">${right ? "✓ right" : "✗ wrong"}</span>
     <span class="chip ${sol.valid ? "pass" : "fail"}">${sol.valid ? "✓ every line checks" : "✗ trace has errors"}</span>
-    <span class="v-text">Holmes said <b>${esc(said)}</b>; the referee derives <b>${esc(sol.truth)}</b>${sol.ms ? ` · ${sol.ms} ms` : ""}</span>
+    <span class="v-text">Holmes said <b>${esc(said)}</b>; the referee derives <b>${esc(sol.truth)}</b>${sol.ms ? `, in ${sol.ms} ms` : ""}</span>
     ${!sol.valid && sol.errors.length ? `<details><summary>What the checker flagged</summary><ul>${sol.errors.map((e) => `<li><code>${esc(e)}</code></li>`).join("")}</ul></details>` : ""}
   </div>`;
 }
@@ -106,7 +106,7 @@ export function renderTrace(root: HTMLElement, sol: Solution, opts: { layer?: La
     const store = btn.closest(".store")!;
     const open = store.classList.toggle("open");
     btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "show fewer" : `+ ${store.querySelectorAll(".extra").length} more`;
+    btn.textContent = open ? "Show fewer" : `Show ${store.querySelectorAll(".extra").length} more`;
   });
 
   let shown = animate ? 0 : bl.length;

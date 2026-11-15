@@ -15,11 +15,11 @@ const v = VERDICT[c.verdict as Verdict];
 </a>
 
 <style>
-  .cc { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--line-2); clip-path: var(--chamfer-sm); min-width: 0; transition: border-color .12s ease, background .12s ease; }
+  .cc { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--line-2); min-width: 0; transition: border-color .12s ease, background .12s ease; }
   .cc.pass { border-left-color: var(--mint); } .cc.fail { border-left-color: var(--red); } .cc.mixed { border-left-color: var(--yellow); }
   .cc:hover { background: var(--panel); border-color: var(--line-2); color: var(--ink); }
   .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .no { font: 700 .78rem/1 var(--mono); color: var(--ink-3); }
-  h3 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; letter-spacing: .03em; }
-  p { font-size: .84rem; color: var(--ink-2); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .no { font: 600 var(--t-1)/1 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 0; overflow-wrap: anywhere; }
+  p { font-size: .88rem; color: var(--ink-2); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 </style>

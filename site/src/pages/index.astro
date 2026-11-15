@@ -9,78 +9,116 @@ import "../styles/trace.css";
 import examples from "../data/examples.json";
 import { API, site, paramsShort } from "../lib";
 
-const menu = [
-  { id: "about", label: "About", key: "A" },
-  { id: "roadmap", label: "Roadmap", key: "R" },
-  { id: "casebook", label: "Casebook", key: "C" },
-  { id: "store", label: "Store", key: "S" },
+const pages = [
+  { id: "about", label: "About", key: "A", hint: "What Holmes is and how he works" },
+  { id: "roadmap", label: "Roadmap", key: "R", hint: "The steps to release 1 and the bar for each" },
+  { id: "casebook", label: "Casebook", key: "C", hint: `All ${site.cases.length} experiments, failures included` },
+  { id: "store", label: "Store", key: "S", hint: "Every rule Holmes can look up" },
 ];
 // The opening demo: the first case marked for the hero that the current model solved with every line valid.
 const demo = examples.findIndex((e: any) => e.hero && e.answer === e.truth && e.valid);
 const caseIndex = site.cases.map((c) => ({ n: c.n, title: c.title }));
+const ok = (e: any) => e.answer === e.truth && e.valid;
 ---
 <Base>
-  <div class="app">
-    <header class="hud">
-      <a class="brand" href="#" aria-label={`${site.model_name} home`}>
-        <span class="mark" aria-hidden="true"></span>
-        <span class="glitch on" data-text={site.model_name}>{site.model_name}</span>
-        <small>// {site.project_name}</small>
-      </a>
-      <div class="uplink" id="uplink" data-api={API} data-state="wait">
-        <i aria-hidden="true"></i><span>Linking…</span>
+  <div class="app" data-fold="0">
+    <!-- The case file: saved cases on top, the project below. Folds to a spine; its edge is the handle. -->
+    <aside class="side" id="side" aria-label="Case file">
+      <div class="head">
+        <a class="brand" href="#" aria-label={`${site.model_name}, part of ${site.project_name}`}>
+          <span class="mark" aria-hidden="true"></span>
+          <span class="lbl"><b>{site.model_name}</b><small>part of {site.project_name}</small></span>
+        </a>
+        <button type="button" class="fold" id="fold" aria-controls="side" aria-expanded="true" title="Fold the panel  [">
+          <span aria-hidden="true">‹</span><span class="sr">Fold the panel</span>
+        </button>
       </div>
-      <nav class="menu" aria-label="Panels">
-        {menu.map((m) => <a href={`#${m.id}`} data-open={m.id}><kbd>{m.key}</kbd>{m.label}</a>)}
-      </nav>
-    </header>
 
-    <main class="feed" id="feed" aria-live="polite">
-      <div class="msg holmes intro">
-        <div class="who"><span class="av" aria-hidden="true">H</span>Holmes <em>// {paramsShort} params · trained from scratch</em></div>
-        <div class="bubble">
-          <p class="hello">I reason. I don't remember.</p>
-          <p>
-            I'm a small model that learned to reason from generated cases, with no pretraining and no web text.
-            I keep no facts in my weights: when I need a rule, I ask my store. Every line I write is checked by a referee.
-          </p>
-          <p>Give me some facts and a yes-or-no question, and I'll show you every step.</p>
-          <div class="intro-actions">
-            <a class="btn ghost" href="#about" data-open="about">What is this?</a>
-            <a class="btn ghost cyan" href="#roadmap" data-open="roadmap">Where it's going</a>
-            <a class="btn ghost cyan" href="#casebook" data-open="casebook">{site.cases.length} experiments</a>
+      <button type="button" class="new" id="new-case" title="Clear the conversation and start a new case">
+        <span class="ic" aria-hidden="true">+</span><span class="lbl">New case</span>
+      </button>
+
+      <nav class="group cases" aria-labelledby="saved-h">
+        <h2 class="gh lbl" id="saved-h">Saved cases</h2>
+        <ul>
+          {examples.map((e: any, i: number) => (
+            <li>
+              <button type="button" class="row" data-example={i} title={`${e.title}: ${ok(e) ? "solved, every line checks" : "Holmes slipped"}`}>
+                <span class={`mk ${ok(e) ? "ok" : "slip"}`} aria-hidden="true">{ok(e) ? "✓" : "✗"}</span>
+                <span class="lbl">{e.title}{!ok(e) && <small>{e.answer !== e.truth ? "wrong answer" : "right answer, a step fails the check"}</small>}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="group pages" aria-labelledby="proj-h">
+        <h2 class="gh lbl" id="proj-h">The project</h2>
+        <ul>
+          {pages.map((p) => (
+            <li><a class="row" href={`#${p.id}`} data-open={p.id} title={p.hint}><kbd>{p.key}</kbd><span class="lbl">{p.label}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <p class="foot lbl">Research log at commit <code>{site.research_commit}</code>, synced {site.synced}.</p>
+
+    </aside>
+    <!-- outside the panel, which clips its overflow; placed on the panel's edge from --side -->
+    <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-controls="side" tabindex="0"
+      aria-valuemin="220" aria-valuemax="440" aria-valuenow="280"
+      aria-label="Panel edge: drag or use the arrow keys to resize, click or press Enter to fold"></div>
+    <div class="side-scrim" id="side-scrim" hidden></div>
+
+    <section class="chat" aria-label="Conversation with Holmes">
+      <header class="bar">
+        <button type="button" class="open-side" id="open-side" aria-controls="side" aria-expanded="false">
+          <span aria-hidden="true">☰</span><span class="sr">Open the case file</span>
+        </button>
+        <span class="bar-name">{site.model_name}</span>
+        <div class="uplink" id="uplink" data-api={API} data-state="wait">
+          <i aria-hidden="true"></i><span>Connecting…</span>
+        </div>
+      </header>
+
+      <main class="feed" id="feed" aria-live="polite">
+        <div class="msg holmes intro">
+          <div class="who"><span class="av" aria-hidden="true">H</span>Holmes <em>{paramsShort} parameters, trained from scratch</em></div>
+          <div class="bubble">
+            <p class="hello">I reason. I don't remember.</p>
+            <p>
+              I'm a small model that learned to reason from generated cases, with no pretraining and no web text.
+              I keep no facts in my weights: when I need a rule, I ask my store. Every line I write is checked by a referee.
+            </p>
+            <p>
+              Give me some facts and a yes-or-no question, and I'll show you every step. New here?
+              Read <a href="#about" data-open="about">what this is</a>, or replay a saved case from the case file.
+            </p>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
 
-    <footer class="dock">
-      <div class="chips" role="list" aria-label="Saved cases">
-        {examples.map((e: any, i: number) => (
-          <button type="button" role="listitem" class="chip-btn" data-example={i} title={e.blurb}>
-            <span class={e.answer === e.truth && e.valid ? "ok" : "slip"} aria-hidden="true"></span>{e.title}
-          </button>
-        ))}
-      </div>
-      <form class="composer" id="composer" autocomplete="off">
-        <label class="sr" for="input">Your case</label>
-        <textarea id="input" rows="3" spellcheck="false" placeholder={"rex is-dog\nrex not barks\nis rex breathes-air ?"}></textarea>
-        <div class="side">
-          <button class="btn send" type="submit" id="send">Solve <span aria-hidden="true">▸</span></button>
-          <span class="hint"><kbd>ctrl</kbd>+<kbd>↵</kbd></span>
-        </div>
-      </form>
-      <p class="fine">
-        One fact per line, last line the question. Words are lowercase-with-hyphens; properties come from the <a href="#store" data-open="store">store</a>.
-        Add your own rules too: <code>if x is-dragon then x breathes-fire</code>.
-      </p>
-    </footer>
+      <footer class="dock">
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="sr" for="input">Your case</label>
+          <textarea id="input" rows="3" spellcheck="false" placeholder={"rex is-dog\nrex not barks\nis rex breathes-air ?"}></textarea>
+          <div class="side-btns">
+            <button class="btn send" type="submit" id="send">Solve <span aria-hidden="true">▸</span></button>
+            <span class="hint"><kbd>ctrl</kbd>+<kbd>↵</kbd></span>
+          </div>
+        </form>
+        <p class="fine">
+          One fact per line, the question last. Words are lowercase-with-hyphens; properties come from the <a href="#store" data-open="store">store</a>.
+          Add your own rules too: <code>if x is-dragon then x breathes-fire</code>.
+        </p>
+      </footer>
+    </section>
   </div>
 
-  <Overlay id="about" title="About Holmes" code="01"><AboutPanel /></Overlay>
-  <Overlay id="roadmap" title="Roadmap · Release 1" code="02"><RoadmapPanel /></Overlay>
-  <Overlay id="casebook" title="Casebook" code="03" wide><CasebookPanel /></Overlay>
-  <Overlay id="store" title="Knowledge store" code="04"><StorePanel /></Overlay>
+  <Overlay id="about" title="About Holmes" code="A"><AboutPanel /></Overlay>
+  <Overlay id="roadmap" title="Roadmap to release 1" code="R"><RoadmapPanel /></Overlay>
+  <Overlay id="casebook" title="Casebook" code="C" wide><CasebookPanel /></Overlay>
+  <Overlay id="store" title="Knowledge store" code="S"><StorePanel /></Overlay>
 
   <script type="application/json" id="examples-data" set:html={JSON.stringify(examples)}></script>
   <script type="application/json" id="cases-data" set:html={JSON.stringify(caseIndex)}></script>
@@ -92,66 +130,149 @@ const caseIndex = site.cases.map((c) => ({ n: c.n, title: c.title }));
 </script>
 
 <style>
-  .app { position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100dvh; max-width: 1040px; margin: 0 auto; }
-  .hud { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-  .brand .glitch { font: 700 1.55rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; }
-  .brand small { font: 500 .64rem var(--mono); letter-spacing: .16em; color: var(--ink-3); text-transform: uppercase; }
-  .mark { width: 16px; height: 16px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); box-shadow: 0 0 12px var(--yellow); }
-  .uplink { display: inline-flex; align-items: center; gap: 8px; font: 600 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 6px 10px; border: 1px solid var(--line); }
+  /* ---------- frame: the case file beside the chat ---------- */
+  .app {
+    --side: 280px; --spine: 56px;
+    position: relative; z-index: 1; height: 100dvh; display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr); transition: grid-template-columns .2s ease;
+  }
+  .app[data-fold="1"] { grid-template-columns: var(--spine) minmax(0, 1fr); }
+  :global(.app.resizing) { transition: none; user-select: none; cursor: col-resize; }
+
+  /* ---------- the case file ---------- */
+  .side {
+    position: relative; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 12px 12px;
+    background: var(--bg-2); border-right: 1px solid var(--line); overflow: hidden;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-width: 0; }
+  .brand b { display: block; font: 600 var(--t1)/1 var(--display); }
+  .brand small { display: block; font: 400 var(--t-1)/1.3 var(--sans); color: var(--ink-3); }
+  .mark { flex: none; width: 16px; height: 16px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); box-shadow: 0 0 12px var(--yellow); }
+  .fold, .open-side {
+    flex: none; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer;
+    background: none; border: 1px solid var(--line-2); color: var(--ink-2); font: 500 1.1rem/1 var(--sans);
+  }
+  .fold:hover, .open-side:hover { color: var(--yellow); border-color: var(--yellow-dim); }
+
+  .new {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 2px 0 10px; cursor: pointer;
+    background: var(--yellow); color: #000; border: 0; font: 600 .95rem/1 var(--display); clip-path: var(--chamfer-sm);
+  }
+  .new:hover { filter: brightness(1.1); }
+  .new .ic { width: 16px; text-align: center; font-size: 1.15rem; line-height: 1; }
+
+  .group { min-height: 0; }
+  .cases { flex: 1 1 auto; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  .pages { flex: none; border-top: 1px solid var(--line); padding-top: 10px; }
+  .gh { font: 600 var(--t-1)/1 var(--sans); color: var(--ink-3); margin: 6px 10px 8px; }
+  .group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+  .row {
+    width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 10px; text-align: left; cursor: pointer;
+    background: none; border: 0; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none;
+    font: 500 .92rem/1.25 var(--sans);
+  }
+  .row:hover { background: rgba(255, 255, 255, .04); color: var(--ink); }
+  .row[aria-current="true"] { color: var(--yellow); border-left-color: var(--yellow); background: var(--yellow-soft); }
+  .row .lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row small { display: block; font-size: .76rem; color: var(--ink-3); }
+  .mk { flex: none; width: 20px; height: 20px; display: grid; place-items: center; font: 700 .7rem/1 var(--sans); }
+  .mk.ok { color: var(--mint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mint) 45%, transparent); }
+  .mk.slip { color: var(--red-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 45%, transparent); }
+  .row kbd { flex: none; width: 20px; text-align: center; padding: 1px 0; color: var(--ink-3); font-size: .7rem; }
+  .row:hover kbd { color: var(--yellow); border-color: var(--yellow-dim); }
+  .foot { margin: 8px 10px 0; font-size: .76rem; color: var(--ink-3); }
+  .foot code { font-size: .74rem; }
+
+  /* the edge: drag to resize, click to fold */
+  .grip {
+    position: absolute; top: 0; bottom: 0; left: calc(var(--side) - 5px); width: 10px; z-index: 5;
+    cursor: col-resize; touch-action: none; transition: left .2s ease;
+  }
+  .app[data-fold="1"] .grip { left: calc(var(--spine) - 5px); }
+  :global(.app.resizing) .grip { transition: none; }
+  .grip::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: transparent; transition: background .12s ease; }
+  .grip::after {
+    content: ""; position: absolute; left: 3px; top: 50%; width: 4px; height: 40px; margin-top: -20px;
+    background: var(--line-2); transition: background .12s ease, height .12s ease;
+  }
+  .grip:hover::before, .grip:focus-visible::before, :global(.app.resizing) .grip::before { background: var(--yellow-dim); }
+  .grip:hover::after, .grip:focus-visible::after, :global(.app.resizing) .grip::after { background: var(--yellow); height: 56px; margin-top: -28px; }
+  .grip:focus-visible { outline: none; }
+
+  /* folded: a spine with the mark, a plus, one verdict mark per saved case and the page keys */
+  .app[data-fold="1"] .side { padding: 14px 8px 12px; align-items: center; }
+  .app[data-fold="1"] .lbl { display: none; }
+  .app[data-fold="1"] .head { flex-direction: column; padding-bottom: 6px; }
+  .app[data-fold="1"] .fold span:first-child { transform: rotate(180deg); }
+  .app[data-fold="1"] .new { width: 36px; justify-content: center; padding: 9px 0; }
+  .app[data-fold="1"] .group { width: 100%; }
+  .app[data-fold="1"] .row { justify-content: center; padding: 6px 0; border-left: 0; }
+  .app[data-fold="1"] .pages { padding-top: 8px; }
+
+  /* ---------- the chat ---------- */
+  .chat { min-width: 0; display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; }
+  .chat { --col: 760px; --pad: max(16px, calc((100% - var(--col)) / 2)); }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 10px var(--pad); border-bottom: 1px solid var(--line); }
+  .open-side, .bar-name { display: none; }
+  .bar-name { font: 600 var(--t1)/1 var(--display); }
+  .uplink { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font: 500 var(--t-1)/1 var(--sans); color: var(--ink-3); padding: 6px 10px; border: 1px solid var(--line); }
   .uplink i { width: 7px; height: 7px; background: var(--ink-3); }
   .uplink[data-state="in"] { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 35%, var(--line)); }
   .uplink[data-state="in"] i { background: var(--mint); box-shadow: 0 0 8px var(--mint); animation: blink 2s steps(2) infinite; }
   .uplink[data-state="out"] { color: var(--yellow); }
   .uplink[data-state="out"] i { background: var(--yellow); }
   @keyframes blink { 50% { opacity: .35; } }
-  .menu { display: flex; gap: 2px; margin-left: auto; }
-  .menu a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; color: var(--ink-2); text-decoration: none; font: 700 .86rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; border: 1px solid transparent; }
-  .menu a:hover, .menu a[aria-current="true"] { color: var(--yellow); border-color: var(--yellow-dim); background: var(--yellow-soft); }
-  .menu kbd { font-size: .62rem; color: var(--ink-3); }
-  @media (max-width: 720px) {
-    .hud { gap: 8px 10px; }
-    .menu { order: 3; width: 100%; margin: 0; justify-content: space-between; }
-    .menu a { padding: 7px 6px; font-size: .78rem; }
-    .menu kbd { display: none; }
-    .uplink { margin-left: auto; }
-    .brand small { display: none; }
-  }
 
-  .feed { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 16px 10px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
+  .feed { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px var(--pad) 12px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
   :global(.msg) { max-width: 100%; display: flex; flex-direction: column; gap: 6px; animation: msg-in .3s ease both; }
   @keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  :global(.msg .who) { display: flex; align-items: center; gap: 8px; font: 700 .78rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); flex-wrap: wrap; }
-  :global(.msg .who em) { font: 500 .64rem var(--mono); letter-spacing: .1em; color: var(--ink-3); font-style: normal; text-transform: none; }
+  :global(.msg .who) { display: flex; align-items: center; gap: 8px; font: 600 .9rem/1 var(--display); color: var(--yellow); flex-wrap: wrap; }
+  :global(.msg .who em) { font: 400 var(--t-1) var(--sans); color: var(--ink-3); font-style: normal; }
   :global(.msg .av) { width: 22px; height: 22px; display: grid; place-items: center; background: var(--yellow); color: #000; font: 700 .8rem var(--display); clip-path: var(--chamfer-sm); }
   :global(.msg .bubble) { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-left: 2px solid var(--yellow); padding: 14px 16px; clip-path: var(--chamfer); min-width: 0; }
-  :global(.msg.you) { align-self: flex-end; max-width: min(560px, 92%); }
-  :global(.msg.you .who) { color: var(--cyan); justify-content: flex-end; }
-  :global(.msg.you .av) { background: var(--cyan); }
-  :global(.msg.you .bubble) { border-left: 1px solid var(--line); border-right: 2px solid var(--cyan); font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  :global(.msg.you) { align-self: flex-end; max-width: min(520px, 92%); }
+  :global(.msg.you .who) { color: var(--ink-2); justify-content: flex-end; }
+  :global(.msg.you .av) { background: var(--ink-2); }
+  :global(.msg.you .bubble) { border-left: 1px solid var(--line); border-right: 2px solid var(--ink-3); font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   :global(.msg.sys .bubble) { border-left-color: var(--red); color: var(--ink-2); }
   :global(.msg.sys .who) { color: var(--red-ink); }
   :global(.msg .tools) { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  :global(.msg .src) { font: 600 .62rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  :global(.msg .src) { font: 500 var(--t-1)/1 var(--sans); color: var(--ink-3); }
   :global(.msg .src.live) { color: var(--mint); }
-  .hello { font: 700 1.5rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin-bottom: .5em; }
-  .intro .bubble p:not(.hello) { color: var(--ink-2); }
-  .intro-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .hello { font: 600 var(--t3)/1.1 var(--display); letter-spacing: -.01em; color: var(--ink); margin-bottom: .45em; }
+  .intro .bubble p:not(.hello) { color: var(--ink-2); max-width: 62ch; }
+  .intro .bubble p:last-child { margin-bottom: 0; }
 
-  .dock { min-width: 0; border-top: 1px solid var(--line); padding: 10px 16px 12px; background: linear-gradient(0deg, rgba(10, 11, 16, .96), rgba(10, 11, 16, .8)); }
-  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
-  .chip-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--line-2); color: var(--ink-2); font: 600 .7rem/1 var(--mono); letter-spacing: .06em; cursor: pointer; clip-path: var(--chamfer-sm); }
-  .chip-btn:hover { color: var(--yellow); border-color: var(--yellow-dim); }
-  .chip-btn span { width: 6px; height: 6px; }
-  .chip-btn .ok { background: var(--mint); }
-  .chip-btn .slip { background: var(--red); }
+  .dock { min-width: 0; padding: 10px var(--pad) 12px; border-top: 1px solid var(--line); background: rgba(10, 11, 16, .92); }
   .composer { display: flex; gap: 10px; align-items: stretch; }
-  .composer textarea { flex: 1; min-width: 0; resize: none; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-2); font: 500 .88rem/1.5 var(--mono); clip-path: var(--chamfer-sm); }
+  .composer textarea { flex: 1; min-width: 0; resize: none; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-2); font: 400 .88rem/1.5 var(--mono); clip-path: var(--chamfer-sm); }
   .composer textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow) inset; }
-  .side { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 6px; }
+  .side-btns { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 6px; }
   .send { justify-content: center; padding: 12px 18px; }
   .hint { font-size: .7rem; color: var(--ink-3); text-align: center; }
-  .fine { font-size: .74rem; color: var(--ink-3); margin: 8px 0 0; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (max-width: 560px) { .hint, .fine { display: none; } }
+  .fine { font-size: var(--t-1); color: var(--ink-3); margin: 8px 0 0; }
+  .fine code { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- phones: the case file becomes a drawer ---------- */
+  @media (max-width: 820px) {
+    .app, .app[data-fold="1"] { grid-template-columns: minmax(0, 1fr); }
+    .side {
+      position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(320px, 86vw);
+      transform: translateX(-100%); transition: transform .22s ease; box-shadow: 20px 0 60px rgba(0, 0, 0, .5);
+    }
+    :global(.app.drawer) .side { transform: none; }
+    .app[data-fold="1"] .side { padding: 14px 12px 12px; align-items: stretch; }
+    .app[data-fold="1"] .lbl { display: revert; }
+    .app[data-fold="1"] .row .lbl { display: block; }
+    .app[data-fold="1"] .head { flex-direction: row; }
+    .app[data-fold="1"] .new { width: auto; justify-content: flex-start; padding: 9px 12px; }
+    .app[data-fold="1"] .row { justify-content: flex-start; padding: 7px 10px; }
+    .fold, .grip { display: none; }
+    .side-scrim { position: fixed; inset: 0; z-index: 39; background: rgba(4, 5, 8, .6); }
+    .open-side, .bar-name { display: grid; }
+    .bar-name { display: block; }
+    .hint, .fine { display: none; }
+  }
 </style>

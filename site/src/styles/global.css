@@ -1,5 +1,7 @@
-/* Night-city HUD: near-black glass, neon yellow for action, cyan for systems and stores, red for alerts.
-   Dark only. Chart series use darker "signal" steps of the same hues (validated on --bg-2). */
+/* Night city, colour by source: signal yellow is Holmes and anything you press; netrunner cyan is the store
+   (knowledge outside the weights); mint and alarm red are verdicts only. Dark only. Chakra Petch is everything a
+   person reads; JetBrains Mono is only Baker, the model's own language. Type steps by 1.25. Chart series use darker
+   steps of the same hues (validated on --bg-2). */
 :root {
   color-scheme: dark;
   --bg: #0a0b10;
@@ -23,9 +25,10 @@
   --mint-soft: rgba(0, 255, 159, .08);
   --s1: #0098ad; --s2: #ae8c00; --s3: #ec3c72;     /* chart series: cyan, amber, red (validated) */
   --grid: #1e2130;
-  --display: "Rajdhani", "Arial Narrow", sans-serif;
+  --display: "Chakra Petch", system-ui, sans-serif;
   --sans: "Chakra Petch", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --t-1: .8rem; --t0: 1rem; --t1: 1.25rem; --t2: 1.563rem; --t3: 1.953rem; --t4: 2.441rem;
   --cut: 14px;                                        /* the chamfer on panels */
   --chamfer: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   --chamfer-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
@@ -40,37 +43,30 @@ body {
     radial-gradient(900px 500px at -10% 110%, rgba(2, 215, 242, .07), transparent 60%),
     var(--bg);
 }
-/* scanlines + a faint grid, under everything */
+/* faint scanlines, the only atmosphere */
 body::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
-    linear-gradient(rgba(2, 215, 242, .035) 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, rgba(2, 215, 242, .035) 1px, transparent 1px) 0 0 / 44px 44px;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px);
 }
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.05; letter-spacing: .02em; margin: 0 0 .5em; text-transform: uppercase; }
-h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
-h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-h3 { font-size: 1.15rem; letter-spacing: .05em; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -.005em; margin: 0 0 .5em; }
+h1 { font-size: clamp(var(--t3), 4.6vw, var(--t4)); }
+h2 { font-size: var(--t2); }
+h3 { font-size: var(--t1); }
+h4 { font-size: var(--t0); }
 p { margin: 0 0 1em; }
 a { color: var(--cyan); text-underline-offset: 3px; }
 a:hover { color: var(--yellow); }
 code, kbd, pre { font-family: var(--mono); font-size: .86em; }
 :not(pre) > code { color: var(--cyan); background: var(--cyan-soft); padding: .08em .35em; overflow-wrap: anywhere; }
-kbd { border: 1px solid var(--line-2); padding: 0 .35em; color: var(--ink-2); font-size: .72rem; }
+kbd { border: 1px solid var(--line-2); padding: 0 .35em; color: var(--ink-2); font-size: .72rem; border-radius: 2px; }
 ::selection { background: var(--yellow); color: #000; }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 img, svg { max-width: 100%; }
 button { font-family: inherit; }
 
-.tag {
-  font: 600 .7rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow);
-  display: inline-flex; align-items: center; gap: 8px;
-}
-.tag::before { content: ""; width: 14px; height: 2px; background: currentColor; }
 .muted { color: var(--ink-3); }
-.small { font-size: .86rem; }
-.lede { font-size: 1.08rem; color: var(--ink-2); max-width: 64ch; }
+.small { font-size: var(--t-1); }
+.lede { font-size: var(--t1); line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
 
 /* Panels: chamfered glass with a hairline edge (the border is drawn by a second layer so the cut keeps it). */
 .panel {
@@ -84,20 +80,20 @@ button { font-family: inherit; }
 .btn {
   --b: var(--yellow);
   display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 0; cursor: pointer;
-  font: 700 .9rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  font: 600 .95rem/1 var(--display); text-decoration: none;
   color: #000; background: var(--b); clip-path: var(--chamfer-sm); transition: filter .12s ease, transform .12s ease;
 }
 .btn:hover { filter: brightness(1.12); color: #000; transform: translateY(-1px); }
 .btn.ghost { background: transparent; color: var(--b); box-shadow: inset 0 0 0 1px var(--b); }
 .btn.ghost:hover { background: var(--yellow-soft); color: var(--b); }
-.btn.cyan { --b: var(--cyan); }
+.btn.quiet { --b: var(--ink-2); }
+.btn.quiet:hover { background: rgba(255, 255, 255, .05); color: var(--ink); }
 .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; filter: none; }
 
-/* Verdict / status chips: icon + label, never colour alone */
+/* Verdict / status chips: icon + label, never colour alone. Square: the cut corner is kept for Holmes and buttons. */
 .chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; white-space: nowrap;
-  font: 600 .68rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase;
-  border: 1px solid currentColor; clip-path: var(--chamfer-sm);
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; white-space: nowrap;
+  font: 500 .8rem/1.4 var(--sans); border: 1px solid currentColor;
 }
 .chip.pass, .chip.passed, .chip.done { color: var(--mint); background: var(--mint-soft); }
 .chip.fail { color: var(--red-ink); background: var(--red-soft); }
@@ -105,47 +101,33 @@ button { font-family: inherit; }
 .chip.finding, .chip.planned { color: var(--ink-2); background: rgba(255, 255, 255, .03); }
 .chip.next { color: var(--cyan); background: var(--cyan-soft); }
 
-/* Glitch: two offset copies in red and cyan, briefly, on hover/focus or once on load */
-.glitch { position: relative; display: inline-block; }
-.glitch::before, .glitch::after {
-  content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none;
-}
-.glitch::before { color: var(--red); transform: translate(-2px, 0); clip-path: inset(10% 0 55% 0); }
-.glitch::after { color: var(--cyan); transform: translate(2px, 0); clip-path: inset(60% 0 8% 0); }
-.glitch.on::before, .glitch:hover::before { animation: gl 0.6s steps(2) 1; }
-.glitch.on::after, .glitch:hover::after { animation: gl 0.6s steps(2) 1 reverse; }
-@keyframes gl {
-  0% { opacity: .9; clip-path: inset(10% 0 60% 0); } 25% { clip-path: inset(70% 0 5% 0); transform: translate(3px, 0); }
-  50% { clip-path: inset(30% 0 40% 0); transform: translate(-3px, 0); } 75% { clip-path: inset(80% 0 2% 0); }
-  100% { opacity: 0; }
-}
 
 /* Prose from results.md */
-.prose { max-width: 78ch; color: var(--ink-2); }
+.prose { max-width: 68ch; color: var(--ink-2); line-height: 1.65; }
 .prose strong { color: var(--ink); }
 .prose h3, .prose h4 { margin-top: 1.6em; color: var(--ink); }
-.prose table { border-collapse: collapse; font-size: .82rem; margin: 1.2em 0; display: block; overflow-x: auto; max-width: 100%; font-family: var(--mono); }
+.prose table { border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; margin: 1.2em 0; display: block; overflow-x: auto; max-width: 100%; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 6px 14px 6px 0; text-align: left; vertical-align: top; }
-.prose th { color: var(--yellow); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.prose th { color: var(--ink); font-weight: 600; font-family: var(--sans); font-size: .8rem; border-bottom-color: var(--line-2); }
 .prose pre { padding: 14px 16px; overflow-x: auto; font-size: .8rem; border-left: 2px solid var(--cyan); }
 .prose blockquote { margin: 1em 0; padding-left: 16px; border-left: 2px solid var(--red); }
 
 /* Charts */
 .viz { margin: 0; min-width: 0; }
-.viz h3 { font-size: 1rem; margin-bottom: 6px; }
+.viz h3 { font-size: var(--t0); margin-bottom: 6px; }
 .viz figcaption { font-size: .82rem; color: var(--ink-3); margin-top: 10px; }
 .viz .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: var(--ink-2); margin: 6px 0 4px; }
 .viz .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; }
-.viz svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+.viz svg text { font-family: var(--sans); font-size: 11px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
 .viz svg .lbl { fill: var(--ink-2); font-weight: 600; }
 .viz details { margin-top: 10px; font-size: .8rem; color: var(--ink-2); }
-.viz details summary { cursor: pointer; color: var(--cyan); font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
-.viz details table { border-collapse: collapse; margin-top: 8px; width: 100%; font-family: var(--mono); }
+.viz details summary { cursor: pointer; color: var(--cyan); font-size: var(--t-1); }
+.viz details table { border-collapse: collapse; margin-top: 8px; width: 100%; font-variant-numeric: tabular-nums; }
 .viz details td, .viz details th { border-bottom: 1px solid var(--line); padding: 4px 8px 4px 0; text-align: left; }
 
 .tip {
-  position: fixed; pointer-events: none; z-index: 200; background: #000; color: var(--ink); border: 1px solid var(--cyan);
-  font: 500 .76rem/1.45 var(--mono); padding: 7px 10px; max-width: 300px; opacity: 0; transition: opacity .1s ease;
+  position: fixed; pointer-events: none; z-index: 200; background: #000; color: var(--ink); border: 1px solid var(--line-2);
+  font: 400 .84rem/1.45 var(--sans); padding: 7px 10px; max-width: 300px; opacity: 0; transition: opacity .1s ease;
 }
 .tip.on { opacity: 1; }
 
@@ -155,7 +137,7 @@ button { font-family: inherit; }
 
 /* A results section (standalone page and the casebook overlay) */
 .case-article .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
-.case-article .no { font: 700 .8rem/1 var(--mono); color: var(--yellow); letter-spacing: .1em; }
-.case-article h1 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); overflow-wrap: anywhere; }
-.case-article .sum { color: var(--ink); border-left: 2px solid var(--yellow); padding-left: 14px; font-size: 1.02rem; margin: 6px 0 26px; }
+.case-article .no { font: 600 var(--t-1)/1 var(--sans); color: var(--yellow); font-variant-numeric: tabular-nums; }
+.case-article h1 { font-size: clamp(var(--t2), 3.4vw, var(--t3)); overflow-wrap: anywhere; max-width: 30ch; }
+.case-article .sum { color: var(--ink); border-left: 2px solid var(--yellow); padding-left: 14px; font-size: var(--t1); line-height: 1.45; max-width: 60ch; margin: 6px 0 26px; }
 .case-article .meta { row-gap: 6px; }

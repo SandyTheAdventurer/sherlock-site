@@ -1,0 +1,16 @@
+# The public address for the API: a free ngrok endpoint forwarding to the API on port 8000.
+#   cp deploy/holmes-tunnel.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now holmes-tunnel
+# Needs ngrok's authtoken in ~/.config/ngrok/ngrok.yml (ngrok config add-authtoken ...).
+[Unit]
+Description=ngrok tunnel for the Holmes API
+After=network-online.target holmes-api.service
+Wants=holmes-api.service
+
+[Service]
+ExecStart=/usr/bin/ngrok http --url=https://yi-unprovidential-unexplainedly.ngrok-free.dev 8000 --log=stdout --log-level=warn
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

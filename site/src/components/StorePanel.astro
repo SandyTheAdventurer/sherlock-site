@@ -4,7 +4,7 @@ const subjects = Object.entries(store.subjects as Record<string, string[]>);
 const STRUCT = new Set(["if", "then", "and", "not", "x", "y", "z", "."]);
 ---
 <p class="lede">What Holmes can look up: {subjects.reduce((n, [, r]) => n + r.length, 0)} rules in {subjects.length} shelves, curated for this site and linted for contradictions. Click a word to add it to your case.</p>
-<input class="search" id="store-search" type="search" placeholder="filter: mammal, rust, contract…" aria-label="Filter rules" />
+<input class="search" id="store-search" type="search" placeholder="Filter rules: mammal, rust, contract" aria-label="Filter rules" />
 <p class="added" id="store-added" aria-live="polite"></p>
 <div class="shelves" id="shelves">
   {subjects.map(([name, rules]) => (
@@ -16,14 +16,14 @@ const STRUCT = new Set(["if", "then", "and", "not", "x", "y", "z", "."]);
 </div>
 
 <style>
-  .search { width: 100%; max-width: 440px; margin: 10px 0 6px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line-2); color: var(--ink); font: 500 .9rem var(--mono); }
+  .search { width: 100%; max-width: 440px; margin: 10px 0 6px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line-2); color: var(--ink); font: 400 var(--t0) var(--sans); }
   .search:focus { border-color: var(--cyan); outline: none; }
-  .added { min-height: 1.4em; font: .78rem var(--mono); color: var(--mint); margin: 0 0 10px; }
+  .added { min-height: 1.4em; font-size: var(--t-1); color: var(--yellow); margin: 0 0 10px; }
   .shelves { display: grid; gap: 6px; }
   .shelf { border: 1px solid var(--line); background: var(--panel-2); }
-  .shelf summary { cursor: pointer; padding: 10px 14px; display: flex; justify-content: space-between; font: 700 .95rem var(--display); letter-spacing: .1em; text-transform: uppercase; }
-  .shelf summary .n { font: .74rem var(--mono); color: var(--cyan); }
-  .shelf[open] summary { border-bottom: 1px solid var(--line); color: var(--yellow); }
+  .shelf summary { cursor: pointer; padding: 10px 14px; display: flex; justify-content: space-between; font: 600 var(--t0) var(--display); text-transform: capitalize; }
+  .shelf summary .n { font: 500 var(--t-1) var(--sans); color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .shelf[open] summary { border-bottom: 1px solid var(--line); color: var(--cyan); }
   .shelf ul { list-style: none; margin: 0; padding: 10px 14px; font: .76rem/1.8 var(--mono); max-height: 340px; overflow-y: auto; }
   .shelf li { overflow-wrap: anywhere; color: var(--ink-2); }
   .sw { color: var(--ink-3); }
