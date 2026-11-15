@@ -59,11 +59,11 @@ const failed = site.verdicts.fail + site.verdicts.mixed;
   blockquote { margin: 16px 0 18px; padding: 4px 0 4px 16px; border-left: 2px solid var(--red); font-size: 1.1rem; color: var(--ink); }
   cite { display: block; margin-top: 6px; font: 400 var(--t-1) var(--sans); font-style: normal; color: var(--ink-3); }
   .pr { display: grid; gap: 10px; margin-top: 16px; }
-  @media (min-width: 720px) { .pr { grid-template-columns: repeat(3, 1fr); } }
+  @container pane (min-width: 640px) { .pr { grid-template-columns: repeat(3, 1fr); } }
   .pr > div { padding: 2px 0 2px 14px; border-left: 2px solid var(--line-2); }
   .pr h4 { font-size: var(--t0); margin: 0 0 6px; }
   .pr p { margin: 0; font-size: .9rem; color: var(--ink-2); }
   .charts { display: grid; gap: 14px; margin-top: 14px; }
-  @media (min-width: 900px) { .charts { grid-template-columns: 1fr 1fr; } }
+  @container pane (min-width: 820px) { .charts { grid-template-columns: 1fr 1fr; } }
   .foot { margin-top: 40px; }
 </style>

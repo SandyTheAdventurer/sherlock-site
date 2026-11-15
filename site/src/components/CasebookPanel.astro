@@ -27,7 +27,7 @@ const chapters = site.chapters.map((ch: any, i: number) => {
     <button type="button" class="btn ghost back">← All cases</button>
     <span class="pager"><button type="button" class="btn ghost prev" aria-label="Previous case">‹</button><button type="button" class="btn ghost next" aria-label="Next case">›</button></span>
   </div>
-  <article class="doc" aria-live="polite"></article>
+  <article class="doc case-article" aria-live="polite"></article>
 </div>
 
 <style>
@@ -37,9 +37,9 @@ const chapters = site.chapters.map((ch: any, i: number) => {
   .chapter { margin-top: 28px; }
   .chapter h3 { font-size: var(--t1); margin-bottom: 4px; }
   .cards { display: grid; gap: 8px; margin-top: 12px; }
-  @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @container pane (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } }
   .nav { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
   .pager { display: flex; gap: 6px; }
-  :global(.cb-detail .doc h1) { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  :global(.cb-detail .doc h1) { font-size: var(--t2); max-width: none; }
   :global([hidden]) { display: none !important; }
 </style>

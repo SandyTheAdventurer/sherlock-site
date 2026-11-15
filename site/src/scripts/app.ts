@@ -1,5 +1,5 @@
-// The one page: the case file (a side panel that folds to a spine and resizes from its edge), the chat beside it,
-// and panels (about, roadmap, casebook, store) that slide over both.
+// The one page: the project (About, Roadmap, Casebook, Store as tabs in a side panel that folds to a spine and resizes
+// from its edge) beside the chat with Holmes.
 import { renderTrace, type Layer, type Player, type Solution } from "./trace";
 // A free ngrok tunnel answers browsers with a warning page unless this header is sent (harmless anywhere else).
 const TUNNEL = { "ngrok-skip-browser-warning": "1" };
@@ -120,7 +120,7 @@ async function solve(text: string) {
   if (typeof parsed === "string") { addMessage("sys", esc(parsed)); return; }
   addMessage("you", esc(caseText(parsed.facts, parsed.question)));
   if (!online) {
-    addMessage("holmes", `<p>I'm offline right now: the laptop I run on is asleep or training. I can still replay any of the saved cases in the case file, exactly as I solved them.</p>`);
+    addMessage("holmes", `<p>I'm offline right now: the laptop I run on is asleep or training. I can still replay any of the saved cases below, exactly as I solved them.</p>`);
     return;
   }
   send.disabled = true;
@@ -155,27 +155,34 @@ input.addEventListener("keydown", (e) => {
 });
 $$<HTMLButtonElement>("[data-example]").forEach((b) => b.addEventListener("click", () => playSaved(Number(b.dataset.example))));
 
-// ---------------------------------------------------------------- overlays (#about, #roadmap, #casebook, #case-51, #store)
-let lastFocus: Element | null = null;
+// ---------------------------------------------------------------- tabs (#about, #roadmap, #casebook, #case-51, #store)
+const PAGES = ["about", "roadmap", "casebook", "store"];
+const panes = $("#panes");
+let tab = "";
+function selectTab(id: string) {
+  if (id === tab) return;
+  tab = id;
+  $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.open === id)));
+  $$<HTMLElement>(".pane").forEach((p) => { p.hidden = p.dataset.pane !== id; });
+  panes.scrollTop = 0;
+  saved.set("holmes.tab", id);
+}
+// A link to a page selects its tab and shows the panel: unfolded on a wide screen, the drawer on a phone.
 function route() {
   const h = location.hash.slice(1);
   const m = /^case-(\d+)$/.exec(h);
   const id = m ? "casebook" : h;
-  $$("[data-ov]").forEach((o) => {
-    const open = o.dataset.ov === id;
-    if (open && o.hidden) { lastFocus = document.activeElement; o.hidden = false; requestAnimationFrame(() => $<HTMLElement>(".sheet", o).focus()); }
-    if (!open && !o.hidden) { o.hidden = true; (lastFocus as HTMLElement | null)?.focus?.(); }
-  });
-  $$(".side [data-open]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.open === id)));
-  document.body.style.overflow = id && document.getElementById(`ov-${id}`) ? "hidden" : "";
+  if (!PAGES.includes(id)) return;
+  selectTab(id);
+  if (mobile.matches) setDrawer(true); else if (folded) setFold(false);
   if (id === "casebook") m ? showCase(Number(m[1])) : showList();
 }
 const open = (id: string) => { if (location.hash !== `#${id}`) location.hash = id; else route(); };
-const close = () => { history.pushState("", document.title, location.pathname + location.search); route(); };
 window.addEventListener("hashchange", route);
 document.addEventListener("click", (e) => {
   const t = e.target as Element;
-  if (t.closest("[data-close]")) { e.preventDefault(); close(); return; }
+  const page = t.closest<HTMLElement>("[data-open]");
+  if (page) { e.preventDefault(); open(page.dataset.open!); return; }
   const cell = t.closest<HTMLElement>("[data-case]");
   if (cell) { e.preventDefault(); open(`case-${cell.dataset.case}`); return; }
   const a = t.closest<HTMLAnchorElement>("a[href]");
@@ -183,12 +190,11 @@ document.addEventListener("click", (e) => {
   if (m) { e.preventDefault(); open(`case-${m[1]}`); }
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && location.hash) { close(); return; }
   if (e.key === "Escape" && appEl.classList.contains("drawer")) { setDrawer(false); return; }
   const typing = (e.target as Element).closest("input, textarea, select");
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "[") { e.preventDefault(); toggleSide(); return; }
-  const k = { a: "about", r: "roadmap", c: "casebook", s: "store" }[e.key.toLowerCase()];
+  const k = ({ a: "about", r: "roadmap", c: "casebook", s: "store" } as Record<string, string>)[e.key.toLowerCase()];
   if (k) open(k);
 });
 
@@ -205,7 +211,7 @@ async function showCase(n: number) {
     const art = new DOMParser().parseFromString(html, "text/html").querySelector(".case-article");
     if (current !== n) return;
     doc.innerHTML = art ? art.innerHTML : `<p>Case #${n} isn't published.</p>`;
-    $(".body", $("#ov-casebook")).scrollTop = 0;
+    panes.scrollTop = 0;
   } catch {
     doc.innerHTML = `<p>Couldn't load case #${n}.</p>`;
   }
@@ -246,20 +252,22 @@ $("#shelves").addEventListener("click", (e) => {
 // ---------------------------------------------------------------- the case file (side panel)
 const appEl = $(".app"), side = $("#side"), grip = $("#grip"), foldBtn = $<HTMLButtonElement>("#fold");
 const scrim = $("#side-scrim"), openBtn = $<HTMLButtonElement>("#open-side");
-const MIN = 220, MAX = 440, SPINE = 56;
+const MIN = 300, SPINE = 56;
+const maxWidth = () => Math.max(MIN, Math.min(900, window.innerWidth - 420));     // the chat keeps at least 420px
 const mobile = matchMedia("(max-width: 820px)");
 const saved = {     // a per-visitor convenience only: storage may be missing or blocked
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* fine without it */ } },
 };
-const clamp = (w: number) => Math.min(MAX, Math.max(MIN, Math.round(w)));
-let width = clamp(Number(saved.get("holmes.side")) || 280);
+const clamp = (w: number) => Math.min(maxWidth(), Math.max(MIN, Math.round(w)));
+let width = clamp(Number(saved.get("holmes.side")) || 460);
 let folded = saved.get("holmes.fold") === "1";
 
 function paintSide() {
   appEl.style.setProperty("--side", `${width}px`);
   appEl.dataset.fold = folded ? "1" : "0";
   grip.setAttribute("aria-valuenow", String(folded ? SPINE : width));
+  grip.setAttribute("aria-valuemax", String(maxWidth()));
   foldBtn.setAttribute("aria-expanded", String(!folded));
   foldBtn.title = folded ? "Unfold the panel  [" : "Fold the panel  [";
   $(".sr", foldBtn).textContent = folded ? "Unfold the panel" : "Fold the panel";
@@ -269,18 +277,13 @@ function setDrawer(o: boolean) {
   appEl.classList.toggle("drawer", o);
   scrim.hidden = !o;
   openBtn.setAttribute("aria-expanded", String(o));
-  if (o) $<HTMLElement>("#new-case").focus(); else if (side.contains(document.activeElement)) openBtn.focus();
+  if (o) $<HTMLElement>(".tab[aria-selected=true]").focus(); else if (side.contains(document.activeElement)) openBtn.focus();
 }
 function toggleSide() { if (mobile.matches) setDrawer(!appEl.classList.contains("drawer")); else setFold(!folded); }
-foldBtn.addEventListener("click", () => setFold(!folded));
+foldBtn.addEventListener("click", () => (mobile.matches ? setDrawer(false) : setFold(!folded)));
 openBtn.addEventListener("click", () => setDrawer(true));
 scrim.addEventListener("click", () => setDrawer(false));
 mobile.addEventListener("change", () => setDrawer(false));
-// picking something in the drawer closes it, so the reader sees what happened
-side.addEventListener("click", (e) => {
-  if (mobile.matches && (e.target as Element).closest("[data-example], [data-open], #new-case")) setDrawer(false);
-});
-
 // The edge: a drag resizes (and unfolds a folded panel), a click without movement folds or unfolds.
 let drag: { x: number; w: number; moved: boolean } | null = null;
 grip.addEventListener("pointerdown", (e) => {
@@ -317,6 +320,7 @@ grip.addEventListener("keydown", (e) => {
   saved.set("holmes.side", String(width));
   paintSide();
 });
+window.addEventListener("resize", () => { const w = clamp(width); if (w !== width) { width = w; paintSide(); } });
 paintSide();
 
 // New case: back to the introduction with an empty composer
@@ -330,6 +334,7 @@ $("#new-case").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- boot
 ping();
-route();
+if (PAGES.includes(location.hash.slice(1)) || /^#case-\d+$/.test(location.hash)) route();
+else selectTab(PAGES.includes(saved.get("holmes.tab") || "") ? saved.get("holmes.tab")! : "about");
 const demo = Number($("#boot").dataset.demo);
-if (demo >= 0 && !location.hash) setTimeout(() => playSaved(demo, false), 700);
+if (demo >= 0) setTimeout(() => playSaved(demo, false), 700);
