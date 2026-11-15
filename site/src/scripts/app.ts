@@ -1,5 +1,7 @@
 // The one page: a chat with Holmes, and panels (about, roadmap, casebook, store) that slide over it.
 import { renderTrace, type Layer, type Player, type Solution } from "./trace";
+// A free ngrok tunnel answers browsers with a warning page unless this header is sent (harmless anywhere else).
+const TUNNEL = { "ngrok-skip-browser-warning": "1" };
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
 const $$ = <T extends HTMLElement = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
@@ -21,7 +23,7 @@ async function ping() {
   const label = $("span", uplink);
   if (!api) { uplink.dataset.state = "out"; label.textContent = "Offline · saved cases"; return; }
   try {
-    const r = await fetch(`${api}/api/health`, { signal: AbortSignal.timeout(5000) });
+    const r = await fetch(`${api}/api/health`, { headers: TUNNEL, signal: AbortSignal.timeout(5000) });
     const h = await r.json();
     online = !!h.ok;
     model = String(h.model || "").replace("runs/", "");
@@ -121,7 +123,7 @@ async function solve(text: string) {
   const wait = addMessage("holmes", `<div class="tr"><div class="thinking"><i></i><i></i><i></i></div></div>`);
   try {
     const r = await fetch(`${api}/api/solve`, {
-      method: "POST", headers: { "content-type": "application/json" },
+      method: "POST", headers: { "content-type": "application/json", ...TUNNEL },
       body: JSON.stringify(parsed), signal: AbortSignal.timeout(30000),
     });
     const body = await r.json().catch(() => ({}));

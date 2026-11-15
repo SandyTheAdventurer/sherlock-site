@@ -32,7 +32,7 @@ jobs:
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}/
-          PUBLIC_HOLMES_API: ${{ vars.HOLMES_API }}
+          PUBLIC_HOLMES_API: ${{ vars.HOLMES_API || 'https://yi-unprovidential-unexplainedly.ngrok-free.dev' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

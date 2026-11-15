@@ -115,6 +115,8 @@ PUBLIC_HOLMES_API=http://127.0.0.1:8000 npm run dev     # http://localhost:4321/
 
 Deploying: push to `main` on GitHub. In Settings → Pages, set the source to GitHub Actions. In Settings → Variables, set `HOLMES_API` to the tunnel's https address. The workflow sets `BASE_PATH=/<repo>/`. For a custom domain or a `<user>.github.io` repo, set `BASE_PATH=/` there.
 
+The tunnel is ngrok: `ngrok http --url=https://yi-unprovidential-unexplainedly.ngrok-free.dev 8000`, with the API run with `HOLMES_TRUST_PROXY=1` so the rate limit counts visitors, not the tunnel. A free ngrok address shows browsers a warning page unless the request carries `ngrok-skip-browser-warning`; the page sends it and the API's CORS allows it. The workflow uses that address when the `HOLMES_API` variable is unset.
+
 Without `PUBLIC_HOLMES_API`, or while the laptop is off, the try page says Holmes is out and plays saved cases.
 
 ## Before going public
