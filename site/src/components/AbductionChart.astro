@@ -1,0 +1,45 @@
+---
+import { site, u } from "../lib";
+const c = site.charts.abduction;
+// A dot plot: no bars, so the axis may start at 90 without exaggerating; the bar (95) is the reference.
+const W = 480, rowH = 38, T = 10, L = 70, R = 50, B = 34;
+const H = T + rowH * c.levels.length + B;
+const lo = 90, hi = 100;
+const X = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
+---
+<figure class="viz">
+  <h3>{c.title}</h3>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Valid traces at each abduction level: ${c.levels.map((l: string, i: number) => `${l} ${c.valid[i]}%`).join(", ")}. All are above the ${c.bar}% bar.`}>
+    {[90, 92, 94, 96, 98, 100].map((v) => (
+      <g>
+        <line x1={X(v)} x2={X(v)} y1={T} y2={H - B} stroke="var(--grid)" stroke-width="1" />
+        <text x={X(v)} y={H - B + 16} text-anchor="middle">{v}%</text>
+      </g>
+    ))}
+    <line x1={X(c.bar)} x2={X(c.bar)} y1={T - 4} y2={H - B} stroke="var(--yellow)" stroke-width="1.5" />
+    <text x={X(c.bar)} y={H - 4} text-anchor="middle" class="lbl">bar {c.bar}%</text>
+    {c.levels.map((l: string, i: number) => {
+      const y = T + rowH * i + rowH / 2;
+      return (
+        <a href={u(`casebook/${c.cases[i]}/`)}>
+          <text x={L - 12} y={y + 4} text-anchor="end" class="lbl">{l}</text>
+          <line x1={X(lo)} x2={X(c.valid[i])} y1={y} y2={y} stroke="var(--grid)" stroke-width="2" />
+          <circle cx={X(c.valid[i])} cy={y} r="5.5" fill="var(--s1)" stroke="var(--panel)" stroke-width="2" />
+          <circle cx={X(c.valid[i])} cy={y} r="14" fill="transparent" data-tip={`${l}: ${c.valid[i]}% of traces valid (results §${c.cases[i]})`} />
+          <text x={X(c.valid[i]) + 12} y={y + 4}>{c.valid[i]}</text>
+        </a>
+      );
+    })}
+  </svg>
+  <figcaption>
+    Held-out cases, bigger than training. Valid means every line of the trace checks, not only the answer.
+    Level 4 was skipped by decision. Source: {c.source}.
+  </figcaption>
+  <details>
+    <summary>Table</summary>
+    <table>
+      <thead><tr><th>Level</th><th>Valid traces</th><th>Results</th></tr></thead>
+      <tbody>{c.levels.map((l: string, i: number) => <tr><td>{l}</td><td>{c.valid[i]}%</td><td><a href={u(`casebook/${c.cases[i]}/`)}>§{c.cases[i]}</a></td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>

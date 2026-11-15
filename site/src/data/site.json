@@ -1,0 +1,602 @@
+{
+ "model_name": "Holmes",
+ "project_name": "Sherlock",
+ "repo_url": null,
+ "synced": "2026-11-15",
+ "repo_updated": "2026-11-15",
+ "commits": 164,
+ "research_commit": "64af19d",
+ "model": {
+  "run": "runs/s2c-s0",
+  "ckpt": "scored",
+  "params": 7408896,
+  "device": "cuda"
+ },
+ "verdicts": {
+  "pass": 7,
+  "fail": 12,
+  "mixed": 6,
+  "finding": 34
+ },
+ "chapters": [
+  {
+   "from": 1,
+   "id": "foundations",
+   "title": "Foundations",
+   "blurb": "Does writing out the reasoning beat answering directly? Transformer vs Mamba hybrid, symbolic vs English input."
+  },
+  {
+   "from": 8,
+   "id": "open-world",
+   "title": "The open world",
+   "blurb": "Facts held back in a store: Holmes must notice what he doesn't know and ask for it."
+  },
+  {
+   "from": 10,
+   "id": "logic",
+   "title": "Logic & depth",
+   "blurb": "ProofWriter, relational and multi-variable rules, self-improvement and GRPO: reasoning deeper than training."
+  },
+  {
+   "from": 17,
+   "id": "step-1",
+   "title": "Step 1 · Open language",
+   "blurb": "Names Holmes has never seen. The fix that worked: translate every case onto his own words."
+  },
+  {
+   "from": 28,
+   "id": "step-2",
+   "title": "Step 2 · Knowledge stores",
+   "blurb": "Shared shelves of rules he looks up. A held-out shelf and edited rules test that knowledge stays outside the weights."
+  },
+  {
+   "from": 30,
+   "id": "step-3",
+   "title": "Step 3 · English",
+   "blurb": "A from-scratch translator from English into Baker, Holmes's language. Five runs, five honest fails."
+  },
+  {
+   "from": 36,
+   "id": "step-3b",
+   "title": "Step 3b · Abduction",
+   "blurb": "The most likely explanation, with an exact probability. Six levels, a scratchstore for arithmetic, and finding hidden facts."
+  },
+  {
+   "from": 52,
+   "id": "general",
+   "title": "Release 1 · General knowledge",
+   "blurb": "Widening Baker and the stores towards textbooks, Wikipedia and an open-book MMLU-Pro final test."
+  }
+ ],
+ "cases": [
+  {
+   "n": 1,
+   "title": "Main result: trace vs answer, transformer vs hybrid (30k steps, 1M cases)",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "Trace supervision is what makes learning possible. The transformer generalizes in depth. The transformer beats the hybrid by a wide margin at equal size and compute. The transformer's traces degrade before its answers do. The hybrid was still improving at 30k."
+  },
+  {
+   "n": 2,
+   "title": "Shorter schedule: answer-only at 15k steps",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "Runs `runs/sym1m-{hybrid,transformer}-answer-15k-s0`, same data, run to fit a 90-minute window. Validation only, no test evaluation."
+  },
+  {
+   "n": 3,
+   "title": "Input format: limited English vs symbolic (hybrid, trace, 100k cases)",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "Symbolic beats English. 100k cases were too few."
+  },
+  {
+   "n": 4,
+   "title": "Data scale: 100k vs 1M cases (hybrid, trace, symbolic, 30k steps)",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "With 1M cases the val loss kept falling to the end (0.0895 best on 100k vs 0.0520 on 1M), and test accuracy rose 17–25 points at every depth. An earlier 1M run (`runs/sym1m-hybrid-trace-s0`) was stopped at step 18.3k to add MLflow;"
+  },
+  {
+   "n": 5,
+   "title": "Error analysis of the transformer's traces",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "Mostly a steady error rate per step, not a wall. Most errors are inventions, not logic slips. Errors cluster in the culprit profile. Answers outlive broken traces."
+  },
+  {
+   "n": 6,
+   "title": "Does the model reason through its trace? (faithfulness)",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "The transformer's eliminations mostly depend on its written deductions. It already notices gaps in its own trace and fills them. The hybrid relies more on silent computation,. Together with 6a:."
+  },
+  {
+   "n": 7,
+   "title": "Interleaved trace order: a shortcut that skips a skill",
+   "verdict": "finding",
+   "chapter": "foundations",
+   "date": "2026-10-31",
+   "summary": "The planning-ahead hypothesis is not supported. Trace formats can contain shortcuts that let the model skip a skill,. Possible fix, if a goal-directed format is wanted (e.g. for Phase 3):."
+  },
+  {
+   "n": 8,
+   "title": "Phase 3, first attempts: the open world (did not work)",
+   "verdict": "fail",
+   "chapter": "open-world",
+   "date": "2026-11-01",
+   "summary": "Data `data/v2-open` (1M cases, symbolic, profile order, `--world open`): each split mixes closed 20%, irrelevant 15%, needed 50%, undecidable 15% (idea.md, Phase 3, \"As implemented\"). Transformer, 30k-step schedule. Both runs were stopped early; numbers are validation (200 cases)."
+  },
+  {
+   "n": 9,
+   "title": "Phase 3 with a teacher that sees only what Holmes sees",
+   "verdict": "finding",
+   "chapter": "open-world",
+   "date": "2026-11-01",
+   "summary": "The open world is learned. \"Unknown\" is used correctly. Closed cases score lower than in section 1:. When reasoning gets hard, the model asks. The Phase 3 model reasons at least as well, and better at depth. Phase 2's extra accuracy is bluffing. Asking on a closed case always ends wrong. What triggers a question:."
+  },
+  {
+   "n": 10,
+   "title": "ProofWriter: how much fits the case world's logic",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-01",
+   "summary": "About half of ProofWriter needs cross-entity rules,. ProofWriter's labels never use contraposition. CWA uses negation as failure. Rules can have negated conditions. The question type is new."
+  },
+  {
+   "n": 11,
+   "title": "Relational rules: first run (30k steps from scratch)",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-01",
+   "summary": "Much worse at every depth, even where no bystander is needed. The new failure: ruling out the culprit. Not the trap errors the design aimed at. It is worse still on single-subject cases. Training budget was most of the problem. Still well behind at equal steps:. The bystander gap is skipped steps, not wrong reasoning."
+  },
+  {
+   "n": 12,
+   "title": "Full mix and zero-shot ProofWriter (90k steps from scratch)",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-01",
+   "summary": "Query theories are learned well and generalize in depth:. Zero-shot transfer to ProofWriter works at depth 0 and degrades fast after it. Self-relations are unseen in training:. \"Unknown\" is decided before any reasoning."
+  },
+  {
+   "n": 13,
+   "title": "The wider query world, warm-started (20k steps)",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-01",
+   "summary": "The jump on ProofWriter is in the provable questions:. Overall valid traces fell (74.1% → 55.1%), but the old figure isn't comparable. The new query world is harder:. Culprit cases also improved (3–9 points at depths 1–5),. The model gives up rather than guessing wrong. Long chaining is the bottleneck."
+  },
+  {
+   "n": 14,
+   "title": "The plain transformer (answers only) on the same data, zero-shot ProofWriter",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-02",
+   "summary": "On culprit cases the plain model is at chance at every depth. On ProofWriter it is at or below trivial baselines:. Zero-shot margins, Holmes over the plain transformer:."
+  },
+  {
+   "n": 15,
+   "title": "Self-improvement: four rounds on the model's own checked traces",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-02",
+   "summary": "Self-improvement pushes the depth frontier out on our own world. It costs at the depths it had already mastered:. It doesn't fix the errors within the frontier. It doesn't carry over to ProofWriter; plain extra training does. Probable causes of findings 2 and 4:."
+  },
+  {
+   "n": 16,
+   "title": "Two-variable rules (v7), then three ways to reason deeper",
+   "verdict": "finding",
+   "chapter": "logic",
+   "date": "2026-11-03",
+   "summary": "Worked solutions for deeper problems win by far, and the gain carries past their depth. GRPO trades shallow skill for deep skill. Plain extra training helps a little everywhere. Two-variable rules remain the weak spot."
+  },
+  {
+   "n": 17,
+   "title": "Step 1, the open language: warm start fails check A",
+   "verdict": "fail",
+   "chapter": "step-1",
+   "date": "2026-11-03",
+   "summary": "The warm start keeps little of the reasoning once every word changes. The failures are binding errors. Unseen words cost little. Not the \"·\" names. From scratch beats the warm start. The better model leans more on familiar words. Unseen words break copying."
+  },
+  {
+   "n": 18,
+   "title": "Twelve layers from scratch: no gain over eight at equal steps",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "More layers don't fix depth, at least not at this budget. Why depth is hard here: the open language makes everything 2.5 times longer."
+  },
+  {
+   "n": 19,
+   "title": "The length test: one token per word helps, but isn't the main cause",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "Length is not the main cause, by the rule fixed beforehand (+7.0 < 10)."
+  },
+  {
+   "n": 20,
+   "title": "The fresh-words test: words that keep their meaning score far higher",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "Question: with length ruled out as the main cause (section 19), is it that every case uses fresh words, so nothing about a word carries over from one case to the next? Test: the section 19 slot arm again with one change: each original name keeps the same slot in every case (`FIXED=1 runs/jobs/slots.py`, table …"
+  },
+  {
+   "n": 21,
+   "title": "The mix test: starting with words that keep their meaning helps a little",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "The mix helps, but not enough (+5.0 < 10)."
+  },
+  {
+   "n": 22,
+   "title": "The drill test: binding drills help culprit traces, not the mean",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "Drills help the deep chains but not the mean (+1.0 < 10)."
+  },
+  {
+   "n": 23,
+   "title": "The drills at full length: worse than the baseline",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "The drills don't work at full length (−3.6, against +10 needed)."
+  },
+  {
+   "n": 24,
+   "title": "The memory test: the model uses the store correctly, and reasons no better",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "Memory fails (−4.4, against +10 needed), and not for lack of learning to use it."
+  },
+  {
+   "n": 25,
+   "title": "The translator test: v7 doesn't depend on its words at all",
+   "verdict": "finding",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "Passes: within-kind shuffling costs nothing (+0.3)."
+  },
+  {
+   "n": 26,
+   "title": "The translator end to end: step 1's checks pass on names",
+   "verdict": "pass",
+   "chapter": "step-1",
+   "date": "2026-11-05",
+   "summary": "Names are solved for this format, with no training."
+  },
+  {
+   "n": 27,
+   "title": "Step 1's new logic: the translator model passes, and old skills rise too",
+   "verdict": "pass",
+   "chapter": "step-1",
+   "date": "2026-11-06",
+   "summary": "The translator route works for the new logic too."
+  },
+  {
+   "n": 28,
+   "title": "Step 2, the shelves: edited rules pass, the held-out shelf fails",
+   "verdict": "mixed",
+   "chapter": "step-2",
+   "date": "2026-11-07",
+   "summary": "Holmes follows the store, not his memory, when a rule is edited."
+  },
+  {
+   "n": 29,
+   "title": "Step 2 with generated shelves: both checks pass",
+   "verdict": "pass",
+   "chapter": "step-2",
+   "date": "2026-11-07",
+   "summary": "Training on shelves that change every case taught Holmes to search a shelf he hasn't seen."
+  },
+  {
+   "n": 30,
+   "title": "Step 3, English: the held-out style fails",
+   "verdict": "fail",
+   "chapter": "step-3",
+   "date": "2026-11-08",
+   "summary": "One wording per meaning teaches the translator those wordings, not English."
+  },
+  {
+   "n": 31,
+   "title": "Step 3, second run: many wordings, still a fail, from three patterns",
+   "verdict": "fail",
+   "chapter": "step-3",
+   "date": "2026-11-08",
+   "summary": "Seen in many wordings, the translator reads new sentence patterns; what it got wrong were patterns that mean something else in training."
+  },
+  {
+   "n": 32,
+   "title": "Step 3, third run: close, still a fail",
+   "verdict": "fail",
+   "chapter": "step-3",
+   "date": "2026-11-08",
+   "summary": "3.5% wrong sentences still cost 8.5 points, because a case has many sentences."
+  },
+  {
+   "n": 33,
+   "title": "Step 3, prefix LM: better on new words, not on new patterns",
+   "verdict": "finding",
+   "chapter": "step-3",
+   "date": "2026-11-08",
+   "summary": "Reading the sentence both ways helps with new words, not with new sentence patterns."
+  },
+  {
+   "n": 34,
+   "title": "Step 3, a deeper prefix LM: the best yet, still a fail",
+   "verdict": "fail",
+   "chapter": "step-3",
+   "date": "2026-11-08",
+   "summary": "Size helps with both new words and new patterns, but not enough alone."
+  },
+  {
+   "n": 35,
+   "title": "Step 3, many more wordings: no better, and the held-out set changed with them",
+   "verdict": "finding",
+   "chapter": "step-3",
+   "date": "2026-11-08",
+   "summary": "The held-out score depends on which patterns the hash holds out."
+  },
+  {
+   "n": 36,
+   "title": "Step 3b, level 1, first run: right at training sizes, stops at them on bigger cases",
+   "verdict": "finding",
+   "chapter": "step-3b",
+   "date": "2026-11-08",
+   "summary": "Weighing evidence is learned exactly; going on past the training sizes is not. Numbers as whole words made the test partly unfair (found before the results, idea.md)."
+  },
+  {
+   "n": 37,
+   "title": "Step 3b, level 1, second run: the limit moves into the lists",
+   "verdict": "finding",
+   "chapter": "step-3b",
+   "date": "2026-11-08",
+   "summary": "Holmes learns a count, not \"to the end of the list\"."
+  },
+  {
+   "n": 38,
+   "title": "Step 3b pilots: a one-line memory plus padded lists removes the count limit",
+   "verdict": "finding",
+   "chapter": "step-3b",
+   "date": "2026-11-08",
+   "summary": "A one-line memory alone doesn't stop the count: he counts places in the case's lists instead. Full traces had hidden weak rule lookups. What's left on bigger cases is arithmetic on numbers beyond training and lookups in long cases."
+  },
+  {
+   "n": 39,
+   "title": "Step 3b, level 1, third run: answers pass, valid lines don't; the arithmetic held out was never trained",
+   "verdict": "mixed",
+   "chapter": "step-3b",
+   "date": "2026-11-08",
+   "summary": "Digits made every number writable, not computable. Practice lines from the start delay the rule lookup."
+  },
+  {
+   "n": 40,
+   "title": "Step 3b, level 1, fourth run: PASS",
+   "verdict": "pass",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "With the numbers practised, more suspects is solved and more clues is nearly so."
+  },
+  {
+   "n": 41,
+   "title": "Step 3b, level 2 (chains): PASS, but check A collapses",
+   "verdict": "mixed",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "Level 2 is learned, but the old skills pay for it."
+  },
+  {
+   "n": 42,
+   "title": "Step 3b, level 3 (explaining away), run 1: FAIL on the last line",
+   "verdict": "fail",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "The sums are learned; the division is not."
+  },
+  {
+   "n": 43,
+   "title": "Step 3b, level 3, run 2 (the scratchstore): valid 89.4, FAIL; the division is solved",
+   "verdict": "fail",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "The scratchstore removes the answer-line errors entirely."
+  },
+  {
+   "n": 44,
+   "title": "Step 3b, level 3, run 3 (the scratchstore, longer): valid 92.7, FAIL",
+   "verdict": "fail",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "More training helps slowly (89.4 → 92.7), and only the 5-clue sets miss."
+  },
+  {
+   "n": 45,
+   "title": "Step 3b, level 5 run 1 and level 3 run 4 (padded), trained together: valid 84.4 and 92.7, both FAIL",
+   "verdict": "fail",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "Padding didn't help: level 3 valid is unchanged at 92.7. The first wrong line is almost always a rule lookup."
+  },
+  {
+   "n": 46,
+   "title": "Size pilot: small and base from scratch on level 5's data: neither learns the task; base is not clearly better by the recorded rule",
+   "verdict": "finding",
+   "chapter": "step-3b",
+   "date": "2026-11-09",
+   "summary": "Without the curriculum, small doesn't learn to read the case at all. Base learns some of it."
+  },
+  {
+   "n": 47,
+   "title": "Step 3b, rule lookups: level 5 run 2 PASSES (valid 95.6); level 3 run 5 fails (93.3)",
+   "verdict": "mixed",
+   "chapter": "step-3b",
+   "date": "2026-11-10",
+   "summary": "Lookups fix the rule errors. Level 3's remaining errors are arithmetic and story order, not lookups."
+  },
+  {
+   "n": 48,
+   "title": "Step 3b, running arithmetic in the scratchstore: level 5 run 3 (valid 93.7) and level 3 run 6 (93.2) both FAIL; level 1 drops 4.4",
+   "verdict": "fail",
+   "chapter": "step-3b",
+   "date": "2026-11-10",
+   "summary": "The store's arithmetic is copied right, but Holmes now has to subtract. The other errors are at the start of a story."
+  },
+  {
+   "n": 49,
+   "title": "Step 3b, the store subtracts and priors are looked up: level 3 run 7 PASSES (valid 98.9) and level 5 run 4 PASSES (96.9)",
+   "verdict": "pass",
+   "chapter": "step-3b",
+   "date": "2026-11-10",
+   "summary": "With every number worked out by the store, level 3 passes by a wide margin."
+  },
+  {
+   "n": 50,
+   "title": "Step 3b, level 6 run 1, finding the hidden facts: found 98.7, valid 94.8: FAIL by 0.2; check A drops 7.2",
+   "verdict": "fail",
+   "chapter": "step-3b",
+   "date": "2026-11-10",
+   "summary": "Holmes finds the hidden facts. Check A's drop is most likely the mix."
+  },
+  {
+   "n": 51,
+   "title": "Step 3b, level 6 run 2, the store gives the next line about the culprit: found 99.8, valid 96.8: PASS; old skills PASS",
+   "verdict": "pass",
+   "chapter": "step-3b",
+   "date": "2026-11-10",
+   "summary": "Keeping his place was the failure, and moving it to the store fixed it. Check A's drop was the mix."
+  },
+  {
+   "n": 52,
+   "title": "Component 1 Part A, which prompt makes GPT-OSS translate with the least leakage: no leakage; prompt 4 with the grammar, report half: kept 89.8, correct 78.0, unclear recall 98.0",
+   "verdict": "finding",
+   "chapter": "general",
+   "date": "2026-11-10",
+   "summary": "GPT-OSS doesn't write what it knows in place of what the sentence says. The leak it does have is refusal. \"Correct\" is limited by Baker's conventions, not meaning:."
+  },
+  {
+   "n": 53,
+   "title": "Component 1 Part B, Baker's coverage of general text: 23.4% of Wikipedia's sentences and 12.4% of OpenStax's translated in full, at most",
+   "verdict": "finding",
+   "chapter": "general",
+   "date": "2026-11-10",
+   "summary": "Baker says little of general text today: at most a quarter of encyclopedia sentences and an eighth of textbook ones, and likely nearer a tenth and a twentieth. Time and number come first, and they are most of the gap. Missing from the construct list: reference across sentences."
+  },
+  {
+   "n": 54,
+   "title": "Component 1 Part C, Holmes with a sentence Baker can't say: the translator drops it as unclear (198 of 200) and Holmes names the suspect with the alibi as before",
+   "verdict": "finding",
+   "chapter": "general",
+   "date": "2026-11-10",
+   "summary": "The translator is safe and the gap is silent. The two lines with new words changed nothing. Holmes reasons from the case, not from what his words usually mean."
+  },
+  {
+   "n": 55,
+   "title": "The Baker extension, all constructs at once (g1) and a top-up with more culprit cases (g1c): constructs and unsure pass, then check A or the levels' valid fails",
+   "verdict": "mixed",
+   "chapter": "general",
+   "date": "2026-11-12",
+   "summary": "The constructs and `unsure` are data problems, and more data fixes them. Slots make binding hard in long cases. A short top-up tilted to one procedure leaks it into the others. On the basics, the weak points are negative conditions and binding."
+  },
+  {
+   "n": 56,
+   "title": "From scratch on one standing mix (s1): check A 40.5 and shelves pass, the levels collapse (valid 0)",
+   "verdict": "mixed",
+   "chapter": "general",
+   "date": "2026-11-12",
+   "summary": "The standing mix stops the forgetting. From scratch in slots, Holmes never learns to read a suspect's fact from a long case."
+  },
+  {
+   "n": 57,
+   "title": "The standing mix from g1 (s2, s2b, s2c): a build bug behind unsure, then deduction traded against the levels; s2c passes every bar",
+   "verdict": "pass",
+   "chapter": "general",
+   "date": "2026-11-14",
+   "summary": "A share in the design is not a share in the data until counted. Deduction and the levels compete in the 7.4M model."
+  },
+  {
+   "n": 58,
+   "title": "The translator for the new Baker (Component 1 again): no leaks, coverage up, and most of the rest lossy",
+   "verdict": "finding",
+   "chapter": "general",
+   "date": "2026-11-14",
+   "summary": "The translator doesn't leak, and much of what it loses is the prompt's fault."
+  },
+  {
+   "n": 59,
+   "title": "Prompt 8 for the translator: gaps flagged in a quarter of sentences, and the real silent losses are the final extension's constructs",
+   "verdict": "finding",
+   "chapter": "general",
+   "date": "2026-11-15",
+   "summary": "Prompt 8 flags gaps, and the silent losses left are what the final Baker extension adds."
+  }
+ ],
+ "charts": {
+  "store_scale": {
+   "title": "The store-scale test: finding the rule, not speed, is the problem",
+   "source": "idea.md §0, store scale test (2026-11-11); runs/g1-all-s0, 200 seen-shelf + 200 held-shelf cases",
+   "lines": [
+    538,
+    20000,
+    200000,
+    2000000
+   ],
+   "seen": [
+    98.5,
+    82.5,
+    48.5,
+    30.0
+   ],
+   "held": [
+    97.0,
+    85.0,
+    54.0,
+    29.0
+   ],
+   "recall": [
+    100,
+    33.4,
+    20.4,
+    13.5
+   ],
+   "chance": 30
+  },
+  "abduction": {
+   "title": "Abduction ladder: valid traces at each level's final run",
+   "source": "results.md §40, §41, §49, §51",
+   "levels": [
+    "Level 1",
+    "Level 2",
+    "Level 3",
+    "Level 5",
+    "Level 6"
+   ],
+   "valid": [
+    96.2,
+    95.5,
+    98.9,
+    96.9,
+    96.8
+   ],
+   "cases": [
+    40,
+    41,
+    49,
+    49,
+    51
+   ],
+   "bar": 95
+  }
+ }
+}

@@ -1,0 +1,45 @@
+---
+import CaseCard from "./CaseCard.astro";
+import VerdictStrip from "./VerdictStrip.astro";
+import { site, VERDICT, type Verdict } from "../lib";
+const chapters = site.chapters.map((ch: any, i: number) => {
+  const next = site.chapters[i + 1]?.from ?? Infinity;
+  return { ...ch, cases: site.cases.filter((c) => c.n >= ch.from && c.n < next) };
+}).filter((ch: any) => ch.cases.length).reverse();     // newest chapter first
+---
+<div class="cb-list">
+  <p class="lede">Every section of the research log, with its verdict. {site.verdicts.fail} fails and {site.verdicts.mixed} mixed results are published alongside {site.verdicts.pass} passes, because the fails are where the design changed.</p>
+  <VerdictStrip />
+  <div class="filters" role="group" aria-label="Filter by verdict">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    {(Object.keys(VERDICT) as Verdict[]).map((k) => <button type="button" data-f={k} aria-pressed="false">{VERDICT[k].icon} {VERDICT[k].label}</button>)}
+  </div>
+  {chapters.map((ch: any) => (
+    <section class="chapter">
+      <h3>{ch.title}</h3>
+      <p class="muted small">{ch.blurb}</p>
+      <div class="cards">{[...ch.cases].reverse().map((c: any) => <CaseCard c={c} />)}</div>
+    </section>
+  ))}
+</div>
+<div class="cb-detail" hidden>
+  <div class="nav">
+    <button type="button" class="btn ghost back">← All cases</button>
+    <span class="pager"><button type="button" class="btn ghost prev" aria-label="Previous case">‹</button><button type="button" class="btn ghost next" aria-label="Next case">›</button></span>
+  </div>
+  <article class="doc" aria-live="polite"></article>
+</div>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 22px 0 6px; }
+  .filters button { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); padding: 6px 12px; font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--yellow); color: #000; border-color: var(--yellow); }
+  .chapter { margin-top: 28px; }
+  .chapter h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .cards { display: grid; gap: 8px; margin-top: 12px; }
+  @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .nav { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+  .pager { display: flex; gap: 6px; }
+  :global(.cb-detail .doc h1) { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  :global([hidden]) { display: none !important; }
+</style>

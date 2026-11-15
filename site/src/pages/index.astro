@@ -1,0 +1,157 @@
+---
+import Base from "../layouts/Base.astro";
+import Overlay from "../components/Overlay.astro";
+import AboutPanel from "../components/AboutPanel.astro";
+import RoadmapPanel from "../components/RoadmapPanel.astro";
+import CasebookPanel from "../components/CasebookPanel.astro";
+import StorePanel from "../components/StorePanel.astro";
+import "../styles/trace.css";
+import examples from "../data/examples.json";
+import { API, site, paramsShort } from "../lib";
+
+const menu = [
+  { id: "about", label: "About", key: "A" },
+  { id: "roadmap", label: "Roadmap", key: "R" },
+  { id: "casebook", label: "Casebook", key: "C" },
+  { id: "store", label: "Store", key: "S" },
+];
+// The opening demo: the first case marked for the hero that the current model solved with every line valid.
+const demo = examples.findIndex((e: any) => e.hero && e.answer === e.truth && e.valid);
+const caseIndex = site.cases.map((c) => ({ n: c.n, title: c.title }));
+---
+<Base>
+  <div class="app">
+    <header class="hud">
+      <a class="brand" href="#" aria-label={`${site.model_name} home`}>
+        <span class="mark" aria-hidden="true"></span>
+        <span class="glitch on" data-text={site.model_name}>{site.model_name}</span>
+        <small>// {site.project_name}</small>
+      </a>
+      <div class="uplink" id="uplink" data-api={API} data-state="wait">
+        <i aria-hidden="true"></i><span>Linking…</span>
+      </div>
+      <nav class="menu" aria-label="Panels">
+        {menu.map((m) => <a href={`#${m.id}`} data-open={m.id}><kbd>{m.key}</kbd>{m.label}</a>)}
+      </nav>
+    </header>
+
+    <main class="feed" id="feed" aria-live="polite">
+      <div class="msg holmes intro">
+        <div class="who"><span class="av" aria-hidden="true">H</span>Holmes <em>// {paramsShort} params · trained from scratch</em></div>
+        <div class="bubble">
+          <p class="hello">I reason. I don't remember.</p>
+          <p>
+            I'm a small model that learned to reason from generated cases, with no pretraining and no web text.
+            I keep no facts in my weights: when I need a rule, I ask my store. Every line I write is checked by a referee.
+          </p>
+          <p>Give me some facts and a yes-or-no question, and I'll show you every step.</p>
+          <div class="intro-actions">
+            <a class="btn ghost" href="#about" data-open="about">What is this?</a>
+            <a class="btn ghost cyan" href="#roadmap" data-open="roadmap">Where it's going</a>
+            <a class="btn ghost cyan" href="#casebook" data-open="casebook">{site.cases.length} experiments</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="dock">
+      <div class="chips" role="list" aria-label="Saved cases">
+        {examples.map((e: any, i: number) => (
+          <button type="button" role="listitem" class="chip-btn" data-example={i} title={e.blurb}>
+            <span class={e.answer === e.truth && e.valid ? "ok" : "slip"} aria-hidden="true"></span>{e.title}
+          </button>
+        ))}
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr" for="input">Your case</label>
+        <textarea id="input" rows="3" spellcheck="false" placeholder={"rex is-dog\nrex not barks\nis rex breathes-air ?"}></textarea>
+        <div class="side">
+          <button class="btn send" type="submit" id="send">Solve <span aria-hidden="true">▸</span></button>
+          <span class="hint"><kbd>ctrl</kbd>+<kbd>↵</kbd></span>
+        </div>
+      </form>
+      <p class="fine">
+        One fact per line, last line the question. Words are lowercase-with-hyphens; properties come from the <a href="#store" data-open="store">store</a>.
+        Add your own rules too: <code>if x is-dragon then x breathes-fire</code>.
+      </p>
+    </footer>
+  </div>
+
+  <Overlay id="about" title="About Holmes" code="01"><AboutPanel /></Overlay>
+  <Overlay id="roadmap" title="Roadmap · Release 1" code="02"><RoadmapPanel /></Overlay>
+  <Overlay id="casebook" title="Casebook" code="03" wide><CasebookPanel /></Overlay>
+  <Overlay id="store" title="Knowledge store" code="04"><StorePanel /></Overlay>
+
+  <script type="application/json" id="examples-data" set:html={JSON.stringify(examples)}></script>
+  <script type="application/json" id="cases-data" set:html={JSON.stringify(caseIndex)}></script>
+  <div id="boot" data-demo={demo}></div>
+</Base>
+
+<script>
+  import "../scripts/app";
+</script>
+
+<style>
+  .app { position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100dvh; max-width: 1040px; margin: 0 auto; }
+  .hud { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand .glitch { font: 700 1.55rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+  .brand small { font: 500 .64rem var(--mono); letter-spacing: .16em; color: var(--ink-3); text-transform: uppercase; }
+  .mark { width: 16px; height: 16px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); box-shadow: 0 0 12px var(--yellow); }
+  .uplink { display: inline-flex; align-items: center; gap: 8px; font: 600 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 6px 10px; border: 1px solid var(--line); }
+  .uplink i { width: 7px; height: 7px; background: var(--ink-3); }
+  .uplink[data-state="in"] { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 35%, var(--line)); }
+  .uplink[data-state="in"] i { background: var(--mint); box-shadow: 0 0 8px var(--mint); animation: blink 2s steps(2) infinite; }
+  .uplink[data-state="out"] { color: var(--yellow); }
+  .uplink[data-state="out"] i { background: var(--yellow); }
+  @keyframes blink { 50% { opacity: .35; } }
+  .menu { display: flex; gap: 2px; margin-left: auto; }
+  .menu a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; color: var(--ink-2); text-decoration: none; font: 700 .86rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; border: 1px solid transparent; }
+  .menu a:hover, .menu a[aria-current="true"] { color: var(--yellow); border-color: var(--yellow-dim); background: var(--yellow-soft); }
+  .menu kbd { font-size: .62rem; color: var(--ink-3); }
+  @media (max-width: 720px) {
+    .hud { gap: 8px 10px; }
+    .menu { order: 3; width: 100%; margin: 0; justify-content: space-between; }
+    .menu a { padding: 7px 6px; font-size: .78rem; }
+    .menu kbd { display: none; }
+    .uplink { margin-left: auto; }
+    .brand small { display: none; }
+  }
+
+  .feed { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 16px 10px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
+  :global(.msg) { max-width: 100%; display: flex; flex-direction: column; gap: 6px; animation: msg-in .3s ease both; }
+  @keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  :global(.msg .who) { display: flex; align-items: center; gap: 8px; font: 700 .78rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); flex-wrap: wrap; }
+  :global(.msg .who em) { font: 500 .64rem var(--mono); letter-spacing: .1em; color: var(--ink-3); font-style: normal; text-transform: none; }
+  :global(.msg .av) { width: 22px; height: 22px; display: grid; place-items: center; background: var(--yellow); color: #000; font: 700 .8rem var(--display); clip-path: var(--chamfer-sm); }
+  :global(.msg .bubble) { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-left: 2px solid var(--yellow); padding: 14px 16px; clip-path: var(--chamfer); min-width: 0; }
+  :global(.msg.you) { align-self: flex-end; max-width: min(560px, 92%); }
+  :global(.msg.you .who) { color: var(--cyan); justify-content: flex-end; }
+  :global(.msg.you .av) { background: var(--cyan); }
+  :global(.msg.you .bubble) { border-left: 1px solid var(--line); border-right: 2px solid var(--cyan); font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  :global(.msg.sys .bubble) { border-left-color: var(--red); color: var(--ink-2); }
+  :global(.msg.sys .who) { color: var(--red-ink); }
+  :global(.msg .tools) { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  :global(.msg .src) { font: 600 .62rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  :global(.msg .src.live) { color: var(--mint); }
+  .hello { font: 700 1.5rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin-bottom: .5em; }
+  .intro .bubble p:not(.hello) { color: var(--ink-2); }
+  .intro-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  .dock { min-width: 0; border-top: 1px solid var(--line); padding: 10px 16px 12px; background: linear-gradient(0deg, rgba(10, 11, 16, .96), rgba(10, 11, 16, .8)); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  .chip-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--line-2); color: var(--ink-2); font: 600 .7rem/1 var(--mono); letter-spacing: .06em; cursor: pointer; clip-path: var(--chamfer-sm); }
+  .chip-btn:hover { color: var(--yellow); border-color: var(--yellow-dim); }
+  .chip-btn span { width: 6px; height: 6px; }
+  .chip-btn .ok { background: var(--mint); }
+  .chip-btn .slip { background: var(--red); }
+  .composer { display: flex; gap: 10px; align-items: stretch; }
+  .composer textarea { flex: 1; min-width: 0; resize: none; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-2); font: 500 .88rem/1.5 var(--mono); clip-path: var(--chamfer-sm); }
+  .composer textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow) inset; }
+  .side { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 6px; }
+  .send { justify-content: center; padding: 12px 18px; }
+  .hint { font-size: .7rem; color: var(--ink-3); text-align: center; }
+  .fine { font-size: .74rem; color: var(--ink-3); margin: 8px 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 560px) { .hint, .fine { display: none; } }
+</style>

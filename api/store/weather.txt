@@ -1,0 +1,107 @@
+# weather
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x is-winter then x is-cold .
+if x is-summer then x is-hot .
+if x is-spring then x is-mild .
+if x is-autumn then x is-mild .
+if x is-cold then x not is-hot .
+if x is-hot then x not is-cold .
+if x is-mild then x not is-cold .
+if x is-mild then x not is-hot .
+if x is-cloudy then x not is-sunny .
+if x is-sunny then x not is-cloudy .
+if x is-sunny then x has-long-shadows .
+if x is-rainy then x is-cloudy .
+if x is-rainy then x is-wet-outside .
+if x is-snowy then x is-cloudy .
+if x is-snowy then x is-cold .
+if x is-snowy then x has-white-ground .
+if x is-stormy then x is-rainy .
+if x is-stormy then x is-windy .
+if x is-stormy then x has-lightning .
+if x has-lightning then x has-thunder .
+if x has-lightning then x is-unsafe-on-hills .
+if x has-lightning then x is-unsafe-under-trees .
+if x is-gale then x is-windy .
+if x is-gale then x brings-down-branches .
+if x brings-down-branches then x blocks-roads .
+if x blocks-roads then x delays-travel .
+if x is-foggy then x has-poor-visibility .
+if x is-foggy then x is-damp .
+if x has-poor-visibility then x delays-travel .
+if x has-poor-visibility then x closes-airports .
+if x is-wet-outside then x has-slippery-roads .
+if x has-slippery-roads then x has-more-accidents .
+if x has-more-accidents then x delays-travel .
+if x is-rainy and x is-cold then x has-sleet .
+if x has-sleet then x has-slippery-roads .
+if x is-wet-outside and x is-freezing then x has-ice .
+if x is-freezing then x is-cold .
+if x is-freezing then x freezes-ponds .
+if x has-ice then x has-slippery-roads .
+if x has-ice then x bursts-pipes .
+if x bursts-pipes then x floods-houses .
+if x is-long-rain then x is-rainy .
+if x is-long-rain then x soaks-the-ground .
+if x soaks-the-ground then x raises-rivers .
+if x raises-rivers then x risks-flood .
+if x risks-flood then x closes-bridges .
+if x risks-flood then x floods-houses .
+if x closes-bridges then x delays-travel .
+if x floods-houses then x ruins-carpets .
+if x soaks-the-ground and x is-hilly then x risks-landslide .
+if x risks-landslide then x blocks-roads .
+if x is-drought then x is-dry-season .
+if x is-drought then x lowers-rivers .
+if x is-dry-season then x not is-rainy .
+if x is-dry-season then x dries-the-soil .
+if x dries-the-soil then x harms-crops .
+if x harms-crops then x raises-food-prices .
+if x lowers-rivers then x harms-fish .
+if x lowers-rivers then x limits-water-use .
+if x is-dry-season and x is-hot then x risks-wildfire .
+if x risks-wildfire and x is-windy then x spreads-fire-fast .
+if x spreads-fire-fast then x forces-evacuation .
+if x risks-wildfire then x bans-campfires .
+if x is-heatwave then x is-hot .
+if x is-heatwave then x strains-the-power-grid .
+if x strains-the-power-grid then x risks-blackout .
+if x risks-blackout then x stops-trains .
+if x stops-trains then x delays-travel .
+if x is-heatwave then x causes-heatstroke .
+if x is-hot and x is-humid then x feels-hotter .
+if x feels-hotter then x causes-heatstroke .
+if x is-humid then x is-damp .
+if x is-damp then x grows-mould .
+if x grows-mould then x harms-old-books .
+if x is-coast then x has-sea-breeze .
+if x is-coast and x is-stormy then x has-high-waves .
+if x has-high-waves then x cancels-ferries .
+if x has-high-waves then x erodes-cliffs .
+if x cancels-ferries then x delays-travel .
+if x is-mountain then x is-cold .
+if x is-mountain then x has-thin-air .
+if x is-mountain and x is-snowy then x risks-avalanche .
+if x risks-avalanche then x closes-passes .
+if x closes-passes then x delays-travel .
+if x is-desert then x has-little-rain .
+if x is-desert then x has-cold-nights .
+if x has-little-rain then x has-few-plants .
+if x is-tropics then x is-humid .
+if x is-tropics then x is-hot .
+if x is-low-pressure then x is-cloudy .
+if x is-high-pressure then x is-calm .
+if x is-calm then x not is-windy .
+if x is-windy then x dries-laundry .
+if x is-windy and x is-sunny then x suits-sailing .
+if x is-calm and x is-cold then x is-frosty .
+if x is-frosty then x kills-young-plants .
+if x kills-young-plants then x harms-crops .
+if x is-snowy and x is-windy then x is-blizzard .
+if x is-blizzard then x has-poor-visibility .
+if x is-blizzard then x closes-schools .
+if x upstream-of y and x raises-rivers then y risks-flood .
+if x upstream-of y and x lowers-rivers then y limits-water-use .
+if x near y and y spreads-fire-fast then x forces-evacuation .
+if x near y and y is-stormy then x is-windy .

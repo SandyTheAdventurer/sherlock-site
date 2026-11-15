@@ -1,0 +1,115 @@
+[
+ {
+  "id": "0",
+  "name": "Reasoning deeper",
+  "what": "GRPO, plain extra training (control), worked solutions to depth 8",
+  "bar": "The highest share of valid traces on depth 7-10 tests, losing no more than 2 points on depths 0-6. The rule was fixed before the results.",
+  "status": "done",
+  "note": "GRPO, plain extra training and worked solutions to depth 8 compared by a rule fixed in advance.",
+  "cases": [
+   16
+  ]
+ },
+ {
+  "id": "1",
+  "name": "Open language",
+  "what": "A translator from any names onto Holmes's fixed vocabulary, so unseen names work; plus `or`, `someone` and `the same person`, all covered by the checker.",
+  "bar": "Today's test splits, rewritten in the new format, are within 2 points of today's valid-trace scores; unseen names score within 5 points of seen ones",
+  "status": "passed",
+  "note": "A translator maps any names onto Holmes's own words; unseen names score within 0.1 points of seen ones.",
+  "cases": [
+   26,
+   27
+  ]
+ },
+ {
+  "id": "2",
+  "name": "Knowledge stores",
+  "what": "Shared shelves of general rules (mathematics, physics, …) that Holmes asks; one shelf held out",
+  "bar": "A held-out shelf works within 5 points of the trained shelves; edited rules are followed at least 90% of the time",
+  "status": "passed",
+  "note": "With generated shelves, a held-out shelf scores 96.1 against 99.5 seen, and edited rules are followed 99.8% of the time.",
+  "cases": [
+   29
+  ]
+ },
+ {
+  "id": "3",
+  "name": "English",
+  "what": "A translator from English into Baker; the core stays frozen",
+  "bar": "On English written in a style held out from training, accuracy is within 5 points of the same cases in Baker",
+  "status": "rerouted",
+  "note": "The from-scratch translator (Wiggins) missed the held-out-style bar in every run. English now enters through a pretrained translator that never sees the question, while Wiggins is benched.",
+  "cases": [
+   30,
+   35
+  ]
+ },
+ {
+  "id": "3b",
+  "name": "Abduction",
+  "what": "Cases where the clues leave several answers possible; Holmes names the most likely, with a probability",
+  "bar": "Level 1 (of 5, design below): on held-out bigger cases he names a most likely suspect at least 90% of the time, his probability is within 10 points of the exact one at least 90% of the time, at least 95% of traces are valid, and both shares are within 5 points of training-size cases",
+  "status": "passed",
+  "note": "Levels 1, 2, 3, 5 and 6 pass (level 4 was skipped by decision). At level 6 Holmes finds the hidden facts himself.",
+  "cases": [
+   40,
+   41,
+   49,
+   51
+  ]
+ },
+ {
+  "id": "R1-gk",
+  "name": "General knowledge (Release 1)",
+  "what": "Baker widened beyond detective cases (numbers, time, reasons), stores built from textbooks, ConceptNet and Wikidata, translated on demand.",
+  "bar": "Each construct group passes its own held-out test while the old skills hold.",
+  "status": "active",
+  "note": "One model now holds every skill at once: s2c, trained on a standing mix, passes every bar. With the widened Baker, the translator fully renders 37.5% of Wikipedia's sentences (up from 23.4%) and 27.5% of OpenStax's (up from 12.4%). Most of the rest still loses something, and closing that gap is the work in progress.",
+  "cases": [
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58
+  ]
+ },
+ {
+  "id": "4",
+  "name": "Natural English",
+  "what": "Wiggins retrained on LLM rewrites of Baker lines, wording free (design below)",
+  "bar": "_Bar to be set before the step starts_, of step 3's kind: on English from a source held out from training, accuracy within a few points of Baker",
+  "status": "next",
+  "note": "Natural English, with wording left free. The bar is fixed before the step starts.",
+  "cases": []
+ },
+ {
+  "id": "5",
+  "name": "Conversation",
+  "what": "Several turns: the problem, his questions, your answers, \"why?\"",
+  "bar": "In held-out conversations, at least 80% of his questions are needed and at least 80% of the needed questions are asked; at least 90% of his explanations for right answers pass the checker",
+  "status": "planned",
+  "note": "Several turns: the problem, his questions, your answers, and \"why?\".",
+  "cases": []
+ },
+ {
+  "id": "6",
+  "name": "Learned Moriarty",
+  "what": "A model that invents cases to beat Holmes, using the stores",
+  "bar": "Holmes trained against Moriarty beats Holmes trained only on the programmed generator on held-out deep cases, by more than the gap between seeds",
+  "status": "planned",
+  "note": "A learned adversary that invents cases to beat Holmes.",
+  "cases": []
+ },
+ {
+  "id": "final",
+  "name": "Final test: MMLU-Pro, open book",
+  "what": "Law, philosophy, biology and health. Every opponent gets the same store, which is never written with the questions in mind.",
+  "bar": "Fixed by subject name before any question is read; no benchmark is run until step 6 is done.",
+  "status": "planned",
+  "note": "The Release 1 finish line.",
+  "cases": []
+ }
+]

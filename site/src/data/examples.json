@@ -1,0 +1,2692 @@
+[
+ {
+  "title": "The heatwave",
+  "blurb": "A four-step chain through the weather shelf.",
+  "hero": false,
+  "facts": [
+   "july is-heatwave"
+  ],
+  "question": "is july delays-travel",
+  "case": "july is-heatwave .\nis july delays-travel ?",
+  "answer": "unknown",
+  "truth": "true",
+  "valid": false,
+  "errors": [
+   "(78, 'repeated line')",
+   "(81, 'repeated line')",
+   "(102, 'wrong answer')"
+  ],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules delays-travel .",
+    "holmes": "ask rules has-a-scratch-on-their-face .",
+    "slots": "ask rules p78 .",
+    "english": "What do I know about delaying travel?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x blocks-roads then x delays-travel .",
+    "holmes": "got if x was-in-the-study then x has-a-scratch-on-their-face .",
+    "slots": "got if x p74 then x p78 .",
+    "english": "Anything that blocks roads delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-poor-visibility then x delays-travel .",
+    "holmes": "got if x was-in-the-library then x has-a-scratch-on-their-face .",
+    "slots": "got if x p63 then x p78 .",
+    "english": "Anything that has poor visibility delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-more-accidents then x delays-travel .",
+    "holmes": "got if x wears-glasses then x has-a-scratch-on-their-face .",
+    "slots": "got if x p155 then x p78 .",
+    "english": "Anything that has more accidents delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x closes-bridges then x delays-travel .",
+    "holmes": "got if x has-wax-on-their-boots then x has-a-scratch-on-their-face .",
+    "slots": "got if x p88 then x p78 .",
+    "english": "Anything that closes bridges delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x stops-trains then x delays-travel .",
+    "holmes": "got if x has-paint-on-their-sleeve then x has-a-scratch-on-their-face .",
+    "slots": "got if x p191 then x p78 .",
+    "english": "Anything that stops trains delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x cancels-ferries then x delays-travel .",
+    "holmes": "got if x has-sand-on-their-sleeve then x has-a-scratch-on-their-face .",
+    "slots": "got if x p148 then x p78 .",
+    "english": "Anything that cancels ferries delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x closes-passes then x delays-travel .",
+    "holmes": "got if x was-in-the-harbour then x has-a-scratch-on-their-face .",
+    "slots": "got if x p134 then x p78 .",
+    "english": "Anything that closes passes delays travel."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules blocks-roads .",
+    "holmes": "ask rules was-in-the-study .",
+    "slots": "ask rules p74 .",
+    "english": "What do I know about blocking roads?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x brings-down-branches then x blocks-roads .",
+    "holmes": "got if x has-ash-on-their-gloves then x was-in-the-study .",
+    "slots": "got if x p50 then x p74 .",
+    "english": "Anything that brings down branches blocks roads."
+   },
+   {
+    "kind": "got",
+    "words": "got if x blocks-roads then x delays-travel .",
+    "holmes": "got if x was-in-the-study then x has-a-scratch-on-their-face .",
+    "slots": "got if x p74 then x p78 .",
+    "english": "Anything that blocks roads delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x risks-landslide then x blocks-roads .",
+    "holmes": "got if x has-paint-on-their-gloves then x was-in-the-study .",
+    "slots": "got if x p172 then x p74 .",
+    "english": "Anything that risks landslide blocks roads."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules brings-down-branches .",
+    "holmes": "ask rules has-ash-on-their-gloves .",
+    "slots": "ask rules p50 .",
+    "english": "What do I know about bringing down branches?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-gale then x brings-down-branches .",
+    "holmes": "got if x has-oil-on-their-boots then x has-ash-on-their-gloves .",
+    "slots": "got if x p94 then x p50 .",
+    "english": "Every gale brings down branches."
+   },
+   {
+    "kind": "got",
+    "words": "got if x brings-down-branches then x blocks-roads .",
+    "holmes": "got if x has-ash-on-their-gloves then x was-in-the-study .",
+    "slots": "got if x p50 then x p74 .",
+    "english": "Anything that brings down branches blocks roads."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-gale .",
+    "holmes": "ask rules has-oil-on-their-boots .",
+    "slots": "ask rules p94 .",
+    "english": "What do I know about gales?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-gale then x is-windy .",
+    "holmes": "got if x has-oil-on-their-boots then x locked-the-door .",
+    "slots": "got if x p94 then x p92 .",
+    "english": "Every gale is windy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-gale then x brings-down-branches .",
+    "holmes": "got if x has-oil-on-their-boots then x has-ash-on-their-gloves .",
+    "slots": "got if x p94 then x p50 .",
+    "english": "Every gale brings down branches."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules risks-landslide .",
+    "holmes": "ask rules has-paint-on-their-gloves .",
+    "slots": "ask rules p172 .",
+    "english": "What do I know about risking landslide?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x soaks-the-ground and x is-hilly then x risks-landslide .",
+    "holmes": "got if x has-wax-on-their-sleeve and x was-in-the-orchard then x has-paint-on-their-gloves .",
+    "slots": "got if x p29 and x p25 then x p172 .",
+    "english": "Anything that soaks the ground and is hilly risks landslide."
+   },
+   {
+    "kind": "got",
+    "words": "got if x risks-landslide then x blocks-roads .",
+    "holmes": "got if x has-paint-on-their-gloves then x was-in-the-study .",
+    "slots": "got if x p172 then x p74 .",
+    "english": "Anything that risks landslide blocks roads."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules soaks-the-ground .",
+    "holmes": "ask rules has-wax-on-their-sleeve .",
+    "slots": "ask rules p29 .",
+    "english": "What do I know about soaking the ground?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-long-rain then x soaks-the-ground .",
+    "holmes": "got if x has-sand-on-their-gloves then x has-wax-on-their-sleeve .",
+    "slots": "got if x p12 then x p29 .",
+    "english": "Every long rain soaks the ground."
+   },
+   {
+    "kind": "got",
+    "words": "got if x soaks-the-ground then x raises-rivers .",
+    "holmes": "got if x has-wax-on-their-sleeve then x plays-the-piano .",
+    "slots": "got if x p29 then x p157 .",
+    "english": "Anything that soaks the ground raises rivers."
+   },
+   {
+    "kind": "got",
+    "words": "got if x soaks-the-ground and x is-hilly then x risks-landslide .",
+    "holmes": "got if x has-wax-on-their-sleeve and x was-in-the-orchard then x has-paint-on-their-gloves .",
+    "slots": "got if x p29 and x p25 then x p172 .",
+    "english": "Anything that soaks the ground and is hilly risks landslide."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-long-rain .",
+    "holmes": "ask rules has-sand-on-their-gloves .",
+    "slots": "ask rules p12 .",
+    "english": "What do I know about long rains?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-long-rain then x is-rainy .",
+    "holmes": "got if x has-sand-on-their-gloves then x has-clay-on-their-sleeve .",
+    "slots": "got if x p12 then x p154 .",
+    "english": "Every long rain is rainy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-long-rain then x soaks-the-ground .",
+    "holmes": "got if x has-sand-on-their-gloves then x has-wax-on-their-sleeve .",
+    "slots": "got if x p12 then x p29 .",
+    "english": "Every long rain soaks the ground."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-poor-visibility .",
+    "holmes": "ask rules was-in-the-library .",
+    "slots": "ask rules p63 .",
+    "english": "What do I know about having poor visibility?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-foggy then x has-poor-visibility .",
+    "holmes": "got if x has-ink-on-their-hands then x was-in-the-library .",
+    "slots": "got if x p192 then x p63 .",
+    "english": "Anything that is foggy has poor visibility."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-poor-visibility then x delays-travel .",
+    "holmes": "got if x was-in-the-library then x has-a-scratch-on-their-face .",
+    "slots": "got if x p63 then x p78 .",
+    "english": "Anything that has poor visibility delays travel."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-poor-visibility then x closes-airports .",
+    "holmes": "got if x was-in-the-library then x has-chalk-on-their-hands .",
+    "slots": "got if x p63 then x p20 .",
+    "english": "Anything that has poor visibility closes airports."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-blizzard then x has-poor-visibility .",
+    "holmes": "got if x has-ink-on-their-boots then x was-in-the-library .",
+    "slots": "got if x p24 then x p63 .",
+    "english": "Every blizzard has poor visibility."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-foggy .",
+    "holmes": "ask rules has-ink-on-their-hands .",
+    "slots": "ask rules p192 .",
+    "english": "What do I know about being foggy?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-foggy then x has-poor-visibility .",
+    "holmes": "got if x has-ink-on-their-hands then x was-in-the-library .",
+    "slots": "got if x p192 then x p63 .",
+    "english": "Anything that is foggy has poor visibility."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-foggy then x is-damp .",
+    "holmes": "got if x has-ink-on-their-hands then x owns-a-boat .",
+    "slots": "got if x p192 then x p170 .",
+    "english": "Anything that is foggy is damp."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-blizzard .",
+    "holmes": "ask rules has-ink-on-their-boots .",
+    "slots": "ask rules p24 .",
+    "english": "What do I know about blizzards?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-snowy and x is-windy then x is-blizzard .",
+    "holmes": "got if x has-soot-on-their-gloves and x locked-the-door then x has-ink-on-their-boots .",
+    "slots": "got if x p171 and x p92 then x p24 .",
+    "english": "Anything that is snowy and is windy is a blizzard."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-blizzard then x has-poor-visibility .",
+    "holmes": "got if x has-ink-on-their-boots then x was-in-the-library .",
+    "slots": "got if x p24 then x p63 .",
+    "english": "Every blizzard has poor visibility."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-blizzard then x closes-schools .",
+    "holmes": "got if x has-ink-on-their-boots then x burned-a-note .",
+    "slots": "got if x p24 then x p2 .",
+    "english": "Every blizzard closes schools."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-snowy .",
+    "holmes": "ask rules has-soot-on-their-gloves .",
+    "slots": "ask rules p171 .",
+    "english": "What do I know about being snowy?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-snowy then x is-cloudy .",
+    "holmes": "got if x has-soot-on-their-gloves then x climbed-the-wall .",
+    "slots": "got if x p171 then x p76 .",
+    "english": "Anything that is snowy is cloudy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-snowy then x is-cold .",
+    "holmes": "got if x has-soot-on-their-gloves then x was-in-the-garden .",
+    "slots": "got if x p171 then x p200 .",
+    "english": "Anything that is snowy is cold."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-snowy then x has-white-ground .",
+    "holmes": "got if x has-soot-on-their-gloves then x borrowed-a-key .",
+    "slots": "got if x p171 then x p35 .",
+    "english": "Anything that is snowy has white ground."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-mountain and x is-snowy then x risks-avalanche .",
+    "holmes": "got if x fed-the-horses and x has-soot-on-their-gloves then x drank-wine-at-dinner .",
+    "slots": "got if x p135 and x p171 then x p1 .",
+    "english": "Every mountain that is snowy risks avalanche."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-snowy and x is-windy then x is-blizzard .",
+    "holmes": "got if x has-soot-on-their-gloves and x locked-the-door then x has-ink-on-their-boots .",
+    "slots": "got if x p171 and x p92 then x p24 .",
+    "english": "Anything that is snowy and is windy is a blizzard."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-more-accidents .",
+    "holmes": "ask rules wears-glasses .",
+    "slots": "ask rules p155 .",
+    "english": "What do I know about having more accidents?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-slippery-roads then x has-more-accidents .",
+    "holmes": "got if x has-ash-on-their-boots then x wears-glasses .",
+    "slots": "got if x p99 then x p155 .",
+    "english": "Anything that has slippery roads has more accidents."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-more-accidents then x delays-travel .",
+    "holmes": "got if x wears-glasses then x has-a-scratch-on-their-face .",
+    "slots": "got if x p155 then x p78 .",
+    "english": "Anything that has more accidents delays travel."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-slippery-roads .",
+    "holmes": "ask rules has-ash-on-their-boots .",
+    "slots": "ask rules p99 .",
+    "english": "What do I know about having slippery roads?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wet-outside then x has-slippery-roads .",
+    "holmes": "got if x has-flour-on-their-coat then x has-ash-on-their-boots .",
+    "slots": "got if x p80 then x p99 .",
+    "english": "Anything that is wet outside has slippery roads."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-slippery-roads then x has-more-accidents .",
+    "holmes": "got if x has-ash-on-their-boots then x wears-glasses .",
+    "slots": "got if x p99 then x p155 .",
+    "english": "Anything that has slippery roads has more accidents."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-sleet then x has-slippery-roads .",
+    "holmes": "got if x rang-the-bell then x has-ash-on-their-boots .",
+    "slots": "got if x p138 then x p99 .",
+    "english": "Anything that has sleet has slippery roads."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-ice then x has-slippery-roads .",
+    "holmes": "got if x has-chalk-on-their-gloves then x has-ash-on-their-boots .",
+    "slots": "got if x p121 then x p99 .",
+    "english": "Anything that has ice has slippery roads."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-wet-outside .",
+    "holmes": "ask rules has-flour-on-their-coat .",
+    "slots": "ask rules p80 .",
+    "english": "What do I know about being wet outside?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-rainy then x is-wet-outside .",
+    "holmes": "got if x has-clay-on-their-sleeve then x has-flour-on-their-coat .",
+    "slots": "got if x p154 then x p80 .",
+    "english": "Anything that is rainy is wet outside."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wet-outside then x has-slippery-roads .",
+    "holmes": "got if x has-flour-on-their-coat then x has-ash-on-their-boots .",
+    "slots": "got if x p80 then x p99 .",
+    "english": "Anything that is wet outside has slippery roads."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wet-outside and x is-freezing then x has-ice .",
+    "holmes": "got if x has-flour-on-their-coat and x has-sand-on-their-boots then x has-chalk-on-their-gloves .",
+    "slots": "got if x p80 and x p127 then x p121 .",
+    "english": "Anything that is wet outside and is freezing has ice."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-rainy .",
+    "holmes": "ask rules has-clay-on-their-sleeve .",
+    "slots": "ask rules p154 .",
+    "english": "What do I know about being rainy?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-rainy then x is-cloudy .",
+    "holmes": "got if x has-clay-on-their-sleeve then x climbed-the-wall .",
+    "slots": "got if x p154 then x p76 .",
+    "english": "Anything that is rainy is cloudy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-rainy then x is-wet-outside .",
+    "holmes": "got if x has-clay-on-their-sleeve then x has-flour-on-their-coat .",
+    "slots": "got if x p154 then x p80 .",
+    "english": "Anything that is rainy is wet outside."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-stormy then x is-rainy .",
+    "holmes": "got if x has-wax-on-their-coat then x has-clay-on-their-sleeve .",
+    "slots": "got if x p109 then x p154 .",
+    "english": "Anything that is stormy is rainy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-rainy and x is-cold then x has-sleet .",
+    "holmes": "got if x has-clay-on-their-sleeve and x was-in-the-garden then x rang-the-bell .",
+    "slots": "got if x p154 and x p200 then x p138 .",
+    "english": "Anything that is rainy and is cold has sleet."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-long-rain then x is-rainy .",
+    "holmes": "got if x has-sand-on-their-gloves then x has-clay-on-their-sleeve .",
+    "slots": "got if x p12 then x p154 .",
+    "english": "Every long rain is rainy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-dry-season then x not is-rainy .",
+    "holmes": "got if x has-flour-on-their-boots then x not has-clay-on-their-sleeve .",
+    "slots": "got if x p115 then x not p154 .",
+    "english": "Anything that is dry season is not rainy."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-stormy .",
+    "holmes": "ask rules has-wax-on-their-coat .",
+    "slots": "ask rules p109 .",
+    "english": "What do I know about being stormy?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-stormy then x is-rainy .",
+    "holmes": "got if x has-wax-on-their-coat then x has-clay-on-their-sleeve .",
+    "slots": "got if x p109 then x p154 .",
+    "english": "Anything that is stormy is rainy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-stormy then x is-windy .",
+    "holmes": "got if x has-wax-on-their-coat then x locked-the-door .",
+    "slots": "got if x p109 then x p92 .",
+    "english": "Anything that is stormy is windy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-stormy then x has-lightning .",
+    "holmes": "got if x has-wax-on-their-coat then x lit-a-candle .",
+    "slots": "got if x p109 then x p52 .",
+    "english": "Anything that is stormy has lightning."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-coast and x is-stormy then x has-high-waves .",
+    "holmes": "got if x has-mud-on-their-coat and x has-wax-on-their-coat then x has-chalk-on-their-sleeve .",
+    "slots": "got if x p8 and x p109 then x p103 .",
+    "english": "Every coast that is stormy has high waves."
+   },
+   {
+    "kind": "got",
+    "words": "got if x near y and y is-stormy then x is-windy .",
+    "holmes": "got if x warned y and y has-wax-on-their-coat then x locked-the-door .",
+    "slots": "got if x p145 y and y p109 then x p92 .",
+    "english": "If X is near Y and Y is stormy, then X is windy."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-sleet .",
+    "holmes": "ask rules rang-the-bell .",
+    "slots": "ask rules p138 .",
+    "english": "What do I know about having sleet?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-rainy and x is-cold then x has-sleet .",
+    "holmes": "got if x has-clay-on-their-sleeve and x was-in-the-garden then x rang-the-bell .",
+    "slots": "got if x p154 and x p200 then x p138 .",
+    "english": "Anything that is rainy and is cold has sleet."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-sleet then x has-slippery-roads .",
+    "holmes": "got if x rang-the-bell then x has-ash-on-their-boots .",
+    "slots": "got if x p138 then x p99 .",
+    "english": "Anything that has sleet has slippery roads."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-ice .",
+    "holmes": "ask rules has-chalk-on-their-gloves .",
+    "slots": "ask rules p121 .",
+    "english": "What do I know about having ice?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wet-outside and x is-freezing then x has-ice .",
+    "holmes": "got if x has-flour-on-their-coat and x has-sand-on-their-boots then x has-chalk-on-their-gloves .",
+    "slots": "got if x p80 and x p127 then x p121 .",
+    "english": "Anything that is wet outside and is freezing has ice."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-ice then x has-slippery-roads .",
+    "holmes": "got if x has-chalk-on-their-gloves then x has-ash-on-their-boots .",
+    "slots": "got if x p121 then x p99 .",
+    "english": "Anything that has ice has slippery roads."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-ice then x bursts-pipes .",
+    "holmes": "got if x has-chalk-on-their-gloves then x has-flour-on-their-hands .",
+    "slots": "got if x p121 then x p59 .",
+    "english": "Anything that has ice bursts pipes."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-sleet .",
+    "holmes": "ask rules rang-the-bell .",
+    "slots": "ask rules p138 .",
+    "english": "What do I know about having sleet?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-rainy and x is-cold then x has-sleet .",
+    "holmes": "got if x has-clay-on-their-sleeve and x was-in-the-garden then x rang-the-bell .",
+    "slots": "got if x p154 and x p200 then x p138 .",
+    "english": "Anything that is rainy and is cold has sleet."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-sleet then x has-slippery-roads .",
+    "holmes": "got if x rang-the-bell then x has-ash-on-their-boots .",
+    "slots": "got if x p138 then x p99 .",
+    "english": "Anything that has sleet has slippery roads."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules has-more-accidents .",
+    "holmes": "ask rules wears-glasses .",
+    "slots": "ask rules p155 .",
+    "english": "What do I know about having more accidents?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-slippery-roads then x has-more-accidents .",
+    "holmes": "got if x has-ash-on-their-boots then x wears-glasses .",
+    "slots": "got if x p99 then x p155 .",
+    "english": "Anything that has slippery roads has more accidents."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-more-accidents then x delays-travel .",
+    "holmes": "got if x wears-glasses then x has-a-scratch-on-their-face .",
+    "slots": "got if x p155 then x p78 .",
+    "english": "Anything that has more accidents delays travel."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules closes-bridges .",
+    "holmes": "ask rules has-wax-on-their-boots .",
+    "slots": "ask rules p88 .",
+    "english": "What do I know about closing bridges?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x risks-flood then x closes-bridges .",
+    "holmes": "got if x smokes-a-pipe then x has-wax-on-their-boots .",
+    "slots": "got if x p128 then x p88 .",
+    "english": "Anything that risks flood closes bridges."
+   },
+   {
+    "kind": "got",
+    "words": "got if x closes-bridges then x delays-travel .",
+    "holmes": "got if x has-wax-on-their-boots then x has-a-scratch-on-their-face .",
+    "slots": "got if x p88 then x p78 .",
+    "english": "Anything that closes bridges delays travel."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules risks-flood .",
+    "holmes": "ask rules smokes-a-pipe .",
+    "slots": "ask rules p128 .",
+    "english": "What do I know about risking flood?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x raises-rivers then x risks-flood .",
+    "holmes": "got if x plays-the-piano then x smokes-a-pipe .",
+    "slots": "got if x p157 then x p128 .",
+    "english": "Anything that raises rivers risks flood."
+   },
+   {
+    "kind": "got",
+    "words": "got if x risks-flood then x closes-bridges .",
+    "holmes": "got if x smokes-a-pipe then x has-wax-on-their-boots .",
+    "slots": "got if x p128 then x p88 .",
+    "english": "Anything that risks flood closes bridges."
+   },
+   {
+    "kind": "got",
+    "words": "got if x risks-flood then x floods-houses .",
+    "holmes": "got if x smokes-a-pipe then x has-wax-on-their-gloves .",
+    "slots": "got if x p128 then x p91 .",
+    "english": "Anything that risks flood floods houses."
+   },
+   {
+    "kind": "got",
+    "words": "got if x upstream-of y and x raises-rivers then y risks-flood .",
+    "holmes": "got if x argued-with y and x plays-the-piano then y smokes-a-pipe .",
+    "slots": "got if x p89 y and x p157 then y p128 .",
+    "english": "If X is upstream of Y and X raises rivers, then Y risks flood."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules raises-rivers .",
+    "holmes": "ask rules plays-the-piano .",
+    "slots": "ask rules p157 .",
+    "english": "What do I know about raising rivers?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x soaks-the-ground then x raises-rivers .",
+    "holmes": "got if x has-wax-on-their-sleeve then x plays-the-piano .",
+    "slots": "got if x p29 then x p157 .",
+    "english": "Anything that soaks the ground raises rivers."
+   },
+   {
+    "kind": "got",
+    "words": "got if x raises-rivers then x risks-flood .",
+    "holmes": "got if x plays-the-piano then x smokes-a-pipe .",
+    "slots": "got if x p157 then x p128 .",
+    "english": "Anything that raises rivers risks flood."
+   },
+   {
+    "kind": "got",
+    "words": "got if x upstream-of y and x raises-rivers then y risks-flood .",
+    "holmes": "got if x argued-with y and x plays-the-piano then y smokes-a-pipe .",
+    "slots": "got if x p89 y and x p157 then y p128 .",
+    "english": "If X is upstream of Y and X raises rivers, then Y risks flood."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules upstream-of .",
+    "holmes": "ask rules argued-with .",
+    "slots": "ask rules p89 .",
+    "english": "What do I know about being upstream of something?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x upstream-of y and x raises-rivers then y risks-flood .",
+    "holmes": "got if x argued-with y and x plays-the-piano then y smokes-a-pipe .",
+    "slots": "got if x p89 y and x p157 then y p128 .",
+    "english": "If X is upstream of Y and X raises rivers, then Y risks flood."
+   },
+   {
+    "kind": "got",
+    "words": "got if x upstream-of y and x lowers-rivers then y limits-water-use .",
+    "holmes": "got if x argued-with y and x took-the-late-train then y has-oil-on-their-hands .",
+    "slots": "got if x p89 y and x p68 then y p28 .",
+    "english": "If X is upstream of Y and X lowers rivers, then Y limits water use."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules p112 .",
+    "holmes": "ask rules p112 .",
+    "slots": "ask rules p112 .",
+    "english": "What do I know about being p112?"
+   },
+   {
+    "kind": "got",
+    "words": "got none .",
+    "holmes": "got none .",
+    "slots": "got none .",
+    "english": "Nothing."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : unknown .",
+    "holmes": "answer : unknown .",
+    "slots": "answer : unknown .",
+    "english": "It can’t be told whether July delays travel."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "july is-heatwave .",
+    "holmes": "nephew has-ash-on-their-coat .",
+    "slots": "e40 p106 .",
+    "english": "July is a heatwave."
+   },
+   {
+    "kind": "question",
+    "words": "is july delays-travel ?",
+    "holmes": "is nephew has-a-scratch-on-their-face ?",
+    "slots": "is e40 p78 ?",
+    "english": "Does July delay travel?"
+   }
+  ],
+  "gold": [
+   "ask rules delays-travel .",
+   "got if x blocks-roads then x delays-travel .",
+   "got if x has-poor-visibility then x delays-travel .",
+   "got if x has-more-accidents then x delays-travel .",
+   "got if x closes-bridges then x delays-travel .",
+   "got if x stops-trains then x delays-travel .",
+   "got if x cancels-ferries then x delays-travel .",
+   "got if x closes-passes then x delays-travel .",
+   "ask rules blocks-roads .",
+   "got if x brings-down-branches then x blocks-roads .",
+   "got if x blocks-roads then x delays-travel .",
+   "got if x risks-landslide then x blocks-roads .",
+   "ask rules brings-down-branches .",
+   "got if x is-gale then x brings-down-branches .",
+   "got if x brings-down-branches then x blocks-roads .",
+   "ask rules is-gale .",
+   "got if x is-gale then x is-windy .",
+   "got if x is-gale then x brings-down-branches .",
+   "ask rules risks-landslide .",
+   "got if x soaks-the-ground and x is-hilly then x risks-landslide .",
+   "got if x risks-landslide then x blocks-roads .",
+   "ask rules soaks-the-ground .",
+   "got if x is-long-rain then x soaks-the-ground .",
+   "got if x soaks-the-ground then x raises-rivers .",
+   "got if x soaks-the-ground and x is-hilly then x risks-landslide .",
+   "ask rules is-long-rain .",
+   "got if x is-long-rain then x is-rainy .",
+   "got if x is-long-rain then x soaks-the-ground .",
+   "ask rules has-poor-visibility .",
+   "got if x is-foggy then x has-poor-visibility .",
+   "got if x has-poor-visibility then x delays-travel .",
+   "got if x has-poor-visibility then x closes-airports .",
+   "got if x is-blizzard then x has-poor-visibility .",
+   "ask rules is-foggy .",
+   "got if x is-foggy then x has-poor-visibility .",
+   "got if x is-foggy then x is-damp .",
+   "ask rules is-blizzard .",
+   "got if x is-snowy and x is-windy then x is-blizzard .",
+   "got if x is-blizzard then x has-poor-visibility .",
+   "got if x is-blizzard then x closes-schools .",
+   "ask rules is-snowy .",
+   "got if x is-snowy then x is-cloudy .",
+   "got if x is-snowy then x is-cold .",
+   "got if x is-snowy then x has-white-ground .",
+   "got if x is-mountain and x is-snowy then x risks-avalanche .",
+   "got if x is-snowy and x is-windy then x is-blizzard .",
+   "ask rules has-more-accidents .",
+   "got if x has-slippery-roads then x has-more-accidents .",
+   "got if x has-more-accidents then x delays-travel .",
+   "ask rules has-slippery-roads .",
+   "got if x is-wet-outside then x has-slippery-roads .",
+   "got if x has-slippery-roads then x has-more-accidents .",
+   "got if x has-sleet then x has-slippery-roads .",
+   "got if x has-ice then x has-slippery-roads .",
+   "ask rules is-wet-outside .",
+   "got if x is-rainy then x is-wet-outside .",
+   "got if x is-wet-outside then x has-slippery-roads .",
+   "got if x is-wet-outside and x is-freezing then x has-ice .",
+   "ask rules is-rainy .",
+   "got if x is-rainy then x is-cloudy .",
+   "got if x is-rainy then x is-wet-outside .",
+   "got if x is-stormy then x is-rainy .",
+   "got if x is-rainy and x is-cold then x has-sleet .",
+   "got if x is-long-rain then x is-rainy .",
+   "got if x is-dry-season then x not is-rainy .",
+   "ask rules is-stormy .",
+   "got if x is-stormy then x is-rainy .",
+   "got if x is-stormy then x is-windy .",
+   "got if x is-stormy then x has-lightning .",
+   "got if x is-coast and x is-stormy then x has-high-waves .",
+   "got if x near y and y is-stormy then x is-windy .",
+   "ask rules has-sleet .",
+   "got if x is-rainy and x is-cold then x has-sleet .",
+   "got if x has-sleet then x has-slippery-roads .",
+   "ask rules has-ice .",
+   "got if x is-wet-outside and x is-freezing then x has-ice .",
+   "got if x has-ice then x has-slippery-roads .",
+   "got if x has-ice then x bursts-pipes .",
+   "ask rules closes-bridges .",
+   "got if x risks-flood then x closes-bridges .",
+   "got if x closes-bridges then x delays-travel .",
+   "ask rules risks-flood .",
+   "got if x raises-rivers then x risks-flood .",
+   "got if x risks-flood then x closes-bridges .",
+   "got if x risks-flood then x floods-houses .",
+   "got if x upstream-of y and x raises-rivers then y risks-flood .",
+   "ask rules raises-rivers .",
+   "got if x soaks-the-ground then x raises-rivers .",
+   "got if x raises-rivers then x risks-flood .",
+   "got if x upstream-of y and x raises-rivers then y risks-flood .",
+   "ask rules upstream-of .",
+   "got if x upstream-of y and x raises-rivers then y risks-flood .",
+   "got if x upstream-of y and x lowers-rivers then y limits-water-use .",
+   "ask rules stops-trains .",
+   "got if x risks-blackout then x stops-trains .",
+   "got if x stops-trains then x delays-travel .",
+   "ask rules risks-blackout .",
+   "got if x strains-the-power-grid then x risks-blackout .",
+   "got if x risks-blackout then x stops-trains .",
+   "ask rules strains-the-power-grid .",
+   "got if x is-heatwave then x strains-the-power-grid .",
+   "got if x strains-the-power-grid then x risks-blackout .",
+   "july is-heatwave so july strains-the-power-grid .",
+   "july strains-the-power-grid so july risks-blackout .",
+   "july risks-blackout so july stops-trains .",
+   "july stops-trains so july delays-travel ."
+  ],
+  "ms": 2072,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "Socrates, again",
+  "blurb": "The oldest syllogism, then one step further.",
+  "hero": true,
+  "facts": [
+   "socrates is-human"
+  ],
+  "question": "is socrates lives-forever",
+  "case": "socrates is-human .\nis socrates lives-forever ?",
+  "answer": "false",
+  "truth": "false",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules lives-forever .",
+    "holmes": "ask rules rang-the-bell .",
+    "slots": "ask rules p10 .",
+    "english": "What do I know about living forever?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-mortal then x not lives-forever .",
+    "holmes": "got if x climbed-the-wall then x not rang-the-bell .",
+    "slots": "got if x p16 then x not p10 .",
+    "english": "Anything that is mortal does not live forever."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-mortal .",
+    "holmes": "ask rules climbed-the-wall .",
+    "slots": "ask rules p16 .",
+    "english": "What do I know about being mortal?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-human then x is-mortal .",
+    "holmes": "got if x lit-a-candle then x climbed-the-wall .",
+    "slots": "got if x p76 then x p16 .",
+    "english": "Anything that is human is mortal."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-mortal then x not lives-forever .",
+    "holmes": "got if x climbed-the-wall then x not rang-the-bell .",
+    "slots": "got if x p16 then x not p10 .",
+    "english": "Anything that is mortal does not live forever."
+   },
+   {
+    "kind": "step",
+    "words": "socrates is-human so socrates is-mortal .",
+    "holmes": "coachman lit-a-candle so coachman climbed-the-wall .",
+    "slots": "e31 p76 so e31 p16 .",
+    "english": "Socrates is human, so Socrates is mortal."
+   },
+   {
+    "kind": "step",
+    "words": "socrates is-mortal so socrates not lives-forever .",
+    "holmes": "coachman climbed-the-wall so coachman not rang-the-bell .",
+    "slots": "e31 p16 so e31 not p10 .",
+    "english": "Socrates is mortal, so Socrates does not live forever."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : false .",
+    "holmes": "answer : false .",
+    "slots": "answer : false .",
+    "english": "No: Socrates does not live forever."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "socrates is-human .",
+    "holmes": "coachman lit-a-candle .",
+    "slots": "e31 p76 .",
+    "english": "Socrates is human."
+   },
+   {
+    "kind": "question",
+    "words": "is socrates lives-forever ?",
+    "holmes": "is coachman rang-the-bell ?",
+    "slots": "is e31 p10 ?",
+    "english": "Does Socrates live forever?"
+   }
+  ],
+  "gold": [
+   "ask rules lives-forever .",
+   "got if x is-mortal then x not lives-forever .",
+   "ask rules is-mortal .",
+   "got if x is-human then x is-mortal .",
+   "got if x is-mortal then x not lives-forever .",
+   "socrates is-human so socrates is-mortal .",
+   "socrates is-mortal so socrates not lives-forever ."
+  ],
+  "ms": 176,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "The penguin",
+  "blurb": "Birds fly, unless they don't. An exception, looked up.",
+  "hero": true,
+  "facts": [
+   "pingu is-penguin",
+   "tweety is-bird",
+   "tweety not is-flightless"
+  ],
+  "question": "is pingu flies",
+  "case": "pingu is-penguin .\ntweety is-bird .\ntweety not is-flightless .\nis pingu flies ?",
+  "answer": "false",
+  "truth": "false",
+  "valid": false,
+  "errors": [
+   "(25, 'repeated line')",
+   "(30, 'repeated line')"
+  ],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules flies .",
+    "holmes": "ask rules went-out-in-the-rain .",
+    "slots": "ask rules p144 .",
+    "english": "What do I know about flying?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bat then x flies .",
+    "holmes": "got if x has-soot-on-their-hands then x went-out-in-the-rain .",
+    "slots": "got if x p47 then x p144 .",
+    "english": "Every bat flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-sparrow then x flies .",
+    "holmes": "got if x has-soot-on-their-boots then x went-out-in-the-rain .",
+    "slots": "got if x p69 then x p144 .",
+    "english": "Every sparrow flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x flies .",
+    "holmes": "got if x has-wax-on-their-coat then x went-out-in-the-rain .",
+    "slots": "got if x p79 then x p144 .",
+    "english": "Every owl flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x flies .",
+    "holmes": "got if x visited-the-chemist then x went-out-in-the-rain .",
+    "slots": "got if x p141 then x p144 .",
+    "english": "Every eagle flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-penguin then x not flies .",
+    "holmes": "got if x has-clay-on-their-sleeve then x not went-out-in-the-rain .",
+    "slots": "got if x p15 then x not p144 .",
+    "english": "No penguin flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-ostrich then x not flies .",
+    "holmes": "got if x has-clay-on-their-gloves then x not went-out-in-the-rain .",
+    "slots": "got if x p138 then x not p144 .",
+    "english": "No ostrich flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-butterfly then x flies .",
+    "holmes": "got if x was-in-the-kitchen then x went-out-in-the-rain .",
+    "slots": "got if x p111 then x p144 .",
+    "english": "Every butterfly flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bird and x not is-flightless then x flies .",
+    "holmes": "got if x plays-the-piano and x not has-oil-on-their-coat then x went-out-in-the-rain .",
+    "slots": "got if x p35 and x not p131 then x p144 .",
+    "english": "Every bird that is not flightless flies."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-bat .",
+    "holmes": "ask rules has-soot-on-their-hands .",
+    "slots": "ask rules p47 .",
+    "english": "What do I know about bats?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bat then x is-mammal .",
+    "holmes": "got if x has-soot-on-their-hands then x has-flour-on-their-sleeve .",
+    "slots": "got if x p47 then x p136 .",
+    "english": "Every bat is a mammal."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bat then x flies .",
+    "holmes": "got if x has-soot-on-their-hands then x went-out-in-the-rain .",
+    "slots": "got if x p47 then x p144 .",
+    "english": "Every bat flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bat then x is-nocturnal .",
+    "holmes": "got if x has-soot-on-their-hands then x was-asleep-at-midnight .",
+    "slots": "got if x p47 then x p16 .",
+    "english": "Every bat is nocturnal."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-sparrow .",
+    "holmes": "ask rules has-soot-on-their-boots .",
+    "slots": "ask rules p69 .",
+    "english": "What do I know about sparrows?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-sparrow then x is-bird .",
+    "holmes": "got if x has-soot-on-their-boots then x plays-the-piano .",
+    "slots": "got if x p69 then x p35 .",
+    "english": "Every sparrow is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-sparrow then x flies .",
+    "holmes": "got if x has-soot-on-their-boots then x went-out-in-the-rain .",
+    "slots": "got if x p69 then x p144 .",
+    "english": "Every sparrow flies."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-owl .",
+    "holmes": "ask rules has-wax-on-their-coat .",
+    "slots": "ask rules p79 .",
+    "english": "What do I know about owls?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-bird .",
+    "holmes": "got if x has-wax-on-their-coat then x plays-the-piano .",
+    "slots": "got if x p79 then x p35 .",
+    "english": "Every owl is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x flies .",
+    "holmes": "got if x has-wax-on-their-coat then x went-out-in-the-rain .",
+    "slots": "got if x p79 then x p144 .",
+    "english": "Every owl flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-nocturnal .",
+    "holmes": "got if x has-wax-on-their-coat then x was-asleep-at-midnight .",
+    "slots": "got if x p79 then x p16 .",
+    "english": "Every owl is nocturnal."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-hunter .",
+    "holmes": "got if x has-wax-on-their-coat then x has-mud-on-their-sleeve .",
+    "slots": "got if x p79 then x p39 .",
+    "english": "Every owl is a hunter."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-eagle .",
+    "holmes": "ask rules visited-the-chemist .",
+    "slots": "ask rules p141 .",
+    "english": "What do I know about eagles?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x is-bird .",
+    "holmes": "got if x visited-the-chemist then x plays-the-piano .",
+    "slots": "got if x p141 then x p35 .",
+    "english": "Every eagle is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x flies .",
+    "holmes": "got if x visited-the-chemist then x went-out-in-the-rain .",
+    "slots": "got if x p141 then x p144 .",
+    "english": "Every eagle flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x is-hunter .",
+    "holmes": "got if x visited-the-chemist then x has-mud-on-their-sleeve .",
+    "slots": "got if x p141 then x p39 .",
+    "english": "Every eagle is a hunter."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-owl .",
+    "holmes": "ask rules has-wax-on-their-coat .",
+    "slots": "ask rules p79 .",
+    "english": "What do I know about owls?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-bird .",
+    "holmes": "got if x has-wax-on-their-coat then x plays-the-piano .",
+    "slots": "got if x p79 then x p35 .",
+    "english": "Every owl is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x flies .",
+    "holmes": "got if x has-wax-on-their-coat then x went-out-in-the-rain .",
+    "slots": "got if x p79 then x p144 .",
+    "english": "Every owl flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-nocturnal .",
+    "holmes": "got if x has-wax-on-their-coat then x was-asleep-at-midnight .",
+    "slots": "got if x p79 then x p16 .",
+    "english": "Every owl is nocturnal."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-hunter .",
+    "holmes": "got if x has-wax-on-their-coat then x has-mud-on-their-sleeve .",
+    "slots": "got if x p79 then x p39 .",
+    "english": "Every owl is a hunter."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-eagle .",
+    "holmes": "ask rules visited-the-chemist .",
+    "slots": "ask rules p141 .",
+    "english": "What do I know about eagles?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x is-bird .",
+    "holmes": "got if x visited-the-chemist then x plays-the-piano .",
+    "slots": "got if x p141 then x p35 .",
+    "english": "Every eagle is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x flies .",
+    "holmes": "got if x visited-the-chemist then x went-out-in-the-rain .",
+    "slots": "got if x p141 then x p144 .",
+    "english": "Every eagle flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x is-hunter .",
+    "holmes": "got if x visited-the-chemist then x has-mud-on-their-sleeve .",
+    "slots": "got if x p141 then x p39 .",
+    "english": "Every eagle is a hunter."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-bird .",
+    "holmes": "ask rules plays-the-piano .",
+    "slots": "ask rules p35 .",
+    "english": "What do I know about birds?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-sparrow then x is-bird .",
+    "holmes": "got if x has-soot-on-their-boots then x plays-the-piano .",
+    "slots": "got if x p69 then x p35 .",
+    "english": "Every sparrow is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-owl then x is-bird .",
+    "holmes": "got if x has-wax-on-their-coat then x plays-the-piano .",
+    "slots": "got if x p79 then x p35 .",
+    "english": "Every owl is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-eagle then x is-bird .",
+    "holmes": "got if x visited-the-chemist then x plays-the-piano .",
+    "slots": "got if x p141 then x p35 .",
+    "english": "Every eagle is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-ostrich then x is-bird .",
+    "holmes": "got if x has-clay-on-their-gloves then x plays-the-piano .",
+    "slots": "got if x p138 then x p35 .",
+    "english": "Every ostrich is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-hen then x is-bird .",
+    "holmes": "got if x has-oil-on-their-boots then x plays-the-piano .",
+    "slots": "got if x p41 then x p35 .",
+    "english": "Every hen is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bird then x has-feathers .",
+    "holmes": "got if x plays-the-piano then x has-chalk-on-their-boots .",
+    "slots": "got if x p35 then x p174 .",
+    "english": "Every bird has feathers."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bird then x lays-eggs .",
+    "holmes": "got if x plays-the-piano then x was-in-the-garden .",
+    "slots": "got if x p35 then x p148 .",
+    "english": "Every bird lays eggs."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bird then x is-warm-blooded .",
+    "holmes": "got if x plays-the-piano then x reads-latin .",
+    "slots": "got if x p35 then x p37 .",
+    "english": "Every bird is warm-blooded."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-ostrich .",
+    "holmes": "ask rules has-clay-on-their-gloves .",
+    "slots": "ask rules p138 .",
+    "english": "What do I know about ostriches?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-ostrich then x is-bird .",
+    "holmes": "got if x has-clay-on-their-gloves then x plays-the-piano .",
+    "slots": "got if x p138 then x p35 .",
+    "english": "Every ostrich is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-ostrich then x not flies .",
+    "holmes": "got if x has-clay-on-their-gloves then x not went-out-in-the-rain .",
+    "slots": "got if x p138 then x not p144 .",
+    "english": "No ostrich flies."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-ostrich then x is-flightless .",
+    "holmes": "got if x has-clay-on-their-gloves then x has-oil-on-their-coat .",
+    "slots": "got if x p138 then x p131 .",
+    "english": "Every ostrich is flightless."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-hen .",
+    "holmes": "ask rules has-oil-on-their-boots .",
+    "slots": "ask rules p41 .",
+    "english": "What do I know about hens?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-hen then x is-bird .",
+    "holmes": "got if x has-oil-on-their-boots then x plays-the-piano .",
+    "slots": "got if x p41 then x p35 .",
+    "english": "Every hen is a bird."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-hen then x is-livestock .",
+    "holmes": "got if x has-oil-on-their-boots then x has-wax-on-their-gloves .",
+    "slots": "got if x p41 then x p192 .",
+    "english": "Every hen is livestock."
+   },
+   {
+    "kind": "step",
+    "words": "pingu is-penguin so pingu not flies .",
+    "holmes": "widow has-clay-on-their-sleeve so widow not went-out-in-the-rain .",
+    "slots": "e31 p15 so e31 not p144 .",
+    "english": "Pingu is a penguin, so Pingu does not fly."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : false .",
+    "holmes": "answer : false .",
+    "slots": "answer : false .",
+    "english": "No: Pingu does not fly."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "pingu is-penguin .",
+    "holmes": "widow has-clay-on-their-sleeve .",
+    "slots": "e31 p15 .",
+    "english": "Pingu is a penguin."
+   },
+   {
+    "kind": "fact",
+    "words": "tweety is-bird .",
+    "holmes": "organist plays-the-piano .",
+    "slots": "e11 p35 .",
+    "english": "Tweety is a bird."
+   },
+   {
+    "kind": "fact",
+    "words": "tweety not is-flightless .",
+    "holmes": "organist not has-oil-on-their-coat .",
+    "slots": "e11 not p131 .",
+    "english": "Tweety is not flightless."
+   },
+   {
+    "kind": "question",
+    "words": "is pingu flies ?",
+    "holmes": "is widow went-out-in-the-rain ?",
+    "slots": "is e31 p144 ?",
+    "english": "Does Pingu fly?"
+   }
+  ],
+  "gold": [
+   "ask rules flies .",
+   "got if x is-bat then x flies .",
+   "got if x is-sparrow then x flies .",
+   "got if x is-owl then x flies .",
+   "got if x is-eagle then x flies .",
+   "got if x is-penguin then x not flies .",
+   "got if x is-ostrich then x not flies .",
+   "got if x is-butterfly then x flies .",
+   "got if x is-bird and x not is-flightless then x flies .",
+   "ask rules is-bat .",
+   "got if x is-bat then x is-mammal .",
+   "got if x is-bat then x flies .",
+   "got if x is-bat then x is-nocturnal .",
+   "ask rules is-sparrow .",
+   "got if x is-sparrow then x is-bird .",
+   "got if x is-sparrow then x flies .",
+   "ask rules is-owl .",
+   "got if x is-owl then x is-bird .",
+   "got if x is-owl then x flies .",
+   "got if x is-owl then x is-nocturnal .",
+   "got if x is-owl then x is-hunter .",
+   "ask rules is-eagle .",
+   "got if x is-eagle then x is-bird .",
+   "got if x is-eagle then x flies .",
+   "got if x is-eagle then x is-hunter .",
+   "ask rules is-butterfly .",
+   "got if x is-butterfly then x is-insect .",
+   "got if x is-butterfly then x pollinates .",
+   "got if x is-butterfly then x flies .",
+   "ask rules is-bird .",
+   "got if x is-sparrow then x is-bird .",
+   "got if x is-owl then x is-bird .",
+   "got if x is-eagle then x is-bird .",
+   "got if x is-ostrich then x is-bird .",
+   "got if x is-hen then x is-bird .",
+   "got if x is-bird then x has-feathers .",
+   "got if x is-bird then x lays-eggs .",
+   "got if x is-bird then x is-warm-blooded .",
+   "ask rules is-ostrich .",
+   "got if x is-ostrich then x is-bird .",
+   "got if x is-ostrich then x not flies .",
+   "got if x is-ostrich then x is-flightless .",
+   "ask rules is-hen .",
+   "got if x is-hen then x is-bird .",
+   "got if x is-hen then x is-livestock .",
+   "pingu is-penguin so pingu not flies ."
+  ],
+  "ms": 350,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "The painted gate",
+  "blurb": "Iron, rain, no cover, but painted. The exception decides.",
+  "hero": false,
+  "facts": [
+   "gate is-iron",
+   "gate is-left-in-the-rain",
+   "gate not is-covered",
+   "gate is-painted"
+  ],
+  "question": "is gate rusts",
+  "case": "gate is-iron .\ngate is-left-in-the-rain .\ngate not is-covered .\ngate is-painted .\nis gate rusts ?",
+  "answer": "true",
+  "truth": "false",
+  "valid": false,
+  "errors": [
+   "(18, 'premise not established')",
+   "(20, 'wrong answer')"
+  ],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules rusts .",
+    "holmes": "ask rules has-chalk-on-their-boots .",
+    "slots": "ask rules p157 .",
+    "english": "What do I know about rusting?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-iron and x is-wet and x not is-painted then x rusts .",
+    "holmes": "got if x walked-on-the-beach and x took-the-late-train and x not has-oil-on-their-gloves then x has-chalk-on-their-boots .",
+    "slots": "got if x p104 and x p89 and x not p151 then x p157 .",
+    "english": "Anything that is iron, is wet and is not painted rusts."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-painted then x not rusts .",
+    "holmes": "got if x has-oil-on-their-gloves then x not has-chalk-on-their-boots .",
+    "slots": "got if x p151 then x not p157 .",
+    "english": "Anything that is painted does not rust."
+   },
+   {
+    "kind": "got",
+    "words": "got if x rusts then x weakens .",
+    "holmes": "got if x has-chalk-on-their-boots then x opened-the-safe .",
+    "slots": "got if x p157 then x p143 .",
+    "english": "Anything that rusts weakens."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-gold then x not rusts .",
+    "holmes": "got if x has-clay-on-their-coat then x not has-chalk-on-their-boots .",
+    "slots": "got if x p33 then x not p157 .",
+    "english": "Gold does not rust."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-steel and x is-wet and x not is-painted then x rusts .",
+    "holmes": "got if x wrote-a-letter and x took-the-late-train and x not has-oil-on-their-gloves then x has-chalk-on-their-boots .",
+    "slots": "got if x p81 and x p89 and x not p151 then x p157 .",
+    "english": "Anything that is steel, is wet and is not painted rusts."
+   },
+   {
+    "kind": "got",
+    "words": "got if x rusts then x is-weakened .",
+    "holmes": "got if x has-chalk-on-their-boots then x was-in-the-attic .",
+    "slots": "got if x p157 then x p62 .",
+    "english": "Anything that rusts is weakened."
+   },
+   {
+    "kind": "got",
+    "words": "got if x rusts then x is-flaky .",
+    "holmes": "got if x has-chalk-on-their-boots then x rode-a-horse .",
+    "slots": "got if x p157 then x p102 .",
+    "english": "Anything that rusts is flaky."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-plastic then x not rusts .",
+    "holmes": "got if x was-in-the-chapel then x not has-chalk-on-their-boots .",
+    "slots": "got if x p38 then x not p157 .",
+    "english": "Plastic does not rust."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-wet .",
+    "holmes": "ask rules took-the-late-train .",
+    "slots": "ask rules p89 .",
+    "english": "What do I know about being wet?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-left-in-the-rain and x not is-covered then x is-wet .",
+    "holmes": "got if x has-soot-on-their-coat and x not has-wax-on-their-sleeve then x took-the-late-train .",
+    "slots": "got if x p100 and x not p53 then x p89 .",
+    "english": "Anything that is left in the rain and is not covered is wet."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-iron and x is-wet and x not is-painted then x rusts .",
+    "holmes": "got if x walked-on-the-beach and x took-the-late-train and x not has-oil-on-their-gloves then x has-chalk-on-their-boots .",
+    "slots": "got if x p104 and x p89 and x not p151 then x p157 .",
+    "english": "Anything that is iron, is wet and is not painted rusts."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-steel and x is-wet and x not is-painted then x rusts .",
+    "holmes": "got if x wrote-a-letter and x took-the-late-train and x not has-oil-on-their-gloves then x has-chalk-on-their-boots .",
+    "slots": "got if x p81 and x p89 and x not p151 then x p157 .",
+    "english": "Anything that is steel, is wet and is not painted rusts."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wet then x not is-dry .",
+    "holmes": "got if x took-the-late-train then x not has-sand-on-their-sleeve .",
+    "slots": "got if x p89 then x not p190 .",
+    "english": "Anything that is wet is not dry."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-organic and x is-wet then x can-rot .",
+    "holmes": "got if x has-paint-on-their-sleeve and x took-the-late-train then x has-flour-on-their-hands .",
+    "slots": "got if x p101 and x p89 then x p59 .",
+    "english": "Anything that is organic and is wet can rot."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-fabric and x is-wet then x is-heavy .",
+    "holmes": "got if x has-oil-on-their-coat and x took-the-late-train then x has-oil-on-their-sleeve .",
+    "slots": "got if x p119 and x p89 then x p36 .",
+    "english": "Anything that is fabric and is wet is heavy."
+   },
+   {
+    "kind": "got",
+    "words": "got if x part-of y and y is-wet then x is-wet .",
+    "holmes": "got if x argued-with y and y took-the-late-train then x took-the-late-train .",
+    "slots": "got if x p192 y and y p89 then x p89 .",
+    "english": "If X is part of Y and Y is wet, then X is wet."
+   },
+   {
+    "kind": "step",
+    "words": "gate is-left-in-the-rain and gate not is-covered so gate is-wet .",
+    "holmes": "postman has-soot-on-their-coat and postman not has-wax-on-their-sleeve so postman took-the-late-train .",
+    "slots": "e6 p100 and e6 not p53 so e6 p89 .",
+    "english": "The gate is left in the rain and is not covered, so the gate is wet."
+   },
+   {
+    "kind": "step",
+    "words": "gate is-iron and gate is-wet and gate not is-painted so gate rusts .",
+    "holmes": "postman walked-on-the-beach and postman took-the-late-train and postman not has-oil-on-their-gloves so postman has-chalk-on-their-boots .",
+    "slots": "e6 p104 and e6 p89 and e6 not p151 so e6 p157 .",
+    "english": "The gate is iron, is wet and is not painted, so the gate rusts."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : true .",
+    "holmes": "answer : true .",
+    "slots": "answer : true .",
+    "english": "Yes: the gate rusts."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "gate is-iron .",
+    "holmes": "postman walked-on-the-beach .",
+    "slots": "e6 p104 .",
+    "english": "The gate is iron."
+   },
+   {
+    "kind": "fact",
+    "words": "gate is-left-in-the-rain .",
+    "holmes": "postman has-soot-on-their-coat .",
+    "slots": "e6 p100 .",
+    "english": "The gate is left in the rain."
+   },
+   {
+    "kind": "fact",
+    "words": "gate not is-covered .",
+    "holmes": "postman not has-wax-on-their-sleeve .",
+    "slots": "e6 not p53 .",
+    "english": "The gate is not covered."
+   },
+   {
+    "kind": "fact",
+    "words": "gate is-painted .",
+    "holmes": "postman has-oil-on-their-gloves .",
+    "slots": "e6 p151 .",
+    "english": "The gate is painted."
+   },
+   {
+    "kind": "question",
+    "words": "is gate rusts ?",
+    "holmes": "is postman has-chalk-on-their-boots ?",
+    "slots": "is e6 p157 ?",
+    "english": "Does the gate rust?"
+   }
+  ],
+  "gold": [
+   "ask rules rusts .",
+   "got if x is-iron and x is-wet and x not is-painted then x rusts .",
+   "got if x is-painted then x not rusts .",
+   "got if x rusts then x weakens .",
+   "got if x is-gold then x not rusts .",
+   "got if x is-steel and x is-wet and x not is-painted then x rusts .",
+   "got if x rusts then x is-weakened .",
+   "got if x rusts then x is-flaky .",
+   "got if x is-plastic then x not rusts .",
+   "ask rules is-wet .",
+   "got if x is-left-in-the-rain and x not is-covered then x is-wet .",
+   "got if x is-iron and x is-wet and x not is-painted then x rusts .",
+   "got if x is-steel and x is-wet and x not is-painted then x rusts .",
+   "got if x is-wet then x not is-dry .",
+   "got if x is-organic and x is-wet then x can-rot .",
+   "got if x is-fabric and x is-wet then x is-heavy .",
+   "got if x part-of y and y is-wet then x is-wet .",
+   "gate is-left-in-the-rain and gate not is-covered so gate is-wet .",
+   "ask rules is-painted .",
+   "got if x is-iron and x is-wet and x not is-painted then x rusts .",
+   "got if x is-painted then x not rusts .",
+   "got if x is-steel and x is-wet and x not is-painted then x rusts .",
+   "ask rules is-steel .",
+   "got if x is-steel then x is-metal .",
+   "got if x is-steel then x is-hard .",
+   "got if x is-steel and x is-wet and x not is-painted then x rusts .",
+   "got if x is-gold then x not is-steel .",
+   "got if x is-plastic then x not is-steel .",
+   "gate is-painted so gate not rusts ."
+  ],
+  "ms": 237,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "Not enough to go on",
+  "blurb": "The store can't settle it, so the honest answer is unknown.",
+  "hero": true,
+  "facts": [
+   "moss is-plant"
+  ],
+  "question": "is moss grows",
+  "case": "moss is-plant .\nis moss grows ?",
+  "answer": "unknown",
+  "truth": "unknown",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules grows .",
+    "holmes": "ask rules played-cards-after-dinner .",
+    "slots": "ask rules p11 .",
+    "english": "What do I know about growing?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x makes-sugar then x grows .",
+    "holmes": "got if x has-soot-on-their-coat then x played-cards-after-dinner .",
+    "slots": "got if x p161 then x p11 .",
+    "english": "Anything that makes sugar grows."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules makes-sugar .",
+    "holmes": "ask rules has-soot-on-their-coat .",
+    "slots": "ask rules p161 .",
+    "english": "What do I know about making sugar?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-plant and x gets-sunlight then x makes-sugar .",
+    "holmes": "got if x has-sand-on-their-gloves and x locked-the-door then x has-soot-on-their-coat .",
+    "slots": "got if x p72 and x p116 then x p161 .",
+    "english": "Every plant that gets sunlight makes sugar."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-plant and x not gets-sunlight then x not makes-sugar .",
+    "holmes": "got if x has-sand-on-their-gloves and x not locked-the-door then x not has-soot-on-their-coat .",
+    "slots": "got if x p72 and x not p116 then x not p161 .",
+    "english": "No plant that does not get sunlight makes sugar."
+   },
+   {
+    "kind": "got",
+    "words": "got if x makes-sugar then x grows .",
+    "holmes": "got if x has-soot-on-their-coat then x played-cards-after-dinner .",
+    "slots": "got if x p161 then x p11 .",
+    "english": "Anything that makes sugar grows."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules gets-sunlight .",
+    "holmes": "ask rules locked-the-door .",
+    "slots": "ask rules p116 .",
+    "english": "What do I know about getting sunlight?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-plant and x gets-sunlight then x makes-sugar .",
+    "holmes": "got if x has-sand-on-their-gloves and x locked-the-door then x has-soot-on-their-coat .",
+    "slots": "got if x p72 and x p116 then x p161 .",
+    "english": "Every plant that gets sunlight makes sugar."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-plant and x not gets-sunlight then x not makes-sugar .",
+    "holmes": "got if x has-sand-on-their-gloves and x not locked-the-door then x not has-soot-on-their-coat .",
+    "slots": "got if x p72 and x not p116 then x not p161 .",
+    "english": "No plant that does not get sunlight makes sugar."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : unknown .",
+    "holmes": "answer : unknown .",
+    "slots": "answer : unknown .",
+    "english": "It can’t be told whether Moss grows."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "moss is-plant .",
+    "holmes": "inspector has-sand-on-their-gloves .",
+    "slots": "e41 p72 .",
+    "english": "Moss is a plant."
+   },
+   {
+    "kind": "question",
+    "words": "is moss grows ?",
+    "holmes": "is inspector played-cards-after-dinner ?",
+    "slots": "is e41 p11 ?",
+    "english": "Does Moss grow?"
+   }
+  ],
+  "gold": [
+   "ask rules grows .",
+   "got if x makes-sugar then x grows .",
+   "ask rules makes-sugar .",
+   "got if x is-plant and x gets-sunlight then x makes-sugar .",
+   "got if x is-plant and x not gets-sunlight then x not makes-sugar .",
+   "got if x makes-sugar then x grows .",
+   "ask rules gets-sunlight .",
+   "got if x is-plant and x gets-sunlight then x makes-sugar .",
+   "got if x is-plant and x not gets-sunlight then x not makes-sugar ."
+  ],
+  "ms": 119,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "The kettle",
+  "blurb": "Heated, holding water, sealed, no valve: steam, then pressure, then danger.",
+  "hero": true,
+  "facts": [
+   "kettle is-heated",
+   "kettle holds-water",
+   "kettle is-sealed",
+   "kettle not has-a-valve"
+  ],
+  "question": "is kettle risks-bursting",
+  "case": "kettle is-heated .\nkettle holds-water .\nkettle is-sealed .\nkettle not has-a-valve .\nis kettle risks-bursting ?",
+  "answer": "true",
+  "truth": "true",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules risks-bursting .",
+    "holmes": "ask rules has-paint-on-their-boots .",
+    "slots": "ask rules p147 .",
+    "english": "What do I know about risking bursting?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x builds-pressure and x not has-a-valve then x risks-bursting .",
+    "holmes": "got if x has-ink-on-their-coat and x not has-wax-on-their-hands then x has-paint-on-their-boots .",
+    "slots": "got if x p65 and x not p95 then x p147 .",
+    "english": "Anything that builds pressure and does not have a valve risks bursting."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-a-valve then x not risks-bursting .",
+    "holmes": "got if x has-wax-on-their-hands then x not has-paint-on-their-boots .",
+    "slots": "got if x p95 then x not p147 .",
+    "english": "Anything that has a valve does not risk bursting."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules builds-pressure .",
+    "holmes": "ask rules has-ink-on-their-coat .",
+    "slots": "ask rules p65 .",
+    "english": "What do I know about building pressure?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x makes-steam and x is-sealed then x builds-pressure .",
+    "holmes": "got if x has-clay-on-their-sleeve and x has-mud-on-their-hands then x has-ink-on-their-coat .",
+    "slots": "got if x p4 and x p196 then x p65 .",
+    "english": "Anything that makes steam and is sealed builds pressure."
+   },
+   {
+    "kind": "got",
+    "words": "got if x builds-pressure and x not has-a-valve then x risks-bursting .",
+    "holmes": "got if x has-ink-on-their-coat and x not has-wax-on-their-hands then x has-paint-on-their-boots .",
+    "slots": "got if x p65 and x not p95 then x p147 .",
+    "english": "Anything that builds pressure and does not have a valve risks bursting."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules makes-steam .",
+    "holmes": "ask rules has-clay-on-their-sleeve .",
+    "slots": "ask rules p4 .",
+    "english": "What do I know about making steam?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-heated and x holds-water then x makes-steam .",
+    "holmes": "got if x has-sand-on-their-boots and x has-oil-on-their-gloves then x has-clay-on-their-sleeve .",
+    "slots": "got if x p159 and x p86 then x p4 .",
+    "english": "Anything that is heated and holds water makes steam."
+   },
+   {
+    "kind": "got",
+    "words": "got if x makes-steam and x is-sealed then x builds-pressure .",
+    "holmes": "got if x has-clay-on-their-sleeve and x has-mud-on-their-hands then x has-ink-on-their-coat .",
+    "slots": "got if x p4 and x p196 then x p65 .",
+    "english": "Anything that makes steam and is sealed builds pressure."
+   },
+   {
+    "kind": "step",
+    "words": "kettle is-heated and kettle holds-water so kettle makes-steam .",
+    "holmes": "widow has-sand-on-their-boots and widow has-oil-on-their-gloves so widow has-clay-on-their-sleeve .",
+    "slots": "e15 p159 and e15 p86 so e15 p4 .",
+    "english": "The kettle is heated and holds water, so the kettle makes steam."
+   },
+   {
+    "kind": "step",
+    "words": "kettle makes-steam and kettle is-sealed so kettle builds-pressure .",
+    "holmes": "widow has-clay-on-their-sleeve and widow has-mud-on-their-hands so widow has-ink-on-their-coat .",
+    "slots": "e15 p4 and e15 p196 so e15 p65 .",
+    "english": "The kettle makes steam and is sealed, so the kettle builds pressure."
+   },
+   {
+    "kind": "step",
+    "words": "kettle builds-pressure and kettle not has-a-valve so kettle risks-bursting .",
+    "holmes": "widow has-ink-on-their-coat and widow not has-wax-on-their-hands so widow has-paint-on-their-boots .",
+    "slots": "e15 p65 and e15 not p95 so e15 p147 .",
+    "english": "The kettle builds pressure and does not have a valve, so the kettle risks bursting."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : true .",
+    "holmes": "answer : true .",
+    "slots": "answer : true .",
+    "english": "Yes: the kettle risks bursting."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "kettle is-heated .",
+    "holmes": "widow has-sand-on-their-boots .",
+    "slots": "e15 p159 .",
+    "english": "The kettle is heated."
+   },
+   {
+    "kind": "fact",
+    "words": "kettle holds-water .",
+    "holmes": "widow has-oil-on-their-gloves .",
+    "slots": "e15 p86 .",
+    "english": "The kettle holds water."
+   },
+   {
+    "kind": "fact",
+    "words": "kettle is-sealed .",
+    "holmes": "widow has-mud-on-their-hands .",
+    "slots": "e15 p196 .",
+    "english": "The kettle is sealed."
+   },
+   {
+    "kind": "fact",
+    "words": "kettle not has-a-valve .",
+    "holmes": "widow not has-wax-on-their-hands .",
+    "slots": "e15 not p95 .",
+    "english": "The kettle does not have a valve."
+   },
+   {
+    "kind": "question",
+    "words": "is kettle risks-bursting ?",
+    "holmes": "is widow has-paint-on-their-boots ?",
+    "slots": "is e15 p147 ?",
+    "english": "Does the kettle risk bursting?"
+   }
+  ],
+  "gold": [
+   "ask rules risks-bursting .",
+   "got if x builds-pressure and x not has-a-valve then x risks-bursting .",
+   "got if x has-a-valve then x not risks-bursting .",
+   "ask rules builds-pressure .",
+   "got if x makes-steam and x is-sealed then x builds-pressure .",
+   "got if x builds-pressure and x not has-a-valve then x risks-bursting .",
+   "ask rules makes-steam .",
+   "got if x is-heated and x holds-water then x makes-steam .",
+   "got if x makes-steam and x is-sealed then x builds-pressure .",
+   "kettle is-heated and kettle holds-water so kettle makes-steam .",
+   "kettle makes-steam and kettle is-sealed so kettle builds-pressure .",
+   "kettle builds-pressure and kettle not has-a-valve so kettle risks-bursting ."
+  ],
+  "ms": 296,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "The contract",
+  "blurb": "Signed, adult, promise broken, damages unpaid.",
+  "hero": true,
+  "facts": [
+   "sam signs-a-contract",
+   "sam is-an-adult",
+   "sam not keeps-the-promise",
+   "sam not pays-the-damages"
+  ],
+  "question": "is sam is-liable-to-be-sued",
+  "case": "sam signs-a-contract .\nsam is-an-adult .\nsam not keeps-the-promise .\nsam not pays-the-damages .\nis sam is-liable-to-be-sued ?",
+  "answer": "true",
+  "truth": "true",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules is-liable-to-be-sued .",
+    "holmes": "ask rules has-paint-on-their-hands .",
+    "slots": "ask rules p94 .",
+    "english": "What do I know about being liable to be sued?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x owes-damages and x not pays-the-damages then x is-liable-to-be-sued .",
+    "holmes": "got if x is-left-handed and x not has-wax-on-their-hands then x has-paint-on-their-hands .",
+    "slots": "got if x p73 and x not p189 then x p94 .",
+    "english": "Anything that owes damages and does not pay the damages is liable to be sued."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules owes-damages .",
+    "holmes": "ask rules is-left-handed .",
+    "slots": "ask rules p73 .",
+    "english": "What do I know about owing damages?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x breaches-the-contract then x owes-damages .",
+    "holmes": "got if x wrote-a-letter then x is-left-handed .",
+    "slots": "got if x p156 then x p73 .",
+    "english": "Anything that breaches the contract owes damages."
+   },
+   {
+    "kind": "got",
+    "words": "got if x owes-damages and x not pays-the-damages then x is-liable-to-be-sued .",
+    "holmes": "got if x is-left-handed and x not has-wax-on-their-hands then x has-paint-on-their-hands .",
+    "slots": "got if x p73 and x not p189 then x p94 .",
+    "english": "Anything that owes damages and does not pay the damages is liable to be sued."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-liable-for-the-harm then x owes-damages .",
+    "holmes": "got if x opened-the-safe then x is-left-handed .",
+    "slots": "got if x p87 then x p73 .",
+    "english": "Anything that is liable for the harm owes damages."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules breaches-the-contract .",
+    "holmes": "ask rules wrote-a-letter .",
+    "slots": "ask rules p156 .",
+    "english": "What do I know about breaching the contract?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bound-by-the-contract and x not keeps-the-promise then x breaches-the-contract .",
+    "holmes": "got if x was-in-the-kitchen and x not has-mud-on-their-gloves then x wrote-a-letter .",
+    "slots": "got if x p37 and x not p167 then x p156 .",
+    "english": "Anything that is bound by the contract and does not keep the promise breaches the contract."
+   },
+   {
+    "kind": "got",
+    "words": "got if x breaches-the-contract then x owes-damages .",
+    "holmes": "got if x wrote-a-letter then x is-left-handed .",
+    "slots": "got if x p156 then x p73 .",
+    "english": "Anything that breaches the contract owes damages."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-bound-by-the-contract .",
+    "holmes": "ask rules was-in-the-kitchen .",
+    "slots": "ask rules p37 .",
+    "english": "What do I know about being bound by the contract?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x signs-a-contract and x is-an-adult then x is-bound-by-the-contract .",
+    "holmes": "got if x rode-a-horse and x has-ash-on-their-boots then x was-in-the-kitchen .",
+    "slots": "got if x p171 and x p13 then x p37 .",
+    "english": "Anything that signs a contract and is an adult is bound by the contract."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bound-by-the-contract and x not keeps-the-promise then x breaches-the-contract .",
+    "holmes": "got if x was-in-the-kitchen and x not has-mud-on-their-gloves then x wrote-a-letter .",
+    "slots": "got if x p37 and x not p167 then x p156 .",
+    "english": "Anything that is bound by the contract and does not keep the promise breaches the contract."
+   },
+   {
+    "kind": "step",
+    "words": "sam signs-a-contract and sam is-an-adult so sam is-bound-by-the-contract .",
+    "holmes": "landlady rode-a-horse and landlady has-ash-on-their-boots so landlady was-in-the-kitchen .",
+    "slots": "e29 p171 and e29 p13 so e29 p37 .",
+    "english": "Sam signs a contract and is an adult, so Sam is bound by the contract."
+   },
+   {
+    "kind": "step",
+    "words": "sam is-bound-by-the-contract and sam not keeps-the-promise so sam breaches-the-contract .",
+    "holmes": "landlady was-in-the-kitchen and landlady not has-mud-on-their-gloves so landlady wrote-a-letter .",
+    "slots": "e29 p37 and e29 not p167 so e29 p156 .",
+    "english": "Sam is bound by the contract and does not keep the promise, so Sam breaches the contract."
+   },
+   {
+    "kind": "step",
+    "words": "sam breaches-the-contract so sam owes-damages .",
+    "holmes": "landlady wrote-a-letter so landlady is-left-handed .",
+    "slots": "e29 p156 so e29 p73 .",
+    "english": "Sam breaches the contract, so Sam owes damages."
+   },
+   {
+    "kind": "step",
+    "words": "sam owes-damages and sam not pays-the-damages so sam is-liable-to-be-sued .",
+    "holmes": "landlady is-left-handed and landlady not has-wax-on-their-hands so landlady has-paint-on-their-hands .",
+    "slots": "e29 p73 and e29 not p189 so e29 p94 .",
+    "english": "Sam owes damages and does not pay the damages, so Sam is liable to be sued."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : true .",
+    "holmes": "answer : true .",
+    "slots": "answer : true .",
+    "english": "Yes: Sam is liable to be sued."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "sam signs-a-contract .",
+    "holmes": "landlady rode-a-horse .",
+    "slots": "e29 p171 .",
+    "english": "Sam signs a contract."
+   },
+   {
+    "kind": "fact",
+    "words": "sam is-an-adult .",
+    "holmes": "landlady has-ash-on-their-boots .",
+    "slots": "e29 p13 .",
+    "english": "Sam is an adult."
+   },
+   {
+    "kind": "fact",
+    "words": "sam not keeps-the-promise .",
+    "holmes": "landlady not has-mud-on-their-gloves .",
+    "slots": "e29 not p167 .",
+    "english": "Sam does not keep the promise."
+   },
+   {
+    "kind": "fact",
+    "words": "sam not pays-the-damages .",
+    "holmes": "landlady not has-wax-on-their-hands .",
+    "slots": "e29 not p189 .",
+    "english": "Sam does not pay the damages."
+   },
+   {
+    "kind": "question",
+    "words": "is sam is-liable-to-be-sued ?",
+    "holmes": "is landlady has-paint-on-their-hands ?",
+    "slots": "is e29 p94 ?",
+    "english": "Is Sam liable to be sued?"
+   }
+  ],
+  "gold": [
+   "ask rules is-liable-to-be-sued .",
+   "got if x owes-damages and x not pays-the-damages then x is-liable-to-be-sued .",
+   "ask rules owes-damages .",
+   "got if x breaches-the-contract then x owes-damages .",
+   "got if x owes-damages and x not pays-the-damages then x is-liable-to-be-sued .",
+   "got if x is-liable-for-the-harm then x owes-damages .",
+   "ask rules breaches-the-contract .",
+   "got if x is-bound-by-the-contract and x not keeps-the-promise then x breaches-the-contract .",
+   "got if x breaches-the-contract then x owes-damages .",
+   "ask rules is-bound-by-the-contract .",
+   "got if x signs-a-contract and x is-an-adult then x is-bound-by-the-contract .",
+   "got if x is-bound-by-the-contract and x not keeps-the-promise then x breaches-the-contract .",
+   "sam signs-a-contract and sam is-an-adult so sam is-bound-by-the-contract .",
+   "sam is-bound-by-the-contract and sam not keeps-the-promise so sam breaches-the-contract .",
+   "sam breaches-the-contract so sam owes-damages .",
+   "sam owes-damages and sam not pays-the-damages so sam is-liable-to-be-sued ."
+  ],
+  "ms": 396,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "The vaccinated nurse",
+  "blurb": "A negative fact carried through.",
+  "hero": true,
+  "facts": [
+   "nurse is-vaccinated"
+  ],
+  "question": "is nurse has-flu",
+  "case": "nurse is-vaccinated .\nis nurse has-flu ?",
+  "answer": "false",
+  "truth": "false",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules has-flu .",
+    "holmes": "ask rules has-oil-on-their-hands .",
+    "slots": "ask rules p164 .",
+    "english": "What do I know about having flu?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-flu then x has-a-virus .",
+    "holmes": "got if x has-oil-on-their-hands then x was-in-the-cellar .",
+    "slots": "got if x p164 then x p90 .",
+    "english": "Anything that has flu has a virus."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-flu then x has-a-fever .",
+    "holmes": "got if x has-oil-on-their-hands then x has-soot-on-their-gloves .",
+    "slots": "got if x p164 then x p116 .",
+    "english": "Anything that has flu has a fever."
+   },
+   {
+    "kind": "got",
+    "words": "got if x has-flu then x has-aching-muscles .",
+    "holmes": "got if x has-oil-on-their-hands then x was-in-the-harbour .",
+    "slots": "got if x p164 then x p142 .",
+    "english": "Anything that has flu has aching muscles."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-vaccinated then x not has-flu .",
+    "holmes": "got if x played-cards-after-dinner then x not has-oil-on-their-hands .",
+    "slots": "got if x p131 then x not p164 .",
+    "english": "Anything that is vaccinated does not have flu."
+   },
+   {
+    "kind": "got",
+    "words": "got if x lives-with y and y has-flu then x risks-flu .",
+    "holmes": "got if x wrote-to y and y has-oil-on-their-hands then x has-ink-on-their-coat .",
+    "slots": "got if x p190 y and y p164 then x p167 .",
+    "english": "If X lives with Y and Y has flu, then X risks flu."
+   },
+   {
+    "kind": "step",
+    "words": "nurse is-vaccinated so nurse not has-flu .",
+    "holmes": "landlady played-cards-after-dinner so landlady not has-oil-on-their-hands .",
+    "slots": "e6 p131 so e6 not p164 .",
+    "english": "The nurse is vaccinated, so the nurse does not have flu."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : false .",
+    "holmes": "answer : false .",
+    "slots": "answer : false .",
+    "english": "No: the nurse does not have flu."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "nurse is-vaccinated .",
+    "holmes": "landlady played-cards-after-dinner .",
+    "slots": "e6 p131 .",
+    "english": "The nurse is vaccinated."
+   },
+   {
+    "kind": "question",
+    "words": "is nurse has-flu ?",
+    "holmes": "is landlady has-oil-on-their-hands ?",
+    "slots": "is e6 p164 ?",
+    "english": "Does the nurse have flu?"
+   }
+  ],
+  "gold": [
+   "ask rules has-flu .",
+   "got if x has-flu then x has-a-virus .",
+   "got if x has-flu then x has-a-fever .",
+   "got if x has-flu then x has-aching-muscles .",
+   "got if x is-vaccinated then x not has-flu .",
+   "got if x lives-with y and y has-flu then x risks-flu .",
+   "nurse is-vaccinated so nurse not has-flu ."
+  ],
+  "ms": 134,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "Two papers, one fire",
+  "blurb": "Which paper burns? Keeping the right subject in view.",
+  "hero": false,
+  "facts": [
+   "letter is-paper",
+   "letter touches-fire",
+   "note is-paper"
+  ],
+  "question": "is note burns",
+  "case": "letter is-paper .\nletter touches-fire .\nnote is-paper .\nis note burns ?",
+  "answer": "unknown",
+  "truth": "unknown",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules burns .",
+    "holmes": "ask rules was-in-the-harbour .",
+    "slots": "ask rules p64 .",
+    "english": "What do I know about burning?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-paper and x touches-fire then x burns .",
+    "holmes": "got if x has-oil-on-their-coat and x has-chalk-on-their-gloves then x was-in-the-harbour .",
+    "slots": "got if x p5 and x p3 then x p64 .",
+    "english": "Anything that is paper and touches fire burns."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-flammable and x meets-flame then x burns .",
+    "holmes": "got if x owns-a-boat and x was-in-the-orchard then x was-in-the-harbour .",
+    "slots": "got if x p138 and x p109 then x p64 .",
+    "english": "Anything that is flammable and meets flame burns."
+   },
+   {
+    "kind": "got",
+    "words": "got if x burns then x gives-heat .",
+    "holmes": "got if x was-in-the-harbour then x wears-glasses .",
+    "slots": "got if x p64 then x p87 .",
+    "english": "Anything that burns gives heat."
+   },
+   {
+    "kind": "got",
+    "words": "got if x burns then x gives-smoke .",
+    "holmes": "got if x was-in-the-harbour then x plays-the-piano .",
+    "slots": "got if x p64 then x p85 .",
+    "english": "Anything that burns gives smoke."
+   },
+   {
+    "kind": "got",
+    "words": "got if x burns then x leaves-ash .",
+    "holmes": "got if x was-in-the-harbour then x has-ink-on-their-gloves .",
+    "slots": "got if x p64 then x p12 .",
+    "english": "Anything that burns leaves ash."
+   },
+   {
+    "kind": "got",
+    "words": "got if x burns then x is-damaged .",
+    "holmes": "got if x was-in-the-harbour then x was-in-the-attic .",
+    "slots": "got if x p64 then x p137 .",
+    "english": "Anything that burns is damaged."
+   },
+   {
+    "kind": "got",
+    "words": "got if x part-of y and y burns then x is-heated .",
+    "holmes": "got if x trusts y and y was-in-the-harbour then x has-wax-on-their-coat .",
+    "slots": "got if x p149 y and y p64 then x p122 .",
+    "english": "If X is part of Y and Y burns, then X is heated."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules touches-fire .",
+    "holmes": "ask rules has-chalk-on-their-gloves .",
+    "slots": "ask rules p3 .",
+    "english": "What do I know about touching fire?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-paper and x touches-fire then x burns .",
+    "holmes": "got if x has-oil-on-their-coat and x has-chalk-on-their-gloves then x was-in-the-harbour .",
+    "slots": "got if x p5 and x p3 then x p64 .",
+    "english": "Anything that is paper and touches fire burns."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-flammable .",
+    "holmes": "ask rules owns-a-boat .",
+    "slots": "ask rules p138 .",
+    "english": "What do I know about being flammable?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-organic and x is-dry then x is-flammable .",
+    "holmes": "got if x sent-a-telegram and x has-wax-on-their-sleeve then x owns-a-boat .",
+    "slots": "got if x p11 and x p147 then x p138 .",
+    "english": "Anything that is organic and is dry is flammable."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-flammable and x meets-flame then x burns .",
+    "holmes": "got if x owns-a-boat and x was-in-the-orchard then x was-in-the-harbour .",
+    "slots": "got if x p138 and x p109 then x p64 .",
+    "english": "Anything that is flammable and meets flame burns."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-organic .",
+    "holmes": "ask rules sent-a-telegram .",
+    "slots": "ask rules p11 .",
+    "english": "What do I know about being organic?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wood then x is-organic .",
+    "holmes": "got if x has-oil-on-their-sleeve then x sent-a-telegram .",
+    "slots": "got if x p62 then x p11 .",
+    "english": "Wood is organic."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-paper then x is-organic .",
+    "holmes": "got if x has-oil-on-their-coat then x sent-a-telegram .",
+    "slots": "got if x p5 then x p11 .",
+    "english": "Paper is organic."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-cotton then x is-organic .",
+    "holmes": "got if x lit-a-candle then x sent-a-telegram .",
+    "slots": "got if x p155 then x p11 .",
+    "english": "Cotton is organic."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wool then x is-organic .",
+    "holmes": "got if x has-chalk-on-their-sleeve then x sent-a-telegram .",
+    "slots": "got if x p199 then x p11 .",
+    "english": "Wool is organic."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-organic and x is-dry then x is-flammable .",
+    "holmes": "got if x sent-a-telegram and x has-wax-on-their-sleeve then x owns-a-boat .",
+    "slots": "got if x p11 and x p147 then x p138 .",
+    "english": "Anything that is organic and is dry is flammable."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-organic and x is-wet then x can-rot .",
+    "holmes": "got if x sent-a-telegram and x has-soot-on-their-sleeve then x has-mud-on-their-sleeve .",
+    "slots": "got if x p11 and x p10 then x p1 .",
+    "english": "Anything that is organic and is wet can rot."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-wood .",
+    "holmes": "ask rules has-oil-on-their-sleeve .",
+    "slots": "ask rules p62 .",
+    "english": "What do I know about wood?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wood then x is-organic .",
+    "holmes": "got if x has-oil-on-their-sleeve then x sent-a-telegram .",
+    "slots": "got if x p62 then x p11 .",
+    "english": "Wood is organic."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wood then x floats .",
+    "holmes": "got if x has-oil-on-their-sleeve then x was-in-the-stables .",
+    "slots": "got if x p62 then x p103 .",
+    "english": "Wood floats."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wood then x not conducts-electricity .",
+    "holmes": "got if x has-oil-on-their-sleeve then x not has-wax-on-their-hands .",
+    "slots": "got if x p62 then x not p189 .",
+    "english": "Wood does not conduct electricity."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-oak then x is-wood .",
+    "holmes": "got if x was-in-the-station then x has-oil-on-their-sleeve .",
+    "slots": "got if x p45 then x p62 .",
+    "english": "Every oak is wood."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-pine then x is-wood .",
+    "holmes": "got if x has-paint-on-their-boots then x has-oil-on-their-sleeve .",
+    "slots": "got if x p198 then x p62 .",
+    "english": "Every pine is wood."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-oak .",
+    "holmes": "ask rules was-in-the-station .",
+    "slots": "ask rules p45 .",
+    "english": "What do I know about oaks?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-oak then x is-wood .",
+    "holmes": "got if x was-in-the-station then x has-oil-on-their-sleeve .",
+    "slots": "got if x p45 then x p62 .",
+    "english": "Every oak is wood."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-oak then x is-hard .",
+    "holmes": "got if x was-in-the-station then x has-paint-on-their-sleeve .",
+    "slots": "got if x p45 then x p123 .",
+    "english": "Every oak is hard."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-pine .",
+    "holmes": "ask rules has-paint-on-their-boots .",
+    "slots": "ask rules p198 .",
+    "english": "What do I know about pines?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-pine then x is-wood .",
+    "holmes": "got if x has-paint-on-their-boots then x has-oil-on-their-sleeve .",
+    "slots": "got if x p198 then x p62 .",
+    "english": "Every pine is wood."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-pine then x is-soft .",
+    "holmes": "got if x has-paint-on-their-boots then x visited-the-chemist .",
+    "slots": "got if x p198 then x p193 .",
+    "english": "Every pine is soft."
+   },
+   {
+    "kind": "step",
+    "words": "note is-paper so note is-organic .",
+    "holmes": "landlady has-oil-on-their-coat so landlady sent-a-telegram .",
+    "slots": "e19 p5 so e19 p11 .",
+    "english": "The note is paper, so the note is organic."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules is-dry .",
+    "holmes": "ask rules has-wax-on-their-sleeve .",
+    "slots": "ask rules p147 .",
+    "english": "What do I know about being dry?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-organic and x is-dry then x is-flammable .",
+    "holmes": "got if x sent-a-telegram and x has-wax-on-their-sleeve then x owns-a-boat .",
+    "slots": "got if x p11 and x p147 then x p138 .",
+    "english": "Anything that is organic and is dry is flammable."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-wet then x not is-dry .",
+    "holmes": "got if x has-soot-on-their-sleeve then x not has-wax-on-their-sleeve .",
+    "slots": "got if x p10 then x not p147 .",
+    "english": "Anything that is wet is not dry."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : unknown .",
+    "holmes": "answer : unknown .",
+    "slots": "answer : unknown .",
+    "english": "It can’t be told whether the note burns."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "letter is-paper .",
+    "holmes": "coachman has-oil-on-their-coat .",
+    "slots": "e7 p5 .",
+    "english": "The letter is paper."
+   },
+   {
+    "kind": "fact",
+    "words": "letter touches-fire .",
+    "holmes": "coachman has-chalk-on-their-gloves .",
+    "slots": "e7 p3 .",
+    "english": "The letter touches fire."
+   },
+   {
+    "kind": "fact",
+    "words": "note is-paper .",
+    "holmes": "landlady has-oil-on-their-coat .",
+    "slots": "e19 p5 .",
+    "english": "The note is paper."
+   },
+   {
+    "kind": "question",
+    "words": "is note burns ?",
+    "holmes": "is landlady was-in-the-harbour ?",
+    "slots": "is e19 p64 ?",
+    "english": "Does the note burn?"
+   }
+  ],
+  "gold": [
+   "ask rules burns .",
+   "got if x is-paper and x touches-fire then x burns .",
+   "got if x is-flammable and x meets-flame then x burns .",
+   "got if x burns then x gives-heat .",
+   "got if x burns then x gives-smoke .",
+   "got if x burns then x leaves-ash .",
+   "got if x burns then x is-damaged .",
+   "got if x part-of y and y burns then x is-heated .",
+   "ask rules touches-fire .",
+   "got if x is-paper and x touches-fire then x burns .",
+   "ask rules is-flammable .",
+   "got if x is-organic and x is-dry then x is-flammable .",
+   "got if x is-flammable and x meets-flame then x burns .",
+   "ask rules is-organic .",
+   "got if x is-wood then x is-organic .",
+   "got if x is-paper then x is-organic .",
+   "got if x is-cotton then x is-organic .",
+   "got if x is-wool then x is-organic .",
+   "got if x is-organic and x is-dry then x is-flammable .",
+   "got if x is-organic and x is-wet then x can-rot .",
+   "ask rules is-wood .",
+   "got if x is-wood then x is-organic .",
+   "got if x is-wood then x floats .",
+   "got if x is-wood then x not conducts-electricity .",
+   "got if x is-oak then x is-wood .",
+   "got if x is-pine then x is-wood .",
+   "ask rules is-oak .",
+   "got if x is-oak then x is-wood .",
+   "got if x is-oak then x is-hard .",
+   "ask rules is-pine .",
+   "got if x is-pine then x is-wood .",
+   "got if x is-pine then x is-soft .",
+   "note is-paper so note is-organic .",
+   "ask rules is-dry .",
+   "got if x is-organic and x is-dry then x is-flammable .",
+   "got if x is-wet then x not is-dry ."
+  ],
+  "ms": 299,
+  "model": "runs/s2c-s0"
+ },
+ {
+  "title": "The sleeping bear",
+  "blurb": "A two-condition rule: it hibernates, and it is winter.",
+  "hero": true,
+  "facts": [
+   "bruno is-bear",
+   "bruno is-in-winter"
+  ],
+  "question": "is bruno is-asleep",
+  "case": "bruno is-bear .\nbruno is-in-winter .\nis bruno is-asleep ?",
+  "answer": "true",
+  "truth": "true",
+  "valid": true,
+  "errors": [],
+  "lines": [
+   {
+    "kind": "ask",
+    "words": "ask rules is-asleep .",
+    "holmes": "ask rules has-ink-on-their-boots .",
+    "slots": "ask rules p190 .",
+    "english": "What do I know about being asleep?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x hibernates and x is-in-winter then x is-asleep .",
+    "holmes": "got if x was-in-the-station and x has-chalk-on-their-coat then x has-ink-on-their-boots .",
+    "slots": "got if x p8 and x p182 then x p190 .",
+    "english": "Anything that hibernates and is in winter is asleep."
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-asleep then x not hunts-well .",
+    "holmes": "got if x has-ink-on-their-boots then x not has-clay-on-their-boots .",
+    "slots": "got if x p190 then x not p142 .",
+    "english": "Anything that is asleep does not hunt well."
+   },
+   {
+    "kind": "ask",
+    "words": "ask rules hibernates .",
+    "holmes": "ask rules was-in-the-station .",
+    "slots": "ask rules p8 .",
+    "english": "What do I know about hibernating?"
+   },
+   {
+    "kind": "got",
+    "words": "got if x is-bear then x hibernates .",
+    "holmes": "got if x sent-a-telegram then x was-in-the-station .",
+    "slots": "got if x p88 then x p8 .",
+    "english": "Every bear hibernates."
+   },
+   {
+    "kind": "got",
+    "words": "got if x hibernates and x is-in-winter then x is-asleep .",
+    "holmes": "got if x was-in-the-station and x has-chalk-on-their-coat then x has-ink-on-their-boots .",
+    "slots": "got if x p8 and x p182 then x p190 .",
+    "english": "Anything that hibernates and is in winter is asleep."
+   },
+   {
+    "kind": "step",
+    "words": "bruno is-bear so bruno hibernates .",
+    "holmes": "coachman sent-a-telegram so coachman was-in-the-station .",
+    "slots": "e45 p88 so e45 p8 .",
+    "english": "Bruno is a bear, so Bruno hibernates."
+   },
+   {
+    "kind": "step",
+    "words": "bruno hibernates and bruno is-in-winter so bruno is-asleep .",
+    "holmes": "coachman was-in-the-station and coachman has-chalk-on-their-coat so coachman has-ink-on-their-boots .",
+    "slots": "e45 p8 and e45 p182 so e45 p190 .",
+    "english": "Bruno hibernates and is in winter, so Bruno is asleep."
+   },
+   {
+    "kind": "answer",
+    "words": "answer : true .",
+    "holmes": "answer : true .",
+    "slots": "answer : true .",
+    "english": "Yes: Bruno is asleep."
+   }
+  ],
+  "case_lines": [
+   {
+    "kind": "fact",
+    "words": "bruno is-bear .",
+    "holmes": "coachman sent-a-telegram .",
+    "slots": "e45 p88 .",
+    "english": "Bruno is a bear."
+   },
+   {
+    "kind": "fact",
+    "words": "bruno is-in-winter .",
+    "holmes": "coachman has-chalk-on-their-coat .",
+    "slots": "e45 p182 .",
+    "english": "Bruno is in winter."
+   },
+   {
+    "kind": "question",
+    "words": "is bruno is-asleep ?",
+    "holmes": "is coachman has-ink-on-their-boots ?",
+    "slots": "is e45 p190 ?",
+    "english": "Is Bruno asleep?"
+   }
+  ],
+  "gold": [
+   "ask rules is-asleep .",
+   "got if x hibernates and x is-in-winter then x is-asleep .",
+   "got if x is-asleep then x not hunts-well .",
+   "ask rules hibernates .",
+   "got if x is-bear then x hibernates .",
+   "got if x hibernates and x is-in-winter then x is-asleep .",
+   "bruno is-bear so bruno hibernates .",
+   "bruno hibernates and bruno is-in-winter so bruno is-asleep ."
+  ],
+  "ms": 204,
+  "model": "runs/s2c-s0"
+ }
+]

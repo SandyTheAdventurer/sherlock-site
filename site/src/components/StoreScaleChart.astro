@@ -1,0 +1,55 @@
+---
+import { site } from "../lib";
+const c = site.charts.store_scale;
+const W = 480, H = 270, L = 38, R = 96, T = 14, B = 40;
+const lx = (n: number) => Math.log10(n);
+const x0 = lx(c.lines[0]), x1 = lx(c.lines[c.lines.length - 1]);
+const X = (n: number) => L + ((lx(n) - x0) / (x1 - x0)) * (W - L - R);
+const Y = (v: number) => T + (1 - v / 100) * (H - T - B);
+const fmt = (n: number) => (n >= 1e6 ? `${n / 1e6}M` : n >= 1e3 ? `${n / 1e3}k` : `${n}`);
+const series = [
+  { key: "seen", name: "Accuracy, trained shelves", color: "var(--s1)", values: c.seen },
+  { key: "held", name: "Accuracy, held-out shelf", color: "var(--s2)", values: c.held },
+  { key: "recall", name: "Needed rule returned", color: "var(--s3)", values: c.recall },
+];
+const path = (vals: number[]) => vals.map((v, i) => `${i ? "L" : "M"}${X(c.lines[i]).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+const last = c.lines.length - 1;
+---
+<figure class="viz">
+  <h3>{c.title}</h3>
+  <div class="legend">
+    {series.map((s) => <span><i style={`background:${s.color}`}></i>{s.name}</span>)}
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="As the store grows from 538 to 2 million lines, accuracy falls from about 98% to chance (30%), because the needed rule is crowded out of the 8 rules each lookup returns.">
+    {[0, 25, 50, 75, 100].map((v) => (
+      <g>
+        <line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="var(--grid)" stroke-width="1" />
+        <text x={L - 8} y={Y(v) + 4} text-anchor="end">{v}%</text>
+      </g>
+    ))}
+    {c.lines.map((n) => <text x={X(n)} y={H - B + 18} text-anchor="middle">{fmt(n)}</text>)}
+    <text x={(L + W - R) / 2} y={H - 4} text-anchor="middle">rules in the store (log scale)</text>
+    <line x1={L} x2={W - R} y1={Y(c.chance)} y2={Y(c.chance)} stroke="var(--ink-3)" stroke-width="1" />
+    <text x={W - R + 6} y={Y(c.chance) + 4 + 12}>chance {c.chance}%</text>
+    {series.map((s) => <path d={path(s.values)} fill="none" stroke={s.color} stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />)}
+    {series.map((s) => s.values.map((v, i) => (
+      <g>
+        <circle cx={X(c.lines[i])} cy={Y(v)} r="4.5" fill={s.color} stroke="var(--panel)" stroke-width="2" />
+        <circle cx={X(c.lines[i])} cy={Y(v)} r="12" fill="transparent" tabindex="0"
+          data-tip={`${s.name}: ${v}% with ${c.lines[i].toLocaleString("en")} rules`} />
+      </g>
+    )))}
+    <text class="lbl" x={X(c.lines[last]) + 8} y={Y(c.recall[last]) + 4}>{c.recall[last]}% found</text>
+  </svg>
+  <figcaption>
+    The finding: lookups stay fast (0.14 ms at 2M rules), but the needed rule is crowded out of the 8 rules each lookup returns.
+    This is why the demo's store is kept small and curated, and why store ranking is the next problem. Source: {c.source}.
+  </figcaption>
+  <details>
+    <summary>Table</summary>
+    <table>
+      <thead><tr><th>Rules</th><th>Trained shelves</th><th>Held-out shelf</th><th>Rule returned</th></tr></thead>
+      <tbody>{c.lines.map((n, i) => <tr><td>{n.toLocaleString("en")}</td><td>{c.seen[i]}%</td><td>{c.held[i]}%</td><td>{c.recall[i]}%</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>

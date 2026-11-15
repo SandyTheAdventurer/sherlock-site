@@ -1,0 +1,107 @@
+# body
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x has-a-cold then x has-a-virus .
+if x has-flu then x has-a-virus .
+if x has-a-virus then x is-contagious .
+if x has-a-virus then x not helped-by-antibiotics .
+if x has-strep-throat then x has-bacteria .
+if x has-bacteria then x is-contagious .
+if x has-bacteria then x helped-by-antibiotics .
+if x has-a-cold then x sneezes .
+if x has-a-cold then x has-a-runny-nose .
+if x has-flu then x has-a-fever .
+if x has-flu then x has-aching-muscles .
+if x has-strep-throat then x has-a-sore-throat .
+if x has-strep-throat then x has-a-fever .
+if x has-a-fever then x has-high-temperature .
+if x has-a-fever then x needs-fluids .
+if x has-a-fever then x sweats .
+if x sweats then x loses-water .
+if x loses-water and x not drinks then x is-dehydrated .
+if x is-dehydrated then x is-dizzy .
+if x is-dehydrated then x has-a-headache .
+if x is-dehydrated then x has-dark-urine .
+if x is-dizzy then x may-faint .
+if x may-faint then x not should-drive .
+if x has-aching-muscles then x needs-rest .
+if x sneezes then x spreads-droplets .
+if x is-contagious then x should-stay-home .
+if x should-stay-home then x misses-work .
+if x exercises then x sweats .
+if x exercises then x raises-heart-rate .
+if x exercises then x builds-muscle .
+if x exercises then x sleeps-better .
+if x raises-heart-rate then x breathes-faster .
+if x builds-muscle then x is-stronger .
+if x sleeps-better then x is-rested .
+if x is-rested then x concentrates-well .
+if x lacks-sleep then x is-tired .
+if x lacks-sleep then x not is-rested .
+if x is-tired then x not concentrates-well .
+if x is-tired then x has-slow-reactions .
+if x has-slow-reactions then x not should-drive .
+if x drinks-alcohol then x has-slow-reactions .
+if x drinks-alcohol then x loses-water .
+if x drinks-coffee then x stays-awake .
+if x stays-awake then x lacks-sleep .
+if x eats-too-much-sugar then x gets-tooth-decay .
+if x gets-tooth-decay then x has-toothache .
+if x has-toothache then x needs-a-dentist .
+if x eats-too-much-sugar then x gains-weight .
+if x gains-weight and x not exercises then x risks-diabetes .
+if x risks-diabetes then x needs-a-check-up .
+if x smokes then x damages-lungs .
+if x smokes then x risks-heart-disease .
+if x smokes then x stains-teeth .
+if x damages-lungs then x is-short-of-breath .
+if x is-short-of-breath then x not runs-far .
+if x damages-lungs then x has-a-cough .
+if x risks-heart-disease then x needs-a-check-up .
+if x has-high-blood-pressure then x risks-heart-disease .
+if x eats-much-salt then x has-high-blood-pressure .
+if x is-stressed-out then x has-high-blood-pressure .
+if x is-stressed-out then x lacks-sleep .
+if x is-stressed-out then x has-a-headache .
+if x has-a-headache then x not concentrates-well .
+if x has-a-broken-bone then x has-a-swelling .
+if x has-a-broken-bone then x is-in-pain .
+if x has-a-broken-bone then x needs-an-x-ray .
+if x has-a-broken-bone then x needs-a-cast .
+if x needs-a-cast then x not plays-sport .
+if x has-a-sprain then x has-a-swelling .
+if x has-a-sprain then x needs-rest .
+if x has-a-swelling then x needs-ice .
+if x has-a-deep-cut then x bleeds .
+if x has-a-deep-cut then x needs-stitches .
+if x has-a-deep-cut then x risks-infection .
+if x bleeds then x needs-pressure-on-wound .
+if x bleeds-heavily then x may-faint .
+if x has-a-deep-cut and x is-untreated then x bleeds-heavily .
+if x risks-infection then x needs-a-clean-wound .
+if x has-a-burn then x is-in-pain .
+if x has-a-burn then x needs-cool-water .
+if x has-a-burn then x risks-infection .
+if x is-in-pain then x not concentrates-well .
+if x has-hay-fever then x has-an-allergy .
+if x has-hay-fever then x sneezes .
+if x has-hay-fever then x has-itchy-eyes .
+if x has-a-nut-allergy then x has-an-allergy .
+if x has-a-nut-allergy and x eats-nuts then x swells-up .
+if x swells-up then x cannot-breathe-easily .
+if x cannot-breathe-easily then x needs-an-ambulance .
+if x has-an-allergy then x helped-by-antihistamines .
+if x has-an-allergy then x not is-contagious .
+if x lacks-vitamin-c then x has-bleeding-gums .
+if x lacks-iron then x is-anaemic .
+if x is-anaemic then x is-tired .
+if x is-anaemic then x is-pale .
+if x is-pregnant then x needs-extra-iron .
+if x is-elderly then x has-weak-bones .
+if x has-weak-bones and x falls then x has-a-broken-bone .
+if x is-dizzy and x is-elderly then x falls .
+if x is-infant then x needs-vaccines .
+if x is-vaccinated then x not has-flu .
+if x lives-with y and y is-contagious then x risks-infection .
+if x parent-of y and y is-infant then x lacks-sleep .
+if x nurses y and y is-contagious then x should-wear-a-mask .

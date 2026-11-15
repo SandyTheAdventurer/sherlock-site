@@ -1,0 +1,60 @@
+---
+import { paramsShort } from "../lib";
+const flow = [
+  { id: "01", tag: "Input", title: "Your case", text: "Facts and a question, in plain words.", cls: "in" },
+  { id: "02", tag: "Translator", title: "Onto Holmes's words", text: "Every name is mapped onto his fixed vocabulary and then into anonymous slots, so he never meets a word he wasn't trained on.", cls: "" },
+  { id: "03", tag: "Reasoning core", title: `Holmes · ${paramsShort}`, text: "Trained from scratch on generated cases. He decides what to look up and writes every step.", cls: "core" },
+  { id: "04", tag: "Output", title: "Answer + trace", text: "true, false or unknown, with the chain of steps that led there.", cls: "" },
+];
+---
+<figure class="dia" aria-label="How Holmes answers a case">
+  <ol class="flow">
+    {flow.map((n) => (
+      <li class={`node ${n.cls}`}>
+        <span class="id">{n.id}</span>
+        <span class="t">{n.tag}</span>
+        <b>{n.title}</b>
+        <p>{n.text}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="under">
+    <div class="node store">
+      <span class="t">Knowledge, outside the weights</span>
+      <b>Rules store</b>
+      <p><code>ask rules breathes-air</code> returns the rules that end in it. Edit a rule and his answers change, with no retraining.</p>
+    </div>
+    <div class="node store">
+      <span class="t">Exact working-out</span>
+      <b>Scratchstore</b>
+      <p><code>ask scratch percent 106 of 222</code> returns <code>48</code>. Holmes chooses what to compute; the store only does the digits.</p>
+    </div>
+    <div class="node ref">
+      <span class="t">The referee</span>
+      <b>Checker</b>
+      <p>An exact solver derives the true answer and checks every line. A right answer reached by an invalid trace counts as invalid.</p>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .dia { margin: 0; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: n; }
+  .under { display: grid; gap: 10px; margin-top: 10px; }
+  .node { position: relative; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line); clip-path: var(--chamfer-sm); min-width: 0; }
+  .node b { display: block; font: 700 1.05rem/1.15 var(--display); text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 6px; color: var(--ink); }
+  .node p { margin: 0; font-size: .84rem; color: var(--ink-2); }
+  .t { font: 600 .6rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+  .id { position: absolute; right: 14px; top: 12px; font: 700 .8rem var(--mono); color: var(--line-2); }
+  .core { border-color: var(--yellow); background: linear-gradient(160deg, rgba(252, 238, 10, .09), var(--panel-2)); }
+  .core .t { color: var(--yellow); }
+  .store { border-color: color-mix(in srgb, var(--cyan) 50%, var(--line)); background: linear-gradient(160deg, var(--cyan-soft), var(--panel-2)); }
+  .store .t { color: var(--cyan); }
+  .ref { border-style: dashed; border-color: var(--red); }
+  .ref .t { color: var(--red-ink); }
+  @media (min-width: 760px) {
+    .flow { grid-template-columns: repeat(4, 1fr); }
+    .flow .node:not(:last-child)::after { content: "▸"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); color: var(--yellow); z-index: 1; }
+    .under { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>

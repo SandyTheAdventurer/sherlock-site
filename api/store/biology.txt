@@ -1,0 +1,20 @@
+# biology
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x is-mammal then x breathes-air .
+if x is-mammal then x is-warm-blooded .
+if x is-plant and x gets-sunlight then x makes-sugar .
+if x is-plant and x not gets-sunlight then x not makes-sugar .
+if x makes-sugar then x grows .
+if x eats y and y is-plant then x eats-plants .
+if x eats-plants and x not eats-meat then x is-herbivore .
+if x is-warm-blooded and x is-in-the-cold then x burns-energy-for-heat .
+if x is-reptile then x not is-warm-blooded .
+if x not is-warm-blooded then x not burns-energy-for-heat .
+if x burns-energy-for-heat and x not eats-enough then x uses-up-fat-stores .
+if x uses-up-fat-stores then x loses-weight .
+if x eats y and y is-poisoned then x is-poisoned .
+if x is-penguin then x is-bird .
+if x is-penguin then x is-flightless .
+if x is-bird and x not is-flightless then x flies .
+if x is-flightless then x not flies .

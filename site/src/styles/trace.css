@@ -1,0 +1,56 @@
+/* A trace: Holmes's lines as terminal output, the store's replies as cyan data blocks, the answer as a stamp. */
+.tr { font-family: var(--mono); font-size: .8rem; line-height: 1.6; }
+.tr .who { font: 600 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+.tr .sw { color: var(--ink-3); }
+.tr .case { padding: 10px 12px; border-left: 2px solid var(--yellow); background: var(--yellow-soft); margin-bottom: 12px; }
+.tr .case .who { color: var(--yellow); }
+.tr .case ol { list-style: none; margin: 0; padding: 0; }
+.tr .case li { overflow-wrap: anywhere; }
+.tr .case li.question { color: var(--yellow); font-weight: 600; margin-top: 2px; }
+.tr .lines { display: flex; flex-direction: column; gap: 9px; }
+.tr .b { overflow-wrap: anywhere; }
+.tr .b.fresh { animation: tr-in .3s ease both; }
+@keyframes tr-in { from { opacity: 0; transform: translateX(-6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.tr .ask .q::before { content: "> "; color: var(--yellow); }
+.tr .ask .q .verb { color: var(--ink-3); }
+.tr .ask .q b { color: var(--ink); font-weight: 600; }
+.tr .store { margin: 6px 0 0 14px; padding: 7px 12px; border-left: 2px solid var(--cyan); background: var(--cyan-soft); }
+.tr .store .who.s { color: var(--cyan); }
+.tr .store ul { margin: 0; padding: 0; list-style: none; }
+.tr .store li { color: var(--ink-2); }
+.tr .store li.extra { display: none; }
+.tr .store.open li.extra { display: list-item; }
+.tr .store li.none { color: var(--ink-3); font-style: italic; }
+.tr .more { margin-top: 3px; background: none; border: 0; color: var(--cyan); font: 600 .7rem var(--mono); cursor: pointer; padding: 2px 0; letter-spacing: .06em; }
+.tr .step { display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--ink); }
+.tr .step .no { flex: none; min-width: 22px; height: 18px; display: grid; place-items: center; background: var(--yellow); color: #000; font-size: .64rem; font-weight: 700; clip-path: var(--chamfer-sm); }
+.tr .answer { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.tr .answer .who { margin: 0; }
+.tr .stamp {
+  font: 700 1.05rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; padding: 7px 14px 6px;
+  border: 2px solid currentColor; color: var(--red); transform: rotate(-2deg); text-shadow: 0 0 12px rgba(255, 0, 60, .5);
+}
+.tr .stamp.true { color: var(--mint); text-shadow: 0 0 12px rgba(0, 255, 159, .4); }
+.tr .stamp.unknown { color: var(--ink-2); text-shadow: none; }
+.tr .verdict { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--sans); font-size: .84rem; }
+.tr .verdict .v-text { color: var(--ink-2); flex-basis: 100%; }
+.tr .verdict .v-text b { color: var(--ink); }
+.tr .verdict details { flex-basis: 100%; font-size: .78rem; color: var(--ink-2); }
+.tr .thinking { display: flex; gap: 5px; padding: 8px 2px; }
+.tr .thinking i { width: 8px; height: 3px; background: var(--yellow); animation: tr-dot 1s infinite steps(2); }
+.tr .thinking i:nth-child(2) { animation-delay: .2s; } .tr .thinking i:nth-child(3) { animation-delay: .4s; }
+@keyframes tr-dot { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+.layers { display: inline-flex; border: 1px solid var(--line-2); flex-wrap: wrap; }
+.layers button {
+  border: 0; background: none; padding: 5px 10px; font: 600 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3); cursor: pointer;
+}
+.layers button:hover { color: var(--ink); }
+.layers button[aria-pressed="true"] { background: var(--cyan); color: #000; }
+
+/* English: sentences, so the body face and a little more room; the answer says itself beside the stamp */
+.tr[data-layer="english"] { font-family: var(--sans); font-size: .9rem; line-height: 1.5; }
+.tr[data-layer="english"] .who, .tr[data-layer="english"] .more, .tr[data-layer="english"] .step .no { font-family: var(--mono); }
+.tr .answer { flex-wrap: wrap; }
+.tr .answer .said { color: var(--ink); font: 500 .95rem var(--sans); }

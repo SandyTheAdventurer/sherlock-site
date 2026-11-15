@@ -1,0 +1,17 @@
+# Run the API without Docker, as a systemd user service:
+#   cp deploy/holmes-api.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now holmes-api       # loginctl enable-linger $USER keeps it up after logout
+[Unit]
+Description=Holmes API (sherlock-site backend)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/sherlock-site/api
+Environment=HOLMES_RUNS=%h/sherlock HOLMES_TRUST_PROXY=1 HOLMES_DEVICE=cuda
+Environment=HOLMES_ORIGINS=https://sandytheadventurer.github.io
+ExecStart=/usr/bin/env python -m uvicorn holmes_api.app:app --host 127.0.0.1 --port 8000 --proxy-headers
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

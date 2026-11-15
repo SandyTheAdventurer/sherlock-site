@@ -1,0 +1,120 @@
+# everyday
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x is-ice and x is-warmed then x melts .
+if x melts then x becomes-liquid .
+if x is-glass and x is-dropped then x breaks .
+if x breaks then x not is-usable .
+if x is-paper and x touches-fire then x burns .
+if x is-car then x is-vehicle .
+if x is-car then x has-an-engine .
+if x is-van then x is-vehicle .
+if x is-van then x has-an-engine .
+if x is-bicycle then x is-vehicle .
+if x is-bicycle then x not has-an-engine .
+if x is-bus then x is-vehicle .
+if x is-bus then x has-an-engine .
+if x is-vehicle then x has-wheels .
+if x is-vehicle then x needs-brakes .
+if x has-an-engine then x needs-fuel .
+if x has-an-engine then x makes-noise .
+if x has-an-engine then x needs-servicing .
+if x has-an-engine and x has-no-fuel then x not starts .
+if x has-a-flat-battery then x not starts .
+if x not starts then x is-stranded .
+if x is-stranded then x misses-appointment .
+if x has-a-flat-tyre then x not is-safe-to-drive .
+if x has-worn-brakes then x not is-safe-to-drive .
+if x not is-safe-to-drive then x needs-a-garage .
+if x needs-a-garage then x costs-money .
+if x is-locked then x needs-a-key .
+if x needs-a-key and x has-no-key then x not opens .
+if x not opens then x calls-a-locksmith .
+if x calls-a-locksmith then x costs-money .
+if x is-lamp then x needs-electricity .
+if x is-fridge then x needs-electricity .
+if x is-oven then x needs-electricity .
+if x is-oven then x gets-hot .
+if x is-kettle then x needs-electricity .
+if x is-kettle then x boils-water .
+if x is-washing-machine then x needs-electricity .
+if x is-washing-machine then x needs-water .
+if x needs-electricity and x has-a-power-cut then x not works .
+if x is-fridge and x has-a-power-cut then x warms-up .
+if x warms-up and x holds-food then x spoils-food .
+if x spoils-food then x smells-bad .
+if x spoils-food then x risks-food-poisoning .
+if x risks-food-poisoning then x should-throw-food-away .
+if x is-milk then x is-perishable .
+if x is-meat then x is-perishable .
+if x is-fish-food then x is-perishable .
+if x is-perishable then x needs-a-fridge .
+if x is-perishable and x is-left-out then x goes-off .
+if x goes-off then x smells-bad .
+if x goes-off then x not is-safe-to-eat .
+if x is-tinned then x not is-perishable .
+if x is-dried then x not is-perishable .
+if x is-bread and x is-left-out then x goes-stale .
+if x goes-stale then x is-hard-to-chew .
+if x is-raw-chicken then x is-perishable .
+if x is-raw-chicken then x not is-safe-to-eat .
+if x is-cooked then x is-safe-to-eat .
+if x is-burnt then x tastes-bitter .
+if x is-left-in-oven then x is-burnt .
+if x is-burnt then x sets-off-smoke-alarm .
+if x sets-off-smoke-alarm then x wakes-the-house .
+if x is-shop then x sells-goods .
+if x is-shop then x has-opening-hours .
+if x is-bank then x has-opening-hours .
+if x is-bank then x holds-money .
+if x is-library then x lends-books .
+if x is-library then x has-opening-hours .
+if x has-opening-hours and x is-sunday then x is-closed .
+if x has-opening-hours and x is-late-night then x is-closed .
+if x is-closed then x not serves-customers .
+if x holds-money then x needs-a-guard .
+if x lends-books then x charges-late-fees .
+if x is-overdue then x owes-a-fine .
+if x owes-a-fine then x costs-money .
+if x has-a-debt then x pays-interest .
+if x pays-interest then x costs-money .
+if x has-a-job then x earns-a-wage .
+if x earns-a-wage then x pays-tax .
+if x earns-a-wage then x has-money .
+if x has-money then x can-buy-goods .
+if x has-no-money then x not can-buy-goods .
+if x is-unemployed then x has-no-money .
+if x is-unemployed then x not has-a-job .
+if x misses-appointment then x must-rebook .
+if x misses-train then x arrives-late .
+if x oversleeps then x misses-train .
+if x oversleeps then x skips-breakfast .
+if x skips-breakfast then x is-hungry .
+if x is-hungry then x is-grumpy .
+if x arrives-late then x annoys-the-boss .
+if x annoys-the-boss then x risks-the-sack .
+if x risks-the-sack then x looks-for-work .
+if x is-teacher then x has-a-job .
+if x is-teacher then x marks-homework .
+if x is-doctor then x has-a-job .
+if x is-doctor then x works-shifts .
+if x works-shifts then x sleeps-at-odd-hours .
+if x is-postman then x has-a-job .
+if x is-postman then x walks-a-lot .
+if x is-baker then x has-a-job .
+if x is-baker then x starts-early .
+if x starts-early then x goes-to-bed-early .
+if x is-student then x has-exams .
+if x has-exams then x revises .
+if x revises then x has-less-free-time .
+if x is-a-ticket then x has-a-date .
+if x is-expired then x not is-valid .
+if x is-house then x has-a-roof .
+if x is-house and x has-a-leaking-roof then x has-damp-walls .
+if x has-damp-walls then x needs-a-builder .
+if x needs-a-builder then x costs-money .
+if x lives-with y and y has-a-debt then x worries-about-money .
+if x married-to y then y married-to x .
+if x employs y and y arrives-late then x is-annoyed .
+if x owns y and y needs-a-garage then x costs-money .
+if x owns y and y is-stranded then x is-stranded .

@@ -1,0 +1,41 @@
+---
+// A panel that slides over the chat. Opened by #<id> in the URL (so Back closes it and links can share it).
+interface Props { id: string; title: string; code: string; wide?: boolean }
+const { id, title, code, wide = false } = Astro.props;
+---
+<section class={`ov${wide ? " wide" : ""}`} id={`ov-${id}`} data-ov={id} role="dialog" aria-modal="true" aria-labelledby={`ov-${id}-t`} hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" tabindex="-1">
+    <header class="bar">
+      <span class="code">{code}</span>
+      <h2 id={`ov-${id}-t`}>{title}</h2>
+      <button type="button" class="x" data-close aria-label="Close">
+        <kbd>esc</kbd><span aria-hidden="true">✕</span>
+      </button>
+    </header>
+    <div class="body"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .ov { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; }
+  .ov[hidden] { display: none; }
+  .scrim { position: absolute; inset: 0; background: rgba(4, 5, 8, .72); backdrop-filter: blur(3px); animation: fade .2s ease both; }
+  .sheet {
+    position: relative; width: min(860px, 100%); height: 100%; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--panel), var(--bg-2)); border-left: 1px solid var(--yellow);
+    box-shadow: -30px 0 80px rgba(0, 0, 0, .6); animation: slide .28s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .sheet:focus { outline: none; }
+  .wide .sheet { width: min(1080px, 100%); }
+  .sheet::before { content: ""; position: absolute; left: -1px; top: 0; width: 4px; height: 120px; background: var(--yellow); }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: rgba(10, 11, 16, .6); }
+  .code { font: 600 .66rem/1 var(--mono); letter-spacing: .16em; color: var(--yellow); padding: 4px 6px; border: 1px solid var(--yellow-dim); }
+  .bar h2 { margin: 0; font-size: 1.4rem; flex: 1; }
+  .x { display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line-2); color: var(--ink-2); padding: 6px 10px; cursor: pointer; font-size: .9rem; }
+  .x:hover { color: var(--red); border-color: var(--red); }
+  .body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 48px; }
+  @media (min-width: 720px) { .body { padding: 28px 32px 64px; } }
+  @keyframes slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+</style>

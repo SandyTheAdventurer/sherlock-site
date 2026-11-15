@@ -1,0 +1,14 @@
+# law
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x signs-a-contract and x is-an-adult then x is-bound-by-the-contract .
+if x is-bound-by-the-contract and x not keeps-the-promise then x breaches-the-contract .
+if x breaches-the-contract then x owes-damages .
+if x steals-from y then x commits-theft .
+if x commits-theft then x is-liable-to-prosecution .
+if x owes-damages and x not pays-the-damages then x is-liable-to-be-sued .
+if x hires y and y harms-a-customer-at-work then x is-liable-for-the-harm .
+if x is-liable-for-the-harm then x owes-damages .
+if x is-under-eighteen then x is-a-minor .
+if x is-a-minor then x not is-an-adult .
+if x signs-a-contract and x is-a-minor then x can-cancel-the-contract .

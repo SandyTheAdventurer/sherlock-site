@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+import { u, site, paramsShort } from "../lib";
+
+interface Props { title?: string; description?: string; back?: boolean }
+const { title, back = false, description = `${site.model_name}: a ${paramsShort}-parameter reasoning model trained from scratch. It looks up what it knows and shows every step. Pose it a case.` } = Astro.props;
+const fullTitle = title ? `${title} · ${site.model_name}` : `${site.model_name} · reasoning first`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0b10" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <link rel="icon" href={u("favicon.svg")} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  {back && (
+    <header class="backbar">
+      <a href={u("")} class="home"><span class="mark" aria-hidden="true"></span>{site.model_name}<small>// {site.project_name}</small></a>
+      <a href={u("#casebook")} class="btn ghost">← Casebook</a>
+    </header>
+  )}
+  <slot />
+  <div class="tip" role="tooltip" id="tip"></div>
+  <script>
+    // One tooltip for every [data-tip] element (chart marks, verdict cells).
+    const tip = document.getElementById("tip")!;
+    const show = (e: Event) => {
+      const el = (e.target as Element).closest?.("[data-tip]");
+      if (!el) return;
+      tip.textContent = el.getAttribute("data-tip");
+      tip.classList.add("on");
+      const r = el.getBoundingClientRect();
+      const x = Math.min(window.innerWidth - tip.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2));
+      const y = r.top - tip.offsetHeight - 8 < 8 ? r.bottom + 8 : r.top - tip.offsetHeight - 8;
+      tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+    };
+    const hide = (e: Event) => { if ((e.target as Element).closest?.("[data-tip]")) tip.classList.remove("on"); };
+    document.addEventListener("pointerover", show);
+    document.addEventListener("focusin", show);
+    document.addEventListener("pointerout", hide);
+    document.addEventListener("focusout", hide);
+  </script>
+</body>
+</html>
+
+<style>
+  .backbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(10, 11, 16, .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .home { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 1.2rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+  .home small { color: var(--ink-3); font: 500 .66rem var(--mono); letter-spacing: .14em; }
+  .mark { width: 14px; height: 14px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+</style>

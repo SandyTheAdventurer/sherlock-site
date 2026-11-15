@@ -1,0 +1,9 @@
+# philosophy
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x is-human then x is-mortal .
+if x is-bachelor then x not is-married .
+if x knows-it-rains then x believes-it-rains .
+if x taller-than y then y not taller-than x .
+if x is-greek then x is-human .
+if x is-mortal then x not lives-forever .

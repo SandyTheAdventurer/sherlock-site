@@ -1,0 +1,16 @@
+# physics
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x pushes y then y pushes x .
+if x pulls y then y pulls x .
+if x pushes y then y has-a-force-on-it .
+if x has-a-force-on-it and x not balanced-by-another-force then x accelerates .
+if x balanced-by-another-force then x not accelerates .
+if x accelerates then x changes-speed-or-direction .
+if x is-heated then x expands .
+if x is-metal then x conducts-heat .
+if x conducts-heat and x touches-a-flame then x is-heated .
+if x is-heated and x holds-water then x makes-steam .
+if x makes-steam and x is-sealed then x builds-pressure .
+if x builds-pressure and x not has-a-valve then x risks-bursting .
+if x has-a-valve then x not risks-bursting .

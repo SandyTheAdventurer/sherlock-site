@@ -1,0 +1,158 @@
+# Hand-kept facts the sync script can't read reliably from the repo.
+# sync.py reads results.md, idea.md and git; this file adds status, grouping and the numbers behind charts.
+# Edit this when a step changes status or a new chapter of the casebook starts.
+
+[site]
+model_name = "Holmes"
+project_name = "Sherlock"
+repo_url = "https://github.com/SandyTheAdventurer/sherlock"   # shown only when publish.repo_link = true
+
+[publish]
+# The research repo is private for now. These switches decide what reaches the public site.
+repo_link = false        # link to the GitHub repo
+case_full_text = true    # full text of each results section on its casebook page (false: title, verdict, summary)
+hide_cases = []          # results section numbers to leave out entirely, e.g. [52, 53]
+
+# Casebook chapters: a section belongs to the chapter with the largest `from` <= its number.
+# New sections land in the last chapter until you add the next one here.
+[[chapter]]
+from = 1
+id = "foundations"
+title = "Foundations"
+blurb = "Does writing out the reasoning beat answering directly? Transformer vs Mamba hybrid, symbolic vs English input."
+
+[[chapter]]
+from = 8
+id = "open-world"
+title = "The open world"
+blurb = "Facts held back in a store: Holmes must notice what he doesn't know and ask for it."
+
+[[chapter]]
+from = 10
+id = "logic"
+title = "Logic & depth"
+blurb = "ProofWriter, relational and multi-variable rules, self-improvement and GRPO: reasoning deeper than training."
+
+[[chapter]]
+from = 17
+id = "step-1"
+title = "Step 1 · Open language"
+blurb = "Names Holmes has never seen. The fix that worked: translate every case onto his own words."
+
+[[chapter]]
+from = 28
+id = "step-2"
+title = "Step 2 · Knowledge stores"
+blurb = "Shared shelves of rules he looks up. A held-out shelf and edited rules test that knowledge stays outside the weights."
+
+[[chapter]]
+from = 30
+id = "step-3"
+title = "Step 3 · English"
+blurb = "A from-scratch translator from English into Baker, Holmes's language. Five runs, five honest fails."
+
+[[chapter]]
+from = 36
+id = "step-3b"
+title = "Step 3b · Abduction"
+blurb = "The most likely explanation, with an exact probability. Six levels, a scratchstore for arithmetic, and finding hidden facts."
+
+[[chapter]]
+from = 52
+id = "general"
+title = "Release 1 · General knowledge"
+blurb = "Widening Baker and the stores towards textbooks, Wikipedia and an open-book MMLU-Pro final test."
+
+# Roadmap status (and, where idea.md's wording needs its context, `name`, `what` or `bar`), keyed by the step number in idea.md §0's table. status: done | passed | rerouted | active | next | planned
+# `cases` lists the results sections that decided it.
+[roadmap."0"]
+name = "Reasoning deeper"
+bar = "The highest share of valid traces on depth 7-10 tests, losing no more than 2 points on depths 0-6. The rule was fixed before the results."
+status = "done"
+note = "GRPO, plain extra training and worked solutions to depth 8 compared by a rule fixed in advance."
+cases = [16]
+
+[roadmap."1"]
+name = "Open language"
+what = "A translator from any names onto Holmes's fixed vocabulary, so unseen names work; plus `or`, `someone` and `the same person`, all covered by the checker."
+status = "passed"
+note = "A translator maps any names onto Holmes's own words; unseen names score within 0.1 points of seen ones."
+cases = [26, 27]
+
+[roadmap."2"]
+name = "Knowledge stores"
+status = "passed"
+note = "With generated shelves, a held-out shelf scores 96.1 against 99.5 seen, and edited rules are followed 99.8% of the time."
+cases = [29]
+
+[roadmap."3"]
+name = "English"
+status = "rerouted"
+note = "The from-scratch translator (Wiggins) missed the held-out-style bar in every run. English now enters through a pretrained translator that never sees the question, while Wiggins is benched."
+cases = [30, 35]
+
+[roadmap."3b"]
+name = "Abduction"
+status = "passed"
+note = "Levels 1, 2, 3, 5 and 6 pass (level 4 was skipped by decision). At level 6 Holmes finds the hidden facts himself."
+cases = [40, 41, 49, 51]
+
+[roadmap."4"]
+name = "Natural English"
+status = "next"
+note = "Natural English, with wording left free. The bar is fixed before the step starts."
+
+[roadmap."5"]
+status = "planned"
+note = "Several turns: the problem, his questions, your answers, and \"why?\"."
+
+[roadmap."6"]
+name = "Learned Moriarty"
+status = "planned"
+note = "A learned adversary that invents cases to beat Holmes."
+
+# Steps that aren't rows of idea.md's table but are on the path to Release 1.
+[[extra_step]]
+after = "3b"
+id = "R1-gk"
+name = "General knowledge (Release 1)"
+what = "Baker widened beyond detective cases (numbers, time, reasons), stores built from textbooks, ConceptNet and Wikidata, translated on demand."
+bar = "Each construct group passes its own held-out test while the old skills hold."
+status = "active"
+note = "One model now holds every skill at once: s2c, trained on a standing mix, passes every bar. With the widened Baker, the translator fully renders 37.5% of Wikipedia's sentences (up from 23.4%) and 27.5% of OpenStax's (up from 12.4%). Most of the rest still loses something, and closing that gap is the work in progress."
+cases = [52, 53, 54, 55, 56, 57, 58]
+
+[[extra_step]]
+after = "6"
+id = "final"
+name = "Final test: MMLU-Pro, open book"
+what = "Law, philosophy, biology and health. Every opponent gets the same store, which is never written with the questions in mind."
+bar = "Fixed by subject name before any question is read; no benchmark is run until step 6 is done."
+status = "planned"
+note = "The Release 1 finish line."
+
+# Chart data, each with where it came from.
+[charts.store_scale]
+title = "The store-scale test: finding the rule, not speed, is the problem"
+source = "idea.md §0, store scale test (2026-11-11); runs/g1-all-s0, 200 seen-shelf + 200 held-shelf cases"
+lines = [538, 20000, 200000, 2000000]
+seen = [98.5, 82.5, 48.5, 30.0]
+held = [97.0, 85.0, 54.0, 29.0]
+recall = [100, 33.4, 20.4, 13.5]
+chance = 30
+
+[charts.abduction]
+title = "Abduction ladder: valid traces at each level's final run"
+source = "results.md §40, §41, §49, §51"
+levels = ["Level 1", "Level 2", "Level 3", "Level 5", "Level 6"]
+valid = [96.2, 95.5, 98.9, 96.9, 96.8]
+cases = [40, 41, 49, 49, 51]
+bar = 95
+
+# Per-section corrections, keyed by section number: a plainer summary, or a verdict the title doesn't say.
+# [case."49"]
+# summary = "..."
+# verdict = "pass"     # pass | fail | mixed | finding
+
+[case."39"]
+verdict = "mixed"     # "answers pass, valid lines don't"

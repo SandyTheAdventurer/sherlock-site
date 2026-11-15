@@ -1,0 +1,35 @@
+# Holmes's backend. nginx (or the tunnel) on the host proxies to 127.0.0.1:8000.
+#   git submodule update --init && docker compose up -d --build
+# Code comes from the sherlock submodule; the checkpoint from SHERLOCK_RUNS_DIR (a checkout with runs/, default ../sherlock).
+services:
+  holmes-api:
+    build:
+      context: .
+      additional_contexts:
+        runs: ${SHERLOCK_RUNS_DIR:-../sherlock}
+      args:
+        HOLMES_RUN: ${HOLMES_RUN:-runs/s2c-s0}
+        HOLMES_CKPT: ${HOLMES_CKPT:-scored}
+        HOLMES_TOKENIZER: ${HOLMES_TOKENIZER:-runs/g1-all-s0/tokenizer.json}
+        TORCH_INDEX: ${TORCH_INDEX:-https://download.pytorch.org/whl/cu130}
+    image: holmes-api:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"          # only the host's nginx can reach it
+    environment:
+      HOLMES_ORIGINS: ${HOLMES_ORIGINS:-https://sandytheadventurer.github.io}
+      HOLMES_RATE: ${HOLMES_RATE:-20}
+      HOLMES_DEVICE: ${HOLMES_DEVICE:-cuda}   # the GPU by default; cpu only on purpose
+      # HOLMES_LOG: /var/log/holmes/cases.jsonl     # uncomment to keep the cases visitors pose (no IPs)
+    volumes:
+      - ./api/store:/app/api/store:ro   # edit the store without rebuilding; restart to reload
+      - holmes-logs:/var/log/holmes
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+volumes:
+  holmes-logs:

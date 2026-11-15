@@ -1,0 +1,8 @@
+site/
+sync/
+sherlock/*
+!sherlock/holmes
+**/__pycache__
+**/node_modules
+.git
+*.log

@@ -1,0 +1,51 @@
+---
+import roadmap from "../data/roadmap.json";
+import { site, u, STATUS } from "../lib";
+---
+<p class="lede">A step is done when its check passes. Checks use held-out tests made as unlike training as possible, and the bars are agreed before a step starts and never revised after. No benchmark is run until the last step is done.</p>
+<ol class="steps">
+  {roadmap.map((s: any) => (
+    <li class={`step ${s.status}`}>
+      <div class="rail"><span class="node" aria-hidden="true">{STATUS[s.status]?.icon}</span></div>
+      <div class="body">
+        <div class="top">
+          <span class="id">{/^\d/.test(s.id) ? `Step ${s.id}` : s.id === "final" ? "Final" : "Release 1"}</span>
+          <span class={`chip ${s.status}`}>{STATUS[s.status]?.icon} {STATUS[s.status]?.label}</span>
+        </div>
+        <h3>{s.name}</h3>
+        <p class="what">{s.what}</p>
+        <div class="bar"><span>Done when</span><p>{s.bar}</p></div>
+        {s.note && <p class="note">{s.note}</p>}
+        {s.cases?.length > 0 && (
+          <p class="refs">Evidence: {s.cases.map((n: number, i: number) => <>{i > 0 && " "}<a href={u(`casebook/${n}/`)} data-case={n}>#{n}</a></>)}</p>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>
+<p class="muted small">Steps and bars are read from the research plan; statuses as of {site.synced}.</p>
+
+<style>
+  .steps { list-style: none; padding: 0; margin: 28px 0 20px; }
+  .step { display: grid; grid-template-columns: 30px 1fr; gap: 14px; }
+  .rail { position: relative; display: flex; justify-content: center; }
+  .rail::before { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-2); }
+  .step:first-child .rail::before { top: 20px; }
+  .step:last-child .rail::before { bottom: calc(100% - 20px); }
+  .node { position: relative; margin-top: 10px; width: 24px; height: 24px; display: grid; place-items: center; font: 700 .76rem var(--mono); background: var(--bg); border: 1px solid var(--line-2); color: var(--ink-3); clip-path: var(--chamfer-sm); }
+  .passed .node, .done .node { background: var(--mint); border-color: var(--mint); color: #000; }
+  .active .node, .rerouted .node { background: var(--yellow); color: #000; }
+  .next .node { border-color: var(--cyan); color: var(--cyan); }
+  .body { padding: 14px 16px; margin-bottom: 12px; background: var(--panel-2); border: 1px solid var(--line); clip-path: var(--chamfer-sm); min-width: 0; }
+  .active .body { border-color: var(--yellow-dim); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .id { font: 600 .66rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+  h3 { font-size: 1.25rem; margin: 10px 0 6px; }
+  .what { color: var(--ink-2); font-size: .9rem; }
+  .bar { border-left: 2px solid var(--yellow); background: var(--yellow-soft); padding: 8px 12px; }
+  .bar span { font: 600 .6rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
+  .bar p { margin: 4px 0 0; font-size: .86rem; }
+  .note { margin: 10px 0 0; font-size: .88rem; color: var(--ink-2); }
+  .refs { margin: 8px 0 0; font: .78rem var(--mono); color: var(--ink-3); }
+  .planned .body { opacity: .78; }
+</style>

@@ -1,0 +1,112 @@
+# animals
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x is-dog then x is-mammal .
+if x is-dog then x is-domestic .
+if x is-dog then x barks .
+if x is-cat then x is-mammal .
+if x is-cat then x is-domestic .
+if x is-cat then x is-hunter .
+if x is-horse then x is-mammal .
+if x is-horse then x is-herbivore .
+if x is-cow then x is-mammal .
+if x is-cow then x is-herbivore .
+if x is-cow then x is-livestock .
+if x is-sheep then x is-mammal .
+if x is-sheep then x is-herbivore .
+if x is-sheep then x is-livestock .
+if x is-sheep then x grows-wool .
+if x is-pig then x is-mammal .
+if x is-pig then x is-omnivore .
+if x is-pig then x is-livestock .
+if x is-bear then x is-mammal .
+if x is-bear then x is-omnivore .
+if x is-bear then x hibernates .
+if x is-wolf then x is-mammal .
+if x is-wolf then x is-carnivore .
+if x is-wolf then x is-pack-animal .
+if x is-lion then x is-mammal .
+if x is-lion then x is-carnivore .
+if x is-lion then x is-pack-animal .
+if x is-bat then x is-mammal .
+if x is-bat then x flies .
+if x is-bat then x is-nocturnal .
+if x is-whale then x is-mammal .
+if x is-whale then x lives-in-water .
+if x is-whale then x not has-gills .
+if x is-mammal then x has-fur .
+if x is-mammal then x feeds-milk-to-young .
+if x is-mammal then x has-a-spine .
+if x is-sparrow then x is-bird .
+if x is-sparrow then x flies .
+if x is-owl then x is-bird .
+if x is-owl then x flies .
+if x is-owl then x is-nocturnal .
+if x is-owl then x is-hunter .
+if x is-eagle then x is-bird .
+if x is-eagle then x flies .
+if x is-eagle then x is-hunter .
+if x is-penguin then x not flies .
+if x is-penguin then x swims .
+if x is-ostrich then x is-bird .
+if x is-ostrich then x not flies .
+if x is-hen then x is-bird .
+if x is-hen then x is-livestock .
+if x is-bird then x has-feathers .
+if x is-bird then x lays-eggs .
+if x is-bird then x is-warm-blooded .
+if x is-bird then x has-a-spine .
+if x is-bird then x breathes-air .
+if x is-snake then x is-reptile .
+if x is-snake then x is-carnivore .
+if x is-snake then x not has-legs .
+if x is-lizard then x is-reptile .
+if x is-turtle then x is-reptile .
+if x is-turtle then x has-a-shell .
+if x is-reptile then x is-cold-blooded .
+if x is-reptile then x has-scales .
+if x is-reptile then x lays-eggs .
+if x is-reptile then x has-a-spine .
+if x is-reptile then x breathes-air .
+if x is-frog then x is-amphibian .
+if x is-amphibian then x is-cold-blooded .
+if x is-amphibian then x has-moist-skin .
+if x is-amphibian then x needs-water-to-breed .
+if x is-salmon then x is-fish .
+if x is-shark then x is-fish .
+if x is-shark then x is-carnivore .
+if x is-fish then x has-gills .
+if x is-fish then x lives-in-water .
+if x is-fish then x is-cold-blooded .
+if x is-fish then x swims .
+if x has-gills then x breathes-water .
+if x is-bee then x is-insect .
+if x is-bee then x pollinates .
+if x is-bee then x can-sting .
+if x is-ant then x is-insect .
+if x is-butterfly then x is-insect .
+if x is-butterfly then x pollinates .
+if x is-butterfly then x flies .
+if x is-insect then x has-six-legs .
+if x is-insect then x not has-a-spine .
+if x is-spider then x has-eight-legs .
+if x is-spider then x is-hunter .
+if x is-spider then x not has-a-spine .
+if x is-cold-blooded and x is-in-cold-air then x is-sluggish .
+if x is-sluggish then x not hunts-well .
+if x is-carnivore then x eats-meat .
+if x is-herbivore then x eats-plants .
+if x is-herbivore then x not eats-meat .
+if x is-omnivore then x eats-plants .
+if x is-omnivore then x eats-meat .
+if x is-carnivore then x is-hunter .
+if x is-hunter then x needs-prey .
+if x is-livestock then x is-domestic .
+if x is-domestic then x needs-a-keeper .
+if x hibernates and x is-in-winter then x is-asleep .
+if x is-asleep then x not hunts-well .
+if x parent-of y and x is-mammal then y is-mammal .
+if x parent-of y and x is-bird then y is-bird .
+if x hunts y and y is-poisonous then x is-poisoned .
+if x hunts y then y fears-predators .
+if x is-ostrich then x is-flightless .

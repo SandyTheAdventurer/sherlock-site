@@ -1,0 +1,72 @@
+# Cases solved ahead of time by sync.py with the real model, so the site works when the laptop is off.
+# Written for the site against api/store's words, not copied from sherlock's held-out tests.
+# Every one is shown whatever Holmes does: right or wrong, valid or not, the page says so.
+# `hero = true` puts it in the home page's rotation.
+
+[[case]]
+title = "The heatwave"
+blurb = "A four-step chain through the weather shelf."
+facts = ["july is-heatwave"]
+question = "is july delays-travel"
+hero = false   # right answer, but the trace has an invalid line: shown on the try page
+
+[[case]]
+title = "Socrates, again"
+blurb = "The oldest syllogism, then one step further."
+facts = ["socrates is-human"]
+question = "is socrates lives-forever"
+hero = true
+
+[[case]]
+title = "The penguin"
+blurb = "Birds fly, unless they don't. An exception, looked up."
+facts = ["pingu is-penguin", "tweety is-bird", "tweety not is-flightless"]
+question = "is pingu flies"
+hero = true
+
+[[case]]
+title = "The painted gate"
+blurb = "Iron, rain, no cover, but painted. The exception decides."
+facts = ["gate is-iron", "gate is-left-in-the-rain", "gate not is-covered", "gate is-painted"]
+question = "is gate rusts"
+
+[[case]]
+title = "Not enough to go on"
+blurb = "The store can't settle it, so the honest answer is unknown."
+facts = ["moss is-plant"]
+question = "is moss grows"
+hero = true
+
+[[case]]
+title = "The kettle"
+blurb = "Heated, holding water, sealed, no valve: steam, then pressure, then danger."
+facts = ["kettle is-heated", "kettle holds-water", "kettle is-sealed", "kettle not has-a-valve"]
+question = "is kettle risks-bursting"
+hero = true
+
+[[case]]
+title = "The contract"
+blurb = "Signed, adult, promise broken, damages unpaid."
+facts = ["sam signs-a-contract", "sam is-an-adult", "sam not keeps-the-promise", "sam not pays-the-damages"]
+question = "is sam is-liable-to-be-sued"
+hero = true
+
+[[case]]
+title = "The vaccinated nurse"
+blurb = "A negative fact carried through."
+facts = ["nurse is-vaccinated"]
+question = "is nurse has-flu"
+hero = true
+
+[[case]]
+title = "Two papers, one fire"
+blurb = "Which paper burns? Keeping the right subject in view."
+facts = ["letter is-paper", "letter touches-fire", "note is-paper"]
+question = "is note burns"
+
+[[case]]
+title = "The sleeping bear"
+blurb = "A two-condition rule: it hibernates, and it is winter."
+facts = ["bruno is-bear", "bruno is-in-winter"]
+question = "is bruno is-asleep"
+hero = true

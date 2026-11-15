@@ -1,0 +1,1 @@
+{ "extraPaths": ["sherlock", "api"], "exclude": ["sherlock", "site/node_modules"], "reportUnknownVariableType": false, "reportUnknownMemberType": false }

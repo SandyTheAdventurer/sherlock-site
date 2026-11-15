@@ -1,0 +1,119 @@
+# materials
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x is-left-in-the-rain and x not is-covered then x is-wet .
+if x is-iron and x is-wet and x not is-painted then x rusts .
+if x is-painted then x not rusts .
+if x rusts then x weakens .
+if x weakens and x holds-a-load then x risks-collapse .
+if x risks-collapse then x should-be-inspected .
+if x should-be-inspected and x not is-inspected then x is-unsafe-to-use .
+if x is-iron then x is-metal .
+if x is-copper then x is-metal .
+if x is-steel then x is-metal .
+if x is-steel then x is-hard .
+if x is-aluminium then x is-metal .
+if x is-aluminium then x is-light .
+if x is-gold then x is-metal .
+if x is-gold then x is-precious .
+if x is-gold then x not rusts .
+if x is-silver then x is-metal .
+if x is-silver then x is-precious .
+if x is-silver then x tarnishes .
+if x is-lead then x is-metal .
+if x is-lead then x is-heavy .
+if x is-lead then x is-poisonous .
+if x is-tin then x is-metal .
+if x is-brass then x is-alloy .
+if x is-bronze then x is-alloy .
+if x is-alloy then x is-metal .
+if x is-metal then x conducts-electricity .
+if x is-metal then x is-opaque .
+if x is-metal then x is-recyclable .
+if x is-metal and x is-heated then x expands .
+if x is-metal and x is-cooled then x contracts .
+if x is-steel and x is-wet and x not is-painted then x rusts .
+if x rusts then x is-weakened .
+if x rusts then x is-flaky .
+if x is-weakened then x not is-safe-to-load .
+if x is-weakened and x is-loaded then x fails .
+if x fails then x needs-replacing .
+if x expands and x is-confined then x is-stressed .
+if x is-stressed and x is-brittle then x cracks .
+if x cracks then x is-damaged .
+if x cracks then x leaks .
+if x is-damaged then x needs-repair .
+if x leaks then x loses-contents .
+if x conducts-electricity and x is-live then x is-dangerous-to-touch .
+if x conducts-heat and x is-heated then x is-hot-to-touch .
+if x is-hot-to-touch then x can-burn-skin .
+if x is-glass then x is-brittle .
+if x is-glass then x is-transparent .
+if x is-glass then x not conducts-electricity .
+if x is-glass then x is-recyclable .
+if x is-glass and x is-dropped then x shatters .
+if x shatters then x is-damaged .
+if x shatters then x has-sharp-edges .
+if x has-sharp-edges then x can-cut-skin .
+if x is-ceramic then x is-brittle .
+if x is-ceramic then x resists-heat .
+if x is-ceramic and x is-dropped then x shatters .
+if x is-brick then x is-ceramic .
+if x is-porcelain then x is-ceramic .
+if x is-stone then x is-hard .
+if x is-stone then x is-heavy .
+if x is-granite then x is-stone .
+if x is-marble then x is-stone .
+if x is-limestone then x is-stone .
+if x is-limestone and x touches-acid then x dissolves .
+if x is-marble and x touches-acid then x dissolves .
+if x dissolves then x is-damaged .
+if x is-wood then x is-organic .
+if x is-wood then x floats .
+if x is-wood then x not conducts-electricity .
+if x is-oak then x is-wood .
+if x is-oak then x is-hard .
+if x is-pine then x is-wood .
+if x is-pine then x is-soft .
+if x is-paper then x is-organic .
+if x is-paper then x is-recyclable .
+if x is-cotton then x is-organic .
+if x is-cotton then x is-fabric .
+if x is-wool then x is-organic .
+if x is-wool then x is-fabric .
+if x is-wool then x keeps-warmth .
+if x is-organic and x is-dry then x is-flammable .
+if x is-flammable and x meets-flame then x burns .
+if x burns then x gives-heat .
+if x burns then x gives-smoke .
+if x burns then x leaves-ash .
+if x burns then x is-damaged .
+if x gives-smoke then x irritates-lungs .
+if x is-wet then x not is-dry .
+if x is-organic and x is-wet then x can-rot .
+if x can-rot and x is-warm then x rots .
+if x rots then x smells-bad .
+if x rots then x is-weakened .
+if x is-fabric then x is-flexible .
+if x is-fabric and x is-wet then x is-heavy .
+if x is-plastic then x not conducts-electricity .
+if x is-plastic then x is-light .
+if x is-plastic then x not rusts .
+if x is-plastic and x is-heated then x melts .
+if x is-wax and x is-heated then x melts .
+if x is-ice and x is-heated then x melts .
+if x melts then x is-liquid .
+if x is-liquid then x flows .
+if x is-liquid then x takes-container-shape .
+if x is-rubber then x is-flexible .
+if x is-rubber then x is-waterproof .
+if x is-rubber then x not conducts-electricity .
+if x is-waterproof then x keeps-out-rain .
+if x part-of y and y is-wet then x is-wet .
+if x part-of y and y burns then x is-heated .
+if x touches y and y is-hot-to-touch then x is-heated .
+if x touches y and y is-live and y conducts-electricity then x is-shocked .
+if x is-gold then x not is-iron .
+if x is-gold then x not is-steel .
+if x is-plastic then x not is-iron .
+if x is-plastic then x not is-steel .

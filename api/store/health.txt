@@ -1,0 +1,9 @@
+# health
+# Holmes's knowledge store for the site demo: one rule per line, in Baker (`if x ... then x ... .`).
+# Seeded from sherlock's holmes/make_basics.py and holmes/caseworld/shelf_rules; curated here from now on.
+if x has-a-virus-infection then x not helped-by-antibiotics .
+if x has-a-bacterial-infection then x helped-by-antibiotics .
+if x loses-much-sweat and x not drinks-water then x is-dehydrated .
+if x is-dehydrated then x feels-thirsty .
+if x has-a-fever then x has-a-high-body-temperature .
+if x lives-with y and y has-flu then x risks-flu .
