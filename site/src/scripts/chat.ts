@@ -48,6 +48,7 @@ function setOnline(on: boolean, label = "") {
   status.textContent = on ? `Holmes is online${label ? `: ${label}` : ""}.` : "Holmes is offline right now.";
   input.disabled = !on;
   send.disabled = !on || busy;
+  $$<HTMLButtonElement>(".cb-case").forEach((b) => { b.disabled = !on || busy; });
   if (on && document.activeElement === document.body) input.focus({ preventScroll: true });
 }
 async function ping() {
@@ -112,13 +113,15 @@ function add(html: string, cls: string): HTMLLIElement {
   return li;
 }
 
-async function ask(text: string, parsed: Parsed) {
-  const shown = mode === "english" ? esc(text) : `<code class="baker">${esc(text)}</code>`;
-  const read = mode === "english" ? `<p class="read-as"><span>Read as</span><code class="baker">${esc(grammarOf(parsed))}</code></p>` : "";
-  add(`<div class="msg">${shown}</div>${read}`, "you");
-  input.value = "";
+async function ask(text: string, parsed: Parsed, from = "") {
+  const english = from ? true : mode === "english";
+  const shown = english ? esc(text) : `<code class="baker">${esc(text)}</code>`;
+  const read = english ? `<p class="read-as"><span>Read as</span><code class="baker">${esc(grammarOf(parsed))}</code></p>` : "";
+  add(`${from ? `<p class="from-cb">From the casebook: ${esc(from)}</p>` : ""}<div class="msg">${shown}</div>${read}`, "you");
+  if (!from) input.value = "";
   busy = true;
   send.disabled = true;
+  $$<HTMLButtonElement>(".cb-case").forEach((b) => { b.disabled = true; });
   send.setAttribute("aria-busy", "true");
   const reply = add(`<div class="msg"><span class="thinking" aria-label="Holmes is working"><i></i><i></i><i></i></span></div>`, "holmes");
   try {
@@ -139,10 +142,11 @@ async function ask(text: string, parsed: Parsed) {
     busy = false;
     send.removeAttribute("aria-busy");
     send.disabled = !online;
+    $$<HTMLButtonElement>(".cb-case").forEach((b) => { b.disabled = !online; });
   }
 }
 
-function answer(li: HTMLLIElement, sol: Solution, saved = "") {
+function answer(li: HTMLLIElement, sol: Solution) {
   const i = solved.push(sol) - 1;
   const right = sol.answer === sol.truth;
   const said = SAY[sol.answer ?? ""] ?? "No answer.";
@@ -155,7 +159,7 @@ function answer(li: HTMLLIElement, sol: Solution, saved = "") {
         <li class="${right ? "ok" : "bad"}">${right ? "Right answer" : `Wrong: the referee derives ${esc(SAY[sol.truth] ?? sol.truth)}`}</li>
         <li class="${sol.valid ? "ok" : "bad"}">${sol.valid ? "Every line checks" : "A line fails the check"}</li>
       </ul>
-      <p class="facts">${saved ? `${esc(saved)}: ` : ""}${plural(n("step"), "step")}, ${plural(n("ask"), "lookup")}${sol.ms ? `, ${sol.ms} ms` : ""}</p>
+      <p class="facts">${plural(n("step"), "step")}, ${plural(n("ask"), "lookup")}${sol.ms ? `, ${sol.ms} ms` : ""}</p>
       <button type="button" class="btn btn--secondary btn--sm" data-open="${i}" aria-controls="panel" aria-expanded="false">Show his reasoning</button>
     </div>`;
   li.dataset.sol = String(i);
@@ -163,21 +167,17 @@ function answer(li: HTMLLIElement, sol: Solution, saved = "") {
   li.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
-// ------------------------------------------------------------ the casebook: saved solves, replayed into the thread
-type Saved = Solution & { title: string };
-const cases: Saved[] = JSON.parse($("#cases-data")?.textContent || "[]");
+// ------------------------------------------------------------ the casebook: ready-made cases, sent to Holmes live
+type Ready = { title: string; facts: string[]; question: string; english: string };
+const cases: Ready[] = JSON.parse($("#cases-data")?.textContent || "[]");
 const casebook = $("#casebook")!;
 const cbToggle = $<HTMLButtonElement>("#cb-toggle")!;
-function replay(i: number) {
+function run(i: number) {
   const c = cases[i];
-  if (!c) return;
-  const said = c.case_lines.map((l) => l.english || l.words).join(" ");
-  const grammar = c.case_lines.map((l) => l.words).join("\n");
-  add(`<p class="from-cb">From the casebook: ${esc(c.title)}</p><div class="msg">${esc(said)}</div><p class="read-as"><span>Read as</span><code class="baker">${esc(grammar)}</code></p>`, "you");
-  const li = add("", "holmes");
-  answer(li, c, `Saved solve by ${(c.model || "").replace("runs/", "")}`);
+  if (!c || !online || busy) return;
   $$<HTMLButtonElement>(".cb-case").forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.case) === i)));
   setDrawer(false);
+  ask(c.english, { facts: c.facts, question: c.question }, c.title);
 }
 function setDrawer(on: boolean) {
   casebook.classList.toggle("open", on);
@@ -185,7 +185,7 @@ function setDrawer(on: boolean) {
 }
 casebook.addEventListener("click", (e) => {
   const b = (e.target as Element).closest<HTMLButtonElement>(".cb-case");
-  if (b) replay(Number(b.dataset.case));
+  if (b) run(Number(b.dataset.case));
 });
 cbToggle.addEventListener("click", () => setDrawer(!casebook.classList.contains("open")));
 
