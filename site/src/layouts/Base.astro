@@ -1,19 +1,24 @@
 ---
 import "../styles/global.css";
+import Mark from "../components/Mark.astro";
 import { u, site, paramsShort } from "../lib";
 
-interface Props { title?: string; description?: string; home?: boolean }
-const { title, home = false, description = `${site.model_name}: a ${paramsShort}-parameter reasoning model trained from scratch. It keeps no facts in its weights, asks a store, and shows every checked step.` } = Astro.props;
-const fullTitle = title ? `${title}, ${site.model_name}` : `${site.model_name}, a model that reasons`;
-// On the home page the section links stay on the page; elsewhere they lead back to it.
-const at = (id: string) => (home ? `#${id}` : u(`#${id}`));
+interface Props { title?: string; description?: string; page?: string; app?: boolean }
+const { title, page = "", app = false, description = `${site.model_name}: a ${paramsShort}-parameter reasoning model trained from scratch. It keeps no facts in its weights, looks them up in a store, and a referee checks every line it writes.` } = Astro.props;
+const fullTitle = title ? `${title}, ${site.model_name}` : `${site.model_name}, a model that shows its work`;
+const nav = [
+  { id: "how", href: "how-it-works/", label: "How it works" },
+  { id: "results", href: "results/", label: "Results" },
+  { id: "casebook", href: "casebook/", label: "Casebook" },
+  { id: "roadmap", href: "roadmap/", label: "Roadmap" },
+  { id: "store", href: "store/", label: "Store" },
+];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#120f1d" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta property="og:title" content={fullTitle} />
@@ -21,68 +26,73 @@ const at = (id: string) => (home ? `#${id}` : u(`#${id}`));
   <link rel="icon" href={u("favicon.svg")} type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style is:global>html, body { overflow-x: clip; }</style>
+  <script is:inline>
+    // The visitor's choice of light or dark, before the first paint; no choice follows the system.
+    try { const t = localStorage.getItem("holmes-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
 </head>
-<body>
-  <header class="mast">
-    <div class="container mast-in">
-      <nav class="mast-l" aria-label="How it works">
-        <a href={at("trace")}>the trace</a>
-        <a href={at("store")}>the store</a>
+<body class={app ? "is-app" : ""}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="wordmark" href={u("")} aria-label={`${site.model_name}, home`}><Mark /><span>holmes</span></a>
+      <nav class="nav" aria-label="Site">
+        {nav.map((n) => <a href={u(n.href)} aria-current={page === n.id ? "page" : undefined}>{n.label}</a>)}
       </nav>
-      <a class="wordmark" href={u("")} aria-label={`${site.model_name}, home`}>holmes</a>
-      <nav class="mast-r" aria-label="The research">
-        <a href={at("casebook")}>casebook</a>
-        <a href={at("roadmap")}>roadmap</a>
-      </nav>
+      <div class="bar-end">
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" title="Light or dark">
+          <svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href={u("chat/")} aria-current={page === "chat" ? "page" : undefined}>Talk to Holmes</a>
+        <details class="menu">
+          <summary aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
+          <nav aria-label="Site, menu">
+            {nav.map((n) => <a href={u(n.href)} aria-current={page === n.id ? "page" : undefined}>{n.label}</a>)}
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <slot />
 
-  <footer class="foot">
-    <div class="container">
-      <blockquote class="attic">
-        <p>“I consider that a man’s brain originally is like a little empty attic, and you have to stock it with such furniture as you choose.”</p>
-        <cite>Sherlock Holmes, in <span class="work">A Study in Scarlet</span>, 1887</cite>
-      </blockquote>
-      <div class="foot-row">
+  {!app && (
+    <footer class="foot">
+      <div class="container foot-in">
+        <div class="foot-brand">
+          <a class="wordmark" href={u("")} aria-label={`${site.model_name}, home`}><Mark size={24} /><span>holmes</span></a>
+          <p>A {paramsShort}-parameter model that reasons, trained from scratch on one laptop GPU. Part of the {site.project_name} research project.</p>
+        </div>
         <nav class="foot-links" aria-label="Footer">
-          <a href={at("try")}>try a case</a>
-          <a href={at("trace")}>the trace</a>
-          <a href={at("store")}>the store</a>
-          <a href={at("casebook")}>casebook</a>
-          <a href={at("roadmap")}>roadmap</a>
+          <a href={u("chat/")}>Chat</a>
+          {nav.map((n) => <a href={u(n.href)}>{n.label}</a>)}
         </nav>
-        <p class="colophon">
-          {site.model_name} is part of {site.project_name}. Synced {site.synced} from research commit <code>{site.research_commit}</code>, {site.commits} commits in. Results are from one seed unless a case says otherwise.
-        </p>
+        <p class="colophon">Synced {site.synced} from research commit <code>{site.research_commit}</code>, {site.commits} commits in. Every result is one seed unless its case says otherwise.</p>
       </div>
-    </div>
-  </footer>
+    </footer>
+  )}
 
-  <div class="tip" role="tooltip" id="tip"></div>
   <script>
-    // One tooltip for every [data-tip] element (chart marks): no delay on focus, a short wait on hover.
-    const tip = document.getElementById("tip")!;
-    let timer = 0;
-    const place = (el: Element) => {
-      tip.textContent = el.getAttribute("data-tip");
-      tip.classList.add("on");
-      const r = el.getBoundingClientRect();
-      const x = Math.min(window.innerWidth - tip.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2));
-      const y = r.top - tip.offsetHeight - 8 < 8 ? r.bottom + 8 : r.top - tip.offsetHeight - 8;
-      tip.style.left = `${x}px`; tip.style.top = `${y}px`;
-    };
-    document.addEventListener("pointerover", (e) => {
-      const el = (e.target as Element).closest?.("[data-tip]");
-      if (el) { clearTimeout(timer); timer = window.setTimeout(() => place(el), 300); }
+    const root = document.documentElement;
+    const btn = document.getElementById("theme-btn");
+    const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const label = () => btn?.setAttribute("aria-label", dark() ? "Switch to light mode" : "Switch to dark mode");
+    label();
+    btn?.addEventListener("click", () => {
+      const next = dark() ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("holmes-theme", next); } catch {}
+      label();
     });
-    document.addEventListener("focusin", (e) => { const el = (e.target as Element).closest?.("[data-tip]"); if (el) place(el); });
-    const hide = (e: Event) => { if ((e.target as Element).closest?.("[data-tip]")) { clearTimeout(timer); tip.classList.remove("on"); } };
-    document.addEventListener("pointerout", hide);
-    document.addEventListener("focusout", hide);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+    // the menu closes when a link in it is followed or the page is clicked elsewhere
+    document.addEventListener("click", (e) => {
+      const m = document.querySelector<HTMLDetailsElement>(".menu");
+      if (m?.open && !m.contains(e.target as Node)) m.open = false;
+    });
   </script>
 </body>
 </html>

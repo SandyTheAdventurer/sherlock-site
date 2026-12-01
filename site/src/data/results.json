@@ -1,0 +1,1484 @@
+{
+ "benchmarks": [
+  {
+   "section": 60,
+   "table": 1,
+   "title": "Where Holmes stands: every bar, the latest model",
+   "note": "Each bar is the best score so far minus 3 points. s4r is the doubled standing mix, 300k steps from s3.",
+   "section_title": "The standing mix doubled (s4, s4r): a re-slotting bug, then every bar passed and check A rose to 43.7",
+   "verdict": "pass",
+   "head": [
+    "Bar",
+    "s2c",
+    "s4r"
+   ],
+   "rows": [
+    [
+     "Level 6 pick / prob / valid",
+     "98.3 / 97.7 / 94.3",
+     "98.8 / 98.1 / 95.9 ✅"
+    ],
+    [
+     "Level 5 pick / prob / valid",
+     "97.9 / 97.1 / 95.0",
+     "98.1 / 97.5 / 95.1 ✅"
+    ],
+    [
+     "Level 3 pick / prob / valid",
+     "",
+     "99.1 / 99.1 / 97.3 ✅"
+    ],
+    [
+     "Level 2 pick / prob / valid",
+     "98.3 / 97.5 / 95.1",
+     "99.1 / 98.7 / 97.6 ✅"
+    ],
+    [
+     "Level 1 pick / prob / valid",
+     "97.9 / 97.4 / 95.7",
+     "99.9 / 99.6 / 97.9 ✅"
+    ],
+    [
+     "Check A",
+     "37.5",
+     "43.7 ✅"
+    ],
+    [
+     "Shelves, seen / held (valid)",
+     "97.9 / 93.4",
+     "98.1 / 93.3 ✅"
+    ],
+    [
+     "Constructs (18, bar 90)",
+     "16 of 16",
+     "18 of 18 ✅ (lowest: order 93.0, comparison 97.5, relation 96.5)"
+    ],
+    [
+     "unsure right: unsaid / unsaid6",
+     "",
+     "99.6 / 100.0 ✅; part C2 100.0 (25)"
+    ],
+    [
+     "Basics (no bar): basic / relation / hard / haystack, valid",
+     "86.7 / 25.0 / 60.9 / 65.2",
+     "80.0 / 25.0 / 82.6 / 78.3"
+    ]
+   ]
+  },
+  {
+   "section": 1,
+   "table": 0,
+   "title": "The first result: writing the reasoning out is what makes learning possible",
+   "note": "Four 7.3M models, 30k steps on 1M cases. Answer-only models stay at chance (26%). Depths 4 to 6 are deeper than training.",
+   "section_title": "Main result: trace vs answer, transformer vs hybrid (30k steps, 1M cases)",
+   "verdict": "finding",
+   "head": [
+    "Split",
+    "Transformer, trace",
+    "Hybrid, trace",
+    "Transformer, answer",
+    "Hybrid, answer"
+   ],
+   "rows": [
+    [
+     "depth 0",
+     "99.4 / 99.4",
+     "94.4 / 94.4",
+     "26.8",
+     "28.2"
+    ],
+    [
+     "depth 1",
+     "99.4 / 95.0",
+     "68.4 / 46.0",
+     "29.2",
+     "28.6"
+    ],
+    [
+     "depth 2",
+     "97.0 / 85.4",
+     "61.0 / 26.8",
+     "28.0",
+     "26.6"
+    ],
+    [
+     "depth 3",
+     "95.8 / 73.8",
+     "62.4 / 18.4",
+     "28.0",
+     "24.8"
+    ],
+    [
+     "depth 4 *(unseen)*",
+     "93.2 / 54.8",
+     "60.2 / 11.8",
+     "23.0",
+     "26.4"
+    ],
+    [
+     "depth 5 *(unseen)*",
+     "87.8 / 33.4",
+     "54.4 / 6.2",
+     "25.6",
+     "26.8"
+    ],
+    [
+     "depth 6 *(unseen)*",
+     "84.2 / 23.0",
+     "54.6 / 2.6",
+     "25.4",
+     "25.0"
+    ],
+    [
+     "shift",
+     "97.0 / 85.2",
+     "67.6 / 41.8",
+     "26.6",
+     "27.4"
+    ]
+   ]
+  },
+  {
+   "section": 14,
+   "table": 0,
+   "title": "Against a plain transformer that only answers",
+   "note": "The same 7.3M transformer, trained from scratch on answers for the same number of steps.",
+   "section_title": "The plain transformer (answers only) on the same data, zero-shot ProofWriter",
+   "verdict": "finding",
+   "head": [
+    "Split",
+    "Answer-only",
+    "Holmes"
+   ],
+   "rows": [
+    [
+     "culprit, depths 0–3",
+     "22.0 / 25.2 / 28.2 / 25.4",
+     "99.4 / 97.2 / 90.4 / 91.8"
+    ],
+    [
+     "culprit, depths 4–6",
+     "29.2 / 25.6 / 27.8",
+     "88.2 / 83.6 / 75.8"
+    ],
+    [
+     "culprit, depths 7–10 (data/v6-deep)",
+     "26.8 / 21.0 / 26.2 / 28.6",
+     "72.8 / 61.8 / 59.6 / 53.4"
+    ],
+    [
+     "query, depths 0–3",
+     "55.8 / 60.0 / 61.4 / 59.8",
+     "98.2 / 92.4 / 89.0 / 91.8"
+    ],
+    [
+     "query, depths 4–6",
+     "51.6 / 54.2 / 54.6",
+     "85.2 / 80.4 / 77.4"
+    ],
+    [
+     "query, depths 7–10",
+     "52.4 / 55.4 / 49.8 / 52.2",
+     "66.2 / 64.0 / 61.4 / 57.4"
+    ],
+    [
+     "ProofWriter dev (zero-shot)",
+     "43.4",
+     "93.5"
+    ],
+    [
+     "ProofWriter depth-5 dev, depths 3 / 4 / 5",
+     "36.4 / 36.8 / 39.8",
+     "75.8 / 68.1 / 51.4"
+    ]
+   ]
+  },
+  {
+   "section": 15,
+   "table": 1,
+   "title": "Self-improvement: four rounds on his own checked traces",
+   "note": "Each round keeps only the traces the checker passes and trains on them. Accuracy / valid traces.",
+   "section_title": "Self-improvement: four rounds on the model's own checked traces",
+   "verdict": "finding",
+   "head": [
+    "Split",
+    "Section 13",
+    "Round 1",
+    "Round 2",
+    "Round 3",
+    "Round 4",
+    "Control"
+   ],
+   "rows": [
+    [
+     "culprit 4",
+     "88.2 / 57.0",
+     "84.2 / 49.6",
+     "83.0 / 50.6",
+     "83.2 / 49.6",
+     "82.0 / 51.6",
+     "88.0 / 59.6"
+    ],
+    [
+     "culprit 5",
+     "83.6 / 35.6",
+     "80.4 / 35.4",
+     "80.6 / 37.4",
+     "80.0 / 36.6",
+     "81.8 / 38.0",
+     "83.2 / 38.4"
+    ],
+    [
+     "culprit 6",
+     "75.8 / 24.2",
+     "76.8 / 26.4",
+     "78.2 / 26.2",
+     "81.0 / 28.2",
+     "79.6 / 30.0",
+     "78.2 / 26.8"
+    ],
+    [
+     "culprit 7",
+     "72.8 / 16.2",
+     "74.2 / 20.4",
+     "75.2 / 20.8",
+     "76.8 / 24.0",
+     "76.0 / 22.6",
+     "73.0 / 18.4"
+    ],
+    [
+     "culprit 8",
+     "61.8 / 10.0",
+     "67.2 / 12.2",
+     "69.8 / 14.6",
+     "76.2 / 16.6",
+     "76.2 / 18.0",
+     "64.8 / 9.4"
+    ],
+    [
+     "culprit 9",
+     "59.6 / 7.8",
+     "56.0 / 9.2",
+     "66.0 / 11.6",
+     "69.4 / 14.6",
+     "68.2 / 15.4",
+     "57.0 / 6.0"
+    ],
+    [
+     "culprit 10",
+     "53.4 / 2.8",
+     "51.4 / 4.6",
+     "55.0 / 6.8",
+     "64.0 / 8.4",
+     "63.8 / 9.6",
+     "54.0 / 3.2"
+    ],
+    [
+     "query 4",
+     "85.2 / 40.0",
+     "83.8 / 37.0",
+     "85.8 / 39.6",
+     "86.6 / 39.4",
+     "83.8 / 38.2",
+     "89.6 / 50.0"
+    ],
+    [
+     "query 5",
+     "80.4 / 28.8",
+     "82.4 / 30.8",
+     "84.2 / 28.8",
+     "85.8 / 31.6",
+     "86.2 / 33.0",
+     "85.2 / 38.6"
+    ],
+    [
+     "query 6",
+     "77.4 / 21.4",
+     "80.6 / 23.8",
+     "81.8 / 26.6",
+     "85.2 / 26.6",
+     "83.0 / 26.8",
+     "80.6 / 34.0"
+    ],
+    [
+     "query 7",
+     "66.2 / 19.2",
+     "80.0 / 22.8",
+     "81.0 / 24.0",
+     "82.2 / 27.4",
+     "83.8 / 29.2",
+     "80.2 / 28.8"
+    ],
+    [
+     "query 8",
+     "64.0 / 10.4",
+     "75.6 / 17.0",
+     "79.0 / 22.6",
+     "81.6 / 22.6",
+     "82.0 / 23.2",
+     "73.4 / 23.6"
+    ],
+    [
+     "query 9",
+     "61.4 / 7.2",
+     "71.8 / 19.2",
+     "80.0 / 22.8",
+     "81.4 / 23.6",
+     "81.4 / 24.4",
+     "74.4 / 19.4"
+    ],
+    [
+     "query 10",
+     "57.4 / 5.4",
+     "72.2 / 16.4",
+     "77.2 / 19.2",
+     "79.8 / 21.8",
+     "81.6 / 23.2",
+     "66.2 / 15.4"
+    ]
+   ]
+  },
+  {
+   "section": 46,
+   "table": 0,
+   "title": "A bigger model is not clearly better",
+   "note": "7.3M and 24.3M transformers from scratch on level 5's data: neither learns the task.",
+   "section_title": "Size pilot: small and base from scratch on level 5's data: neither learns the task; base is not clearly better by the recorded rule",
+   "verdict": "finding",
+   "head": [
+    "Model",
+    "Level 5 pick",
+    "Level 5 probability",
+    "Level 5 valid",
+    "Level 3 probability",
+    "Level 3 valid",
+    "Lookup first errors (level 5, 3 x 400 cases)"
+   ],
+   "rows": [
+    [
+     "Small, from scratch",
+     "0.3",
+     "0.0",
+     "0.0",
+     "0.1",
+     "0.0",
+     "1,105"
+    ],
+    [
+     "Base, from scratch",
+     "58.9",
+     "34.1",
+     "5.3",
+     "46.1",
+     "0.4",
+     "746"
+    ],
+    [
+     "Curriculum model (section 45, 400 cases per split)",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "144"
+    ]
+   ]
+  }
+ ],
+ "curves": [
+  {
+   "section": 1,
+   "table": 1,
+   "title": "Trace beats answer from the first checks",
+   "y": "validation accuracy, %",
+   "note": "200 validation cases at each check. The answer-only models never leave chance.",
+   "section_title": "Main result: trace vs answer, transformer vs hybrid (30k steps, 1M cases)",
+   "verdict": "finding",
+   "head": [
+    "Step",
+    "Transformer, trace",
+    "Hybrid, trace",
+    "Transformer, answer",
+    "Hybrid, answer"
+   ],
+   "rows": [
+    [
+     "3k",
+     "25.5 / 3.5",
+     "25.5 / 0.5",
+     "24.5",
+     "24.0"
+    ],
+    [
+     "9k",
+     "73.5 / 38.5",
+     "41.5 / 13.0",
+     "25.0",
+     "26.0"
+    ],
+    [
+     "15k",
+     "84.0 / 62.5",
+     "51.5 / 27.0",
+     "23.5",
+     "22.0"
+    ],
+    [
+     "21k",
+     "92.5 / 81.0",
+     "62.0 / 39.5",
+     "22.0",
+     "22.0"
+    ],
+    [
+     "30k",
+     "98.5 / 89.5",
+     "71.0 / 46.5",
+     "28.0",
+     "25.5"
+    ],
+    [
+     "best val loss",
+     "0.0094",
+     "0.0520",
+     "0.2310",
+     "0.2315"
+    ]
+   ],
+   "x": [
+    "3k",
+    "9k",
+    "15k",
+    "21k",
+    "30k"
+   ],
+   "series": [
+    {
+     "name": "Transformer, trace",
+     "points": [
+      25.5,
+      73.5,
+      84.0,
+      92.5,
+      98.5
+     ]
+    },
+    {
+     "name": "Hybrid, trace",
+     "points": [
+      25.5,
+      41.5,
+      51.5,
+      62.0,
+      71.0
+     ]
+    },
+    {
+     "name": "Transformer, answer",
+     "points": [
+      24.5,
+      25.0,
+      23.5,
+      22.0,
+      28.0
+     ]
+    },
+    {
+     "name": "Hybrid, answer",
+     "points": [
+      24.0,
+      26.0,
+      22.0,
+      22.0,
+      25.5
+     ]
+    }
+   ]
+  },
+  {
+   "section": 3,
+   "table": 0,
+   "title": "English input against symbolic input",
+   "y": "validation accuracy, %",
+   "note": "The same 100k cases rendered two ways, hybrid model.",
+   "section_title": "Input format: limited English vs symbolic (hybrid, trace, 100k cases)",
+   "verdict": "finding",
+   "head": [
+    "Step",
+    "English",
+    "Symbolic"
+   ],
+   "rows": [
+    [
+     "9k",
+     "23.0 / 0.5",
+     "46.0 / 20.0"
+    ],
+    [
+     "15k",
+     "28.5 / 6.0",
+     "47.5 / 25.5"
+    ],
+    [
+     "21k",
+     "39.5 / 12.5",
+     "56.0 / 31.0"
+    ],
+    [
+     "30k",
+     "38.0 / 15.0",
+     "59.0 / 34.0"
+    ],
+    [
+     "best val loss (step)",
+     "0.0636 (30k)",
+     "0.0895 (21k)"
+    ]
+   ],
+   "x": [
+    "9k",
+    "15k",
+    "21k",
+    "30k"
+   ],
+   "series": [
+    {
+     "name": "English",
+     "points": [
+      23.0,
+      28.5,
+      39.5,
+      38.0
+     ]
+    },
+    {
+     "name": "Symbolic",
+     "points": [
+      46.0,
+      47.5,
+      56.0,
+      59.0
+     ]
+    }
+   ]
+  },
+  {
+   "section": 9,
+   "table": 0,
+   "title": "The open world: a teacher that sees only what Holmes sees",
+   "y": "%",
+   "series": [
+    {
+     "name": "Accuracy",
+     "points": [
+      67.5,
+      76.5,
+      87.0,
+      93.5
+     ]
+    },
+    {
+     "name": "Valid",
+     "points": [
+      39.5,
+      59.5,
+      77.0,
+      87.5
+     ]
+    },
+    {
+     "name": "Question recall",
+     "points": [
+      69.3,
+      74.9,
+      92.1,
+      93.9
+     ]
+    }
+   ],
+   "note": "Phase 3: facts held back; Holmes must notice what is missing and ask. Validation, 200 cases.",
+   "section_title": "Phase 3 with a teacher that sees only what Holmes sees",
+   "verdict": "finding",
+   "head": [
+    "Step",
+    "Accuracy",
+    "Exact",
+    "Valid",
+    "Question precision",
+    "Question recall",
+    "Asks when nothing is missing",
+    "Names a suspect when undecidable"
+   ],
+   "rows": [
+    [
+     "3k",
+     "67.5",
+     "26.0",
+     "39.5",
+     "72.6",
+     "69.3",
+     "27.5",
+     "11.1"
+    ],
+    [
+     "9k",
+     "76.5",
+     "48.0",
+     "59.5",
+     "80.2",
+     "74.9",
+     "20.3",
+     "25.9"
+    ],
+    [
+     "18k",
+     "87.0",
+     "62.5",
+     "77.0",
+     "84.9",
+     "92.1",
+     "15.9",
+     "0.0"
+    ],
+    [
+     "30k",
+     "93.5",
+     "72.5",
+     "87.5",
+     "92.6",
+     "93.9",
+     "2.9",
+     "3.7"
+    ]
+   ],
+   "x": [
+    "3k",
+    "9k",
+    "18k",
+    "30k"
+   ]
+  }
+ ],
+ "failures": [
+  {
+   "section": 5,
+   "table": 1,
+   "title": "What goes wrong in deep traces",
+   "note": "Every bad line at depth 6 (726 lines), by kind.",
+   "section_title": "Error analysis of the transformer's traces",
+   "verdict": "finding",
+   "head": [
+    "Kind",
+    "Lines",
+    "Share"
+   ],
+   "rows": [
+    [
+     "Invented: a premise that isn't true, or a conclusion no rule connects to the premises",
+     "399",
+     "55%"
+    ],
+    [
+     "Real skip: a true conclusion that needs more than one rule",
+     "196",
+     "27%"
+    ],
+    [
+     "Rule misapplied: right rule, wrong direction or polarity",
+     "116",
+     "16%"
+    ],
+    [
+     "Premise true but not derived yet",
+     "15",
+     "2%"
+    ]
+   ]
+  },
+  {
+   "section": 5,
+   "table": 2,
+   "title": "Where the first error lands",
+   "note": "The chance that a trace's first error falls on a given output line.",
+   "section_title": "Error analysis of the transformer's traces",
+   "verdict": "finding",
+   "head": [
+    "Output line",
+    "1–8",
+    "9–10",
+    "11–14",
+    "16–17"
+   ],
+   "rows": [
+    [
+     "First-error rate",
+     "~4% per line",
+     "~5%",
+     "~8%",
+     "~13%"
+    ]
+   ]
+  },
+  {
+   "section": 45,
+   "table": 1,
+   "title": "The first wrong line is almost always a rule lookup",
+   "note": "Decoded level 5 and level 3 traces, by the kind of their first wrong line.",
+   "section_title": "Step 3b, level 5 run 1 and level 3 run 4 (padded), trained together: valid 84.4 and 92.7, both FAIL",
+   "verdict": "fail",
+   "head": [
+    "First wrong line",
+    "Level 5 train / 5 clues / both",
+    "Level 3 train / 5 clues / both"
+   ],
+   "rows": [
+    [
+     "Check line: wrong rule for the fact",
+     "25 / 49 / 37",
+     "–"
+    ],
+    [
+     "Check line skipped (prior written instead)",
+     "1 / 6 / 8",
+     "–"
+    ],
+    [
+     "Term line: wrong rule for the clue",
+     "2 / 10 / 21",
+     "2 / 10 / 21"
+    ],
+    [
+     "Points line: running total or yes wrong",
+     "0 / 1 / 6",
+     "0 / 10 / 13"
+    ],
+    [
+     "Check line written in a level 3 case",
+     "–",
+     "0 / 0 / 6"
+    ],
+    [
+     "Other",
+     "0 / 0 / 2",
+     "3 / 7 / 8"
+    ]
+   ]
+  },
+  {
+   "section": 48,
+   "table": 2,
+   "title": "After lookups were fixed: errors at the start of a story",
+   "note": "First wrong lines once rule lookups went through the store.",
+   "section_title": "Step 3b, running arithmetic in the scratchstore: level 5 run 3 (valid 93.7) and level 3 run 6 (93.2) both FAIL; level 1 drops 4.4",
+   "verdict": "fail",
+   "head": [
+    "First wrong line",
+    "Level 3",
+    "Level 5",
+    "Level 1 (300)"
+   ],
+   "rows": [
+    [
+     "A lookup where a prior line comes (ask rules for prior ...): the prior is the only story line with no lookup",
+     "19 / 16 / 15",
+     "0 / 0 / 0",
+     "0 / 1 / 1"
+    ],
+    [
+     "The gap D, or another ask field",
+     "4 / 11 / 7",
+     "1 / 4 / 11",
+     "8 / 30 / 14"
+    ],
+    [
+     "A story's first line names the wrong suspect, or the trace ends early",
+     "3 / 5 / 0",
+     "8 / 6 / 2",
+     "10 / 8 / 2"
+    ],
+    [
+     "A lookup skipped (a prior or the answer where an ask comes)",
+     "0 / 2 / 0",
+     "1 / 5 / 17",
+     "0"
+    ],
+    [
+     "A lookup for the wrong word",
+     "0 / 2 / 0",
+     "0 / 15 / 11",
+     "0"
+    ],
+    [
+     "Other",
+     "0 / 3 / 5",
+     "1 / 1 / 1",
+     "1 / 2 / 0"
+    ]
+   ]
+  },
+  {
+   "section": 24,
+   "table": 1,
+   "title": "Where traces fail at depth 2",
+   "note": "300 cases each, with and without working memory.",
+   "section_title": "The memory test: the model uses the store correctly, and reasons no better",
+   "verdict": "finding",
+   "head": [
+    "",
+    "Culprit",
+    "Query",
+    "Two-variable"
+   ],
+   "rows": [
+    [
+     "Logic fine, memory lines legal",
+     "15",
+     "53",
+     "7"
+    ],
+    [
+     "Logic wrong, memory lines legal",
+     "284",
+     "241",
+     "290"
+    ],
+    [
+     "Both wrong",
+     "1",
+     "6",
+     "3"
+    ],
+    [
+     "Memory lines illegal, logic fine",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "First logic error: premise not established",
+     "96",
+     "107",
+     "143"
+    ],
+    [
+     "First logic error: does not follow",
+     "117",
+     "95",
+     "60"
+    ],
+    [
+     "Asks a case, model (gold)",
+     "9.6 (9.4)",
+     "6.2 (5.4)",
+     "4.8 (4.8)"
+    ]
+   ]
+  }
+ ],
+ "failed_cases": [
+  {
+   "n": 8,
+   "title": "Phase 3, first attempts: the open world (did not work)",
+   "verdict": "fail",
+   "summary": "Data `data/v2-open` (1M cases, symbolic, profile order, `--world open`): each split mixes closed 20%, irrelevant 15%, needed 50%, undecidable 15% (idea.md, Phase 3, \"As implemented\"). Transformer, 30k-step schedule. Both runs were stopped early; numbers are validation (200 cases)."
+  },
+  {
+   "n": 17,
+   "title": "Step 1, the open language: warm start fails check A",
+   "verdict": "fail",
+   "summary": "The warm start keeps little of the reasoning once every word changes. The failures are binding errors. Unseen words cost little. Not the \"·\" names. From scratch beats the warm start. The better model leans more on familiar words. Unseen words break copying."
+  },
+  {
+   "n": 28,
+   "title": "Step 2, the shelves: edited rules pass, the held-out shelf fails",
+   "verdict": "mixed",
+   "summary": "Holmes follows the store, not his memory, when a rule is edited."
+  },
+  {
+   "n": 30,
+   "title": "Step 3, English: the held-out style fails",
+   "verdict": "fail",
+   "summary": "One wording per meaning teaches the translator those wordings, not English."
+  },
+  {
+   "n": 31,
+   "title": "Step 3, second run: many wordings, still a fail, from three patterns",
+   "verdict": "fail",
+   "summary": "Seen in many wordings, the translator reads new sentence patterns; what it got wrong were patterns that mean something else in training."
+  },
+  {
+   "n": 32,
+   "title": "Step 3, third run: close, still a fail",
+   "verdict": "fail",
+   "summary": "3.5% wrong sentences still cost 8.5 points, because a case has many sentences."
+  },
+  {
+   "n": 34,
+   "title": "Step 3, a deeper prefix LM: the best yet, still a fail",
+   "verdict": "fail",
+   "summary": "Size helps with both new words and new patterns, but not enough alone."
+  },
+  {
+   "n": 39,
+   "title": "Step 3b, level 1, third run: answers pass, valid lines don't; the arithmetic held out was never trained",
+   "verdict": "mixed",
+   "summary": "Digits made every number writable, not computable. Practice lines from the start delay the rule lookup."
+  },
+  {
+   "n": 41,
+   "title": "Step 3b, level 2 (chains): PASS, but check A collapses",
+   "verdict": "mixed",
+   "summary": "Level 2 is learned, but the old skills pay for it."
+  },
+  {
+   "n": 42,
+   "title": "Step 3b, level 3 (explaining away), run 1: FAIL on the last line",
+   "verdict": "fail",
+   "summary": "The sums are learned; the division is not."
+  },
+  {
+   "n": 43,
+   "title": "Step 3b, level 3, run 2 (the scratchstore): valid 89.4, FAIL; the division is solved",
+   "verdict": "fail",
+   "summary": "The scratchstore removes the answer-line errors entirely."
+  },
+  {
+   "n": 44,
+   "title": "Step 3b, level 3, run 3 (the scratchstore, longer): valid 92.7, FAIL",
+   "verdict": "fail",
+   "summary": "More training helps slowly (89.4 → 92.7), and only the 5-clue sets miss."
+  },
+  {
+   "n": 45,
+   "title": "Step 3b, level 5 run 1 and level 3 run 4 (padded), trained together: valid 84.4 and 92.7, both FAIL",
+   "verdict": "fail",
+   "summary": "Padding didn't help: level 3 valid is unchanged at 92.7. The first wrong line is almost always a rule lookup."
+  },
+  {
+   "n": 47,
+   "title": "Step 3b, rule lookups: level 5 run 2 PASSES (valid 95.6); level 3 run 5 fails (93.3)",
+   "verdict": "mixed",
+   "summary": "Lookups fix the rule errors. Level 3's remaining errors are arithmetic and story order, not lookups."
+  },
+  {
+   "n": 48,
+   "title": "Step 3b, running arithmetic in the scratchstore: level 5 run 3 (valid 93.7) and level 3 run 6 (93.2) both FAIL; level 1 drops 4.4",
+   "verdict": "fail",
+   "summary": "The store's arithmetic is copied right, but Holmes now has to subtract. The other errors are at the start of a story."
+  },
+  {
+   "n": 50,
+   "title": "Step 3b, level 6 run 1, finding the hidden facts: found 98.7, valid 94.8: FAIL by 0.2; check A drops 7.2",
+   "verdict": "fail",
+   "summary": "Holmes finds the hidden facts. Check A's drop is most likely the mix."
+  },
+  {
+   "n": 55,
+   "title": "The Baker extension, all constructs at once (g1) and a top-up with more culprit cases (g1c): constructs and unsure pass, then check A or the levels' valid fails",
+   "verdict": "mixed",
+   "summary": "The constructs and `unsure` are data problems, and more data fixes them. Slots make binding hard in long cases. A short top-up tilted to one procedure leaks it into the others. On the basics, the weak points are negative conditions and binding."
+  },
+  {
+   "n": 56,
+   "title": "From scratch on one standing mix (s1): check A 40.5 and shelves pass, the levels collapse (valid 0)",
+   "verdict": "mixed",
+   "summary": "The standing mix stops the forgetting. From scratch in slots, Holmes never learns to read a suspect's fact from a long case."
+  }
+ ],
+ "models": [
+  {
+   "id": "s4r",
+   "name": "s4r",
+   "run": "runs/s4r-s0",
+   "role": "The latest model. Passes every bar.",
+   "sections": [
+    60
+   ],
+   "scores": {
+    "section": 60,
+    "table": 1
+   },
+   "facts": [
+    [
+     "Size",
+     "7.4M parameters, 8-layer transformer"
+    ],
+    [
+     "Start",
+     "s3, then 300k steps"
+    ],
+    [
+     "Data",
+     "data/s4: 10.26M records, s3's mix doubled with fresh slot draws"
+    ],
+    [
+     "Mix",
+     "levels 65.5%, deduction 7.9%, general 14.5%, shelves 6.6%, unsaid 3.7%, negation and relation 1.8%"
+    ],
+    [
+     "Training",
+     "about 86 minutes at 3,480 steps a minute, RTX 5080 Laptop GPU"
+    ],
+    [
+     "Seeds",
+     "one (seed 0)"
+    ]
+   ],
+   "weak": "The old case splits: valid traces at depth 6 are 24.0; the basics' relation set is 25.0 (4 cases).",
+   "score_table": {
+    "section": 60,
+    "table": 1,
+    "section_title": "The standing mix doubled (s4, s4r): a re-slotting bug, then every bar passed and check A rose to 43.7",
+    "verdict": "pass",
+    "head": [
+     "Bar",
+     "s2c",
+     "s4r"
+    ],
+    "rows": [
+     [
+      "Level 6 pick / prob / valid",
+      "98.3 / 97.7 / 94.3",
+      "98.8 / 98.1 / 95.9 ✅"
+     ],
+     [
+      "Level 5 pick / prob / valid",
+      "97.9 / 97.1 / 95.0",
+      "98.1 / 97.5 / 95.1 ✅"
+     ],
+     [
+      "Level 3 pick / prob / valid",
+      "",
+      "99.1 / 99.1 / 97.3 ✅"
+     ],
+     [
+      "Level 2 pick / prob / valid",
+      "98.3 / 97.5 / 95.1",
+      "99.1 / 98.7 / 97.6 ✅"
+     ],
+     [
+      "Level 1 pick / prob / valid",
+      "97.9 / 97.4 / 95.7",
+      "99.9 / 99.6 / 97.9 ✅"
+     ],
+     [
+      "Check A",
+      "37.5",
+      "43.7 ✅"
+     ],
+     [
+      "Shelves, seen / held (valid)",
+      "97.9 / 93.4",
+      "98.1 / 93.3 ✅"
+     ],
+     [
+      "Constructs (18, bar 90)",
+      "16 of 16",
+      "18 of 18 ✅ (lowest: order 93.0, comparison 97.5, relation 96.5)"
+     ],
+     [
+      "unsure right: unsaid / unsaid6",
+      "",
+      "99.6 / 100.0 ✅; part C2 100.0 (25)"
+     ],
+     [
+      "Basics (no bar): basic / relation / hard / haystack, valid",
+      "86.7 / 25.0 / 60.9 / 65.2",
+      "80.0 / 25.0 / 82.6 / 78.3"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2c",
+   "name": "s2c",
+   "run": "runs/s2c-s0",
+   "role": "The model behind the chat. The first to pass every bar of the standing mix.",
+   "sections": [
+    57
+   ],
+   "scores": {
+    "section": 57,
+    "table": 1
+   },
+   "facts": [
+    [
+     "Size",
+     "7.4M parameters, 8-layer transformer"
+    ],
+    [
+     "Start",
+     "g1, then 150k steps at lr 1e-4"
+    ],
+    [
+     "Data",
+     "data/s1c: the standing mix with deduction cut from 15% to 8% of words"
+    ],
+    [
+     "Training",
+     "35 to 50 minutes, RTX 5080 Laptop GPU (16 GB)"
+    ],
+    [
+     "Seeds",
+     "one (seed 0)"
+    ]
+   ],
+   "weak": "Halving deduction gave the levels 4.5 to 5.5 points of valid and cost check A 7.7 points.",
+   "score_table": {
+    "section": 57,
+    "table": 1,
+    "section_title": "The standing mix from g1 (s2, s2b, s2c): a build bug behind unsure, then deduction traded against the levels; s2c passes every bar",
+    "verdict": "pass",
+    "head": [
+     "Bar (best so far - 3)",
+     "Needed",
+     "s2c"
+    ],
+    "rows": [
+     [
+      "Level 6 pick / prob / valid",
+      "96.3 / 96.0 / 93.8",
+      "98.3 / 97.7 / 94.3 ✅"
+     ],
+     [
+      "Level 5 pick / prob / valid",
+      "96.2 / 95.8 / 94.1",
+      "97.9 / 97.1 / 95.0 ✅"
+     ],
+     [
+      "Level 3 prob / valid",
+      "96.4 / 95.8",
+      "99.0 / 96.6 ✅"
+     ],
+     [
+      "Level 2 pick / prob / valid",
+      "96.1 / 95.9 / 93.7",
+      "98.3 / 97.5 / 95.1 ✅"
+     ],
+     [
+      "Level 1 pick / prob / valid",
+      "96.8 / 96.7 / 95.7",
+      "97.9 / 97.4 / 95.7 ✅ (valid at the bar)"
+     ],
+     [
+      "Check A",
+      "36.6",
+      "37.5 ✅"
+     ],
+     [
+      "Shelves, seen / held",
+      "95.8 / 91.0",
+      "97.9 / 93.4 ✅"
+     ],
+     [
+      "Constructs at least 90",
+      "16 of 16",
+      "16 of 16 ✅ (lowest order 92.0, events 93.5)"
+     ],
+     [
+      "unsure right, levels 5 / 6",
+      "95",
+      "99.6 / 99.8 ✅"
+     ],
+     [
+      "Part C2 unsure right",
+      "90",
+      "100.0 (25) ✅"
+     ],
+     [
+      "Basics (no bar): basic / relation / hard / haystack, valid",
+      "",
+      "86.7 / 25.0 / 60.9 / 65.2"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "g1",
+   "name": "g1",
+   "run": "runs/g1-all-s0",
+   "role": "The Baker extension: 16 new constructs and unsure, all content words in slots.",
+   "sections": [
+    55
+   ],
+   "scores": {
+    "section": 55,
+    "table": 0
+   },
+   "facts": [
+    [
+     "Size",
+     "7.4M parameters, 8-layer transformer"
+    ],
+    [
+     "Start",
+     "c11, then 150k steps"
+    ],
+    [
+     "Data",
+     "data/g1: 7.3M records (level lines 78.5% of bytes, general world 8.7%, shelves 9.0%, deduction 4.0%)"
+    ],
+    [
+     "Seeds",
+     "one (seed 0)"
+    ]
+   ],
+   "weak": "Check A fell to 29.2 and units and order missed the construct bar; the g1c top-up fixed those and lost level 6.",
+   "score_table": {
+    "section": 55,
+    "table": 0,
+    "section_title": "The Baker extension, all constructs at once (g1) and a top-up with more culprit cases (g1c): constructs and unsure pass, then check A or the levels' valid fails",
+    "verdict": "mixed",
+    "head": [
+     "Bar",
+     "c11",
+     "g1",
+     "g1c"
+    ],
+    "rows": [
+     [
+      "Check A (at least 33.9)",
+      "36.9",
+      "29.2 ❌",
+      "39.6 ✅"
+     ],
+     [
+      "Constructs at least 90",
+      "",
+      "14 of 16 (units 84.5, order 89.0)",
+      "16 of 16 (lowest 91.0)"
+     ],
+     [
+      "unsure right, levels 5 / 6",
+      "",
+      "60.4 / 52.4",
+      "98.8 / 98.8"
+     ],
+     [
+      "Part C2 unsure right (at least 90)",
+      "",
+      "76.0",
+      "96.0"
+     ],
+     [
+      "Shelves, seen / held",
+      "98.8 / 93.8",
+      "98.3 / 94.0",
+      "97.6 / 93.1"
+     ],
+     [
+      "Level 6 valid",
+      "96.8",
+      "pass",
+      "92.1 ❌"
+     ],
+     [
+      "Level 5 valid",
+      "97.1",
+      "pass",
+      "92.6 ❌"
+     ],
+     [
+      "Level 3 valid",
+      "98.8",
+      "97.6",
+      "94.9 ❌"
+     ],
+     [
+      "Level 1 valid",
+      "98.7",
+      "98.1",
+      "94.9 ❌"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "v7",
+   "name": "v7",
+   "run": "runs/v7-transformer-trace-warm40k-s0",
+   "role": "Two-variable rules: the model the depth experiments started from.",
+   "sections": [
+    16
+   ],
+   "scores": {
+    "section": 16,
+    "table": 0
+   },
+   "facts": [
+    [
+     "Size",
+     "7.3M parameters, 8-layer transformer"
+    ],
+    [
+     "Start",
+     "the section 13 model, then 40k steps at peak lr 3e-4"
+    ],
+    [
+     "Data",
+     "data/v7-dl: culprit cases, query theories and multi-variable rules, depths 0 to 3"
+    ],
+    [
+     "Seeds",
+     "one (seed 0)"
+    ]
+   ],
+   "weak": "Valid traces fall with depth: 28% at depth 6 and 3% at depth 10 on culprit cases.",
+   "score_table": {
+    "section": 16,
+    "table": 0,
+    "section_title": "Two-variable rules (v7), then three ways to reason deeper",
+    "verdict": "finding",
+    "head": [
+     "Depth",
+     "0",
+     "2",
+     "4",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "rows": [
+     [
+      "Culprit",
+      "100/100",
+      "92/82",
+      "86/56",
+      "74/28",
+      "70/18",
+      "65/11",
+      "52/3"
+     ],
+     [
+      "Query",
+      "100/84",
+      "93/67",
+      "91/58",
+      "80/35",
+      "80/36",
+      "72/25",
+      "65/16"
+     ],
+     [
+      "Two-variable",
+      "97/75",
+      "78/34",
+      "65/10",
+      "60/3",
+      "57/1",
+      "54/0",
+      "53/0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sym1m",
+   "name": "sym1m transformer",
+   "run": "runs/sym1m-transformer-trace-30k-s0",
+   "role": "The first model: trace supervision against answer-only, transformer against hybrid.",
+   "sections": [
+    1
+   ],
+   "scores": {
+    "section": 1,
+    "table": 0
+   },
+   "facts": [
+    [
+     "Size",
+     "7.30M parameters, 8 attention layers"
+    ],
+    [
+     "Start",
+     "from scratch, 30k steps"
+    ],
+    [
+     "Data",
+     "data/v1-sym-1m: 1M symbolic cases, depths 0 to 3"
+    ],
+    [
+     "Training",
+     "about an hour at 71 to 73k tokens a second, RTX 3050 4 GB"
+    ],
+    [
+     "Seeds",
+     "one (seed 0)"
+    ]
+   ],
+   "weak": "Exact traces fall from 73.8% at depth 3 to 23.0% at depth 6 while answers stay above 84%.",
+   "score_table": {
+    "section": 1,
+    "table": 0,
+    "section_title": "Main result: trace vs answer, transformer vs hybrid (30k steps, 1M cases)",
+    "verdict": "finding",
+    "head": [
+     "Split",
+     "Transformer, trace",
+     "Hybrid, trace",
+     "Transformer, answer",
+     "Hybrid, answer"
+    ],
+    "rows": [
+     [
+      "depth 0",
+      "99.4 / 99.4",
+      "94.4 / 94.4",
+      "26.8",
+      "28.2"
+     ],
+     [
+      "depth 1",
+      "99.4 / 95.0",
+      "68.4 / 46.0",
+      "29.2",
+      "28.6"
+     ],
+     [
+      "depth 2",
+      "97.0 / 85.4",
+      "61.0 / 26.8",
+      "28.0",
+      "26.6"
+     ],
+     [
+      "depth 3",
+      "95.8 / 73.8",
+      "62.4 / 18.4",
+      "28.0",
+      "24.8"
+     ],
+     [
+      "depth 4 *(unseen)*",
+      "93.2 / 54.8",
+      "60.2 / 11.8",
+      "23.0",
+      "26.4"
+     ],
+     [
+      "depth 5 *(unseen)*",
+      "87.8 / 33.4",
+      "54.4 / 6.2",
+      "25.6",
+      "26.8"
+     ],
+     [
+      "depth 6 *(unseen)*",
+      "84.2 / 23.0",
+      "54.6 / 2.6",
+      "25.4",
+      "25.0"
+     ],
+     [
+      "shift",
+      "97.0 / 85.2",
+      "67.6 / 41.8",
+      "26.6",
+      "27.4"
+     ]
+    ]
+   }
+  }
+ ]
+}

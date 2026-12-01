@@ -1,0 +1,32 @@
+---
+// A table copied from results.md by sync.py. A pass mark (✅) becomes the accent tick, a fail mark (❌) a plain cross,
+// each with words for screen readers; nothing else in the cells is changed.
+interface Props { head: string[]; rows: string[][]; caption?: string; mark?: number }
+const { head, rows, caption, mark = -1 } = Astro.props;
+const parts = (cell: string) => {
+  const pass = cell.includes("✅"), fail = cell.includes("❌");
+  return { text: cell.replace(/\s*[✅❌]\s*/g, " ").trim(), pass, fail };
+};
+---
+<div class="table-wrap" tabindex="0" role="region" aria-label={caption ?? "Table"}>
+  <table class="data">
+    {caption && <caption class="visually-hidden">{caption}</caption>}
+    <thead><tr>{head.map((h, i) => <th scope="col" class={i === mark ? "mk" : ""}>{h}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          {r.map((c, i) => {
+            const p = parts(c);
+            return i === 0
+              ? <th scope="row">{p.text}</th>
+              : <td class={`${i === mark ? "mk" : ""} ${p.pass ? "pass" : ""} ${p.fail ? "fail" : ""}`}>
+                  {p.text}
+                  {p.pass && <span class="tick"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">passes the bar</span></span>}
+                  {p.fail && <span class="cross"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">misses the bar</span></span>}
+                </td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

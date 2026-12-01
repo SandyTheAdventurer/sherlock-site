@@ -9,7 +9,8 @@ The public face of **Holmes** (part of the **Sherlock** project): a 7.4M-paramet
 ```
   sherlock/ (submodule, pinned commit)      sherlock-site
   ├─ results.md  ──┐                        ├─ sync/sync.py        reads the submodule, writes site data
-  ├─ idea.md §0  ──┼── sync/sync.py ──►     ├─ site/src/data/      site.json, roadmap.json, examples.json, store.json
+  ├─ idea.md §0  ──┼── sync/sync.py ──►     ├─ site/src/data/      site.json, roadmap.json, release2.json, results.json,
+                                            │                      examples.json, store.json, phrases.json
   ├─ git log     ──┘                        ├─ site/src/content/   cases/NNN.md, one per results section
   └─ holmes/ (code) ────────────────►       ├─ api/                FastAPI: /api/health, /api/store, /api/solve
   ~/sherlock/runs/s2c-s0 (checkpoint) ──►   │                      (runs/ is git-ignored, so it comes from the checkout)
@@ -17,20 +18,21 @@ The public face of **Holmes** (part of the **Sherlock** project): a 7.4M-paramet
                                             └─ Dockerfile, docker-compose.yml, deploy/
 ```
 
-## The page
+## The site
 
-One showcase page, top to bottom, plus a casebook list and a page per case.
+Several pages, each with one job. A top bar links them all, with a light/dark toggle (the system's choice until the visitor picks one).
 
-| Part | What it is | Content from |
+| Route | What it is | Content from |
 |---|---|---|
-| Hero (`#try`) | "holmes reasons. he doesn't remember." beside the console: saved cases as pills (marked *wrong* or *slip* where Holmes missed), the trace as a brass wire with each step of a valid trace marked *checks*, and a composer. Online, Holmes solves your case live through the API; offline, saved cases replay exactly. The trace reads as plain English by default (`holmes.english.plain_en`; site-side word fixes in `ENGLISH` in `api/holmes_api/solver.py`) and switches to your words, Holmes's words or the model's slots | the API; `examples.json` (from `sync/examples.toml`) |
-| Every line is checked (`#trace`) | one saved solve in three views, then one where Holmes slips and the referee says so | `examples.json` |
-| The facts live outside him (`#store`) | the reverse-experiment idea, two measured figures, the store-scale chart, and every rule Holmes can look up (click a word to add it to your case) | `site.json`, `roadmap.json`, `api/store/` |
-| Casebook (`#casebook`) | the latest case, then each chapter with its verdict counts | `results.md` via sync |
-| Roadmap (`#roadmap`) | the steps as a path, lit up to the one in progress, with its bar and evidence | `idea.md` §0 + `overrides.toml` |
-| `/casebook/` and `/casebook/N/` | every case by chapter; each case as its own page, readable without JavaScript. Old `#case-N` links forward there | `results.md` via sync |
+| `/` | The intro: one line on what Holmes is, a saved solve replaying line by line (with a pause button), the way into the chat, and the other pages | `examples.json` (`hero = true` cases) |
+| `/chat/` | The chat: one running thread. Write in **English** or the **case grammar** (a toggle). English is read against the store's own English (`phrases.json`, from `plain_en`), so it understands store words, new kinds ("Rex is a dragon") and words a case's own rule brings ("Every dragon breathes fire"); anything else gets a message naming the sentence. Each user message shows what Holmes was actually given. Each answer opens its full trace in a side panel, in four layers (English, your words, Holmes's words, slots). While the laptop is off, the composer is disabled and says "Holmes is offline right now." | the API |
+| `/how-it-works/` | The reverse experiment, the path a case takes, one solve in all four layers, the referee catching a real slip, the store (and the store-scale chart), how he learned, and how to write a case | `examples.json`, `site.json` |
+| `/results/` | The latest model against every bar, training curves, comparisons, model cards; `/results/failures/` and `/results/models/<id>/` | `results.json` (tables copied from results.md, picked in `sync/results.toml`) |
+| `/casebook/`, `/casebook/N/` | Every experiment by chapter, newest first; a page per case, readable without JavaScript | `results.md` via sync |
+| `/roadmap/` | Release 1's steps as a path, then Release 2's plan | `idea.md`'s two step tables + `overrides.toml` |
+| `/store/` | Every rule, searchable by shelf; "Use in chat" sends a rule to the chat composer | `api/store/` |
 
-The look comes from a Hallmark redesign (theme Lumen, night): a violet-black ground, lowercase Instrument Serif heads over Geist, Geist Mono only for Baker and machine readouts, one brass accent (the primary button, focus rings, the trace's wire) and one rose verb in the hero. Tokens live in `site/src/styles/tokens.css`; the stamp at the top of `global.css` records the decisions and waivers. Dark only.
+The look comes from a Hallmark custom direction: "every line checked". Archivo for everything people read (stretched wide and heavy for heads), JetBrains Mono only for Baker, one magenta signal for the referee's check, the primary action and focus, on a cool violet-grey ground in light and dark. Tokens live in `site/src/styles/tokens.css`; the stamp at the top of `global.css` records the decisions and waivers. The mark (three trace lines, the last checked) is `site/src/components/Mark.astro` and `site/public/favicon.svg`.
 
 ## Updating the site as Holmes moves on
 
@@ -53,7 +55,9 @@ What stays by hand, in `sync/overrides.toml`:
 - **Chart numbers** (`[charts.*]`), each with its source.
 - **What is public** (`[publish]`): the repo link, full section text, sections to hide.
 
-Example cases for the hero and the try page live in `sync/examples.toml`. Every one is shown as Holmes solved it, wrong answers and invalid traces included.
+**Results pages** are picked in `sync/results.toml`: each benchmark, curve, failure table and model card names a results section and the position of a table in it (0 = first), with the start of its caption; sync copies the table from the pinned results.md and stops if the caption no longer matches, so a moved table can't show the wrong numbers. Model card facts are transcribed there, each from the section it cites.
+
+Example cases for the intro's replay live in `sync/examples.toml`. Every one is shown as Holmes solved it, wrong answers and invalid traces included.
 
 ## The store
 
@@ -115,7 +119,7 @@ Deploying: push to `main` on GitHub. In Settings → Pages, set the source to Gi
 
 The tunnel is ngrok: `ngrok http --url=https://yi-unprovidential-unexplainedly.ngrok-free.dev 8000`, with the API run with `HOLMES_TRUST_PROXY=1` so the rate limit counts visitors, not the tunnel. A free ngrok address shows browsers a warning page unless the request carries `ngrok-skip-browser-warning`; the page sends it and the API's CORS allows it. The workflow uses that address when the `HOLMES_API` variable is unset.
 
-Without `PUBLIC_HOLMES_API`, or while the laptop is off, the try page says Holmes is out and plays saved cases.
+Without `PUBLIC_HOLMES_API`, or while the laptop is off, the chat says "Holmes is offline right now" and disables the composer. The API's CORS allows only the Pages origin, so a local dev server shows the chat as offline unless `HOLMES_ORIGINS` includes `http://localhost:4321`.
 
 ## Before going public
 

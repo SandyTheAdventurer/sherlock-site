@@ -1,0 +1,183 @@
+# What the results pages show. Every number comes from results.md: a table is named by its section and its
+# position in that section (0 = the section's first table), and sync.py copies it from the pinned results.md.
+# If a section's tables move, sync.py stops with the caption it found, so a stale pick can't show the wrong table.
+# `caption` is the start of the bold line above the table, checked by sync.py.
+
+# ---------- benchmarks: the tables the results page leads with ----------
+[[benchmark]]
+section = 60
+table = 1
+caption = "s4r, full scoring"
+title = "Where Holmes stands: every bar, the latest model"
+note = "Each bar is the best score so far minus 3 points. s4r is the doubled standing mix, 300k steps from s3."
+
+[[benchmark]]
+section = 1
+table = 0
+caption = "Test, accuracy / exact"
+title = "The first result: writing the reasoning out is what makes learning possible"
+note = "Four 7.3M models, 30k steps on 1M cases. Answer-only models stay at chance (26%). Depths 4 to 6 are deeper than training."
+
+[[benchmark]]
+section = 14
+table = 0
+caption = "Accuracy, %"
+title = "Against a plain transformer that only answers"
+note = "The same 7.3M transformer, trained from scratch on answers for the same number of steps."
+
+[[benchmark]]
+section = 15
+table = 1
+caption = "Test, % (accuracy / valid)"
+title = "Self-improvement: four rounds on his own checked traces"
+note = "Each round keeps only the traces the checker passes and trains on them. Accuracy / valid traces."
+
+[[benchmark]]
+section = 46
+table = 0
+caption = ""
+title = "A bigger model is not clearly better"
+note = "7.3M and 24.3M transformers from scratch on level 5's data: neither learns the task."
+
+# ---------- training curves: tables of a score by training step ----------
+[[curve]]
+section = 1
+table = 1
+caption = "Validation during training"
+title = "Trace beats answer from the first checks"
+y = "validation accuracy, %"
+note = "200 validation cases at each check. The answer-only models never leave chance."
+
+[[curve]]
+section = 3
+table = 0
+caption = "Validation, accuracy / exact"
+title = "English input against symbolic input"
+y = "validation accuracy, %"
+note = "The same 100k cases rendered two ways, hybrid model."
+
+[[curve]]
+section = 9
+table = 0
+caption = "Validation (200 cases"
+title = "The open world: a teacher that sees only what Holmes sees"
+y = "%"
+series = ["Accuracy", "Valid", "Question recall"]
+note = "Phase 3: facts held back; Holmes must notice what is missing and ask. Validation, 200 cases."
+
+# ---------- failure analysis ----------
+[[failure]]
+section = 5
+table = 1
+caption = "What kind of error"
+title = "What goes wrong in deep traces"
+note = "Every bad line at depth 6 (726 lines), by kind."
+
+[[failure]]
+section = 5
+table = 2
+caption = "When errors start"
+title = "Where the first error lands"
+note = "The chance that a trace's first error falls on a given output line."
+
+[[failure]]
+section = 45
+table = 1
+caption = ""
+title = "The first wrong line is almost always a rule lookup"
+note = "Decoded level 5 and level 3 traces, by the kind of their first wrong line."
+
+[[failure]]
+section = 48
+table = 2
+caption = ""
+title = "After lookups were fixed: errors at the start of a story"
+note = "First wrong lines once rule lookups went through the store."
+
+[[failure]]
+section = 24
+table = 1
+caption = ""
+title = "Where traces fail at depth 2"
+note = "300 cases each, with and without working memory."
+
+# ---------- model cards ----------
+# Transcribed from the named sections; `scores` points at the table that scores the model.
+[[model]]
+id = "s4r"
+name = "s4r"
+run = "runs/s4r-s0"
+role = "The latest model. Passes every bar."
+sections = [60]
+scores = { section = 60, table = 1 }
+facts = [
+  ["Size", "7.4M parameters, 8-layer transformer"],
+  ["Start", "s3, then 300k steps"],
+  ["Data", "data/s4: 10.26M records, s3's mix doubled with fresh slot draws"],
+  ["Mix", "levels 65.5%, deduction 7.9%, general 14.5%, shelves 6.6%, unsaid 3.7%, negation and relation 1.8%"],
+  ["Training", "about 86 minutes at 3,480 steps a minute, RTX 5080 Laptop GPU"],
+  ["Seeds", "one (seed 0)"],
+]
+weak = "The old case splits: valid traces at depth 6 are 24.0; the basics' relation set is 25.0 (4 cases)."
+
+[[model]]
+id = "s2c"
+name = "s2c"
+run = "runs/s2c-s0"
+role = "The model behind the chat. The first to pass every bar of the standing mix."
+sections = [57]
+scores = { section = 57, table = 1 }
+facts = [
+  ["Size", "7.4M parameters, 8-layer transformer"],
+  ["Start", "g1, then 150k steps at lr 1e-4"],
+  ["Data", "data/s1c: the standing mix with deduction cut from 15% to 8% of words"],
+  ["Training", "35 to 50 minutes, RTX 5080 Laptop GPU (16 GB)"],
+  ["Seeds", "one (seed 0)"],
+]
+weak = "Halving deduction gave the levels 4.5 to 5.5 points of valid and cost check A 7.7 points."
+
+[[model]]
+id = "g1"
+name = "g1"
+run = "runs/g1-all-s0"
+role = "The Baker extension: 16 new constructs and unsure, all content words in slots."
+sections = [55]
+scores = { section = 55, table = 0 }
+facts = [
+  ["Size", "7.4M parameters, 8-layer transformer"],
+  ["Start", "c11, then 150k steps"],
+  ["Data", "data/g1: 7.3M records (level lines 78.5% of bytes, general world 8.7%, shelves 9.0%, deduction 4.0%)"],
+  ["Seeds", "one (seed 0)"],
+]
+weak = "Check A fell to 29.2 and units and order missed the construct bar; the g1c top-up fixed those and lost level 6."
+
+[[model]]
+id = "v7"
+name = "v7"
+run = "runs/v7-transformer-trace-warm40k-s0"
+role = "Two-variable rules: the model the depth experiments started from."
+sections = [16]
+scores = { section = 16, table = 0 }
+facts = [
+  ["Size", "7.3M parameters, 8-layer transformer"],
+  ["Start", "the section 13 model, then 40k steps at peak lr 3e-4"],
+  ["Data", "data/v7-dl: culprit cases, query theories and multi-variable rules, depths 0 to 3"],
+  ["Seeds", "one (seed 0)"],
+]
+weak = "Valid traces fall with depth: 28% at depth 6 and 3% at depth 10 on culprit cases."
+
+[[model]]
+id = "sym1m"
+name = "sym1m transformer"
+run = "runs/sym1m-transformer-trace-30k-s0"
+role = "The first model: trace supervision against answer-only, transformer against hybrid."
+sections = [1]
+scores = { section = 1, table = 0 }
+facts = [
+  ["Size", "7.30M parameters, 8 attention layers"],
+  ["Start", "from scratch, 30k steps"],
+  ["Data", "data/v1-sym-1m: 1M symbolic cases, depths 0 to 3"],
+  ["Training", "about an hour at 71 to 73k tokens a second, RTX 3050 4 GB"],
+  ["Seeds", "one (seed 0)"],
+]
+weak = "Exact traces fall from 73.8% at depth 3 to 23.0% at depth 6 while answers stay above 84%."

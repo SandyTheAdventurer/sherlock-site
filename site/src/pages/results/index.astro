@@ -1,0 +1,91 @@
+---
+// Results: the latest model against every bar, training curves, the comparisons, and the ways into failures and model cards.
+import Base from "../../layouts/Base.astro";
+import DataTable from "../../components/DataTable.astro";
+import LineChart from "../../components/LineChart.astro";
+import results from "../../data/results.json";
+import { site, u } from "../../lib";
+const R = results as any;
+const [lead, ...rest] = R.benchmarks;
+---
+<Base title="Results" page="results" description={`Benchmarks, training curves, model cards and failure analysis for ${site.model_name}, copied from the research log.`}>
+  <main id="main" class="page">
+    <header class="container page-head">
+      <h1>Results, failures included.</h1>
+      <p class="lead">Every number on these pages is copied by script from the research log at commit <code>{site.research_commit}</code>. Each run is one seed.</p>
+      <nav class="subnav" aria-label="Results">
+        <a href="#bars">Every bar</a>
+        <a href="#curves">Training curves</a>
+        <a href="#compare">Comparisons</a>
+        <a href={u("results/failures/")}>Failure analysis</a>
+        <a href="#models">Model cards</a>
+      </nav>
+    </header>
+
+    <section class="container block" id="bars" aria-labelledby="bars-h">
+      <div class="block-head">
+        <h2 id="bars-h">{lead.title}</h2>
+        <p>{lead.note} From <a href={u(`casebook/${lead.section}/`)}>case {lead.section}</a>.</p>
+      </div>
+      <DataTable head={lead.head} rows={lead.rows} caption={lead.title} mark={lead.head.length - 1} />
+    </section>
+
+    <section class="container block" id="curves" aria-labelledby="curves-h">
+      <div class="block-head">
+        <h2 id="curves-h">Training curves</h2>
+        <p>The research log records validation scores at a few checkpoints, not every step, so each curve has as many points as the log has rows.</p>
+      </div>
+      <div class="curves">
+        {R.curves.map((c: any) => (
+          <article class="curve">
+            <h3>{c.title}</h3>
+            <p class="small">{c.note} <a href={u(`casebook/${c.section}/`)}>Case {c.section}</a>.</p>
+            <LineChart x={c.x} series={c.series} y={c.y} title={c.title} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="container block" id="compare" aria-labelledby="compare-h">
+      <div class="block-head">
+        <h2 id="compare-h">Comparisons</h2>
+        <p>Against answer-only training, a plain transformer, a bigger model, and his own checked traces.</p>
+      </div>
+      <div class="tables">
+        {rest.map((b: any) => (
+          <article class="tbl">
+            <h3>{b.title}</h3>
+            <p class="small">{b.note} <a href={u(`casebook/${b.section}/`)}>Case {b.section}</a>.</p>
+            <DataTable head={b.head} rows={b.rows} caption={b.title} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="container block" id="failures" aria-labelledby="fail-h">
+      <a class="slab" href={u("results/failures/")}>
+        <h2 id="fail-h">Where Holmes goes wrong</h2>
+        <p>{R.failed_cases.length} experiments failed or came out mixed. What breaks, where the first error lands, and what fixed it.</p>
+        <span class="slab-go">Failure analysis</span>
+      </a>
+    </section>
+
+    <section class="container block" id="models" aria-labelledby="models-h">
+      <div class="block-head">
+        <h2 id="models-h">Model cards</h2>
+        <p>The models the story turns on, newest first. Each card links the experiments that trained and scored it.</p>
+      </div>
+      <ol class="cards">
+        {R.models.map((m: any) => (
+          <li>
+            <a class="card" href={u(`results/models/${m.id}/`)}>
+              <span class="card-nm">{m.name}</span>
+              <span class="card-role">{m.role}</span>
+              <span class="card-meta">{m.facts[0][1]}, case {m.sections.join(", ")}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</Base>

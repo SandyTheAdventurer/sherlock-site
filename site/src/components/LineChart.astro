@@ -1,0 +1,56 @@
+---
+// A score by training step, from a results.md table. Up to four series: colour plus a dash pattern and a direct label
+// at the end of each line, so identity never rests on colour alone. The numbers are in a table below the chart.
+interface Series { name: string; points: (number | null)[] }
+interface Props { x: string[]; series: Series[]; y: string; title: string }
+const { x, series, y, title } = Astro.props;
+const W = 560, H = 280, L = 40, R = 150, T = 14, B = 40;
+const X = (i: number) => L + (x.length === 1 ? 0 : (i / (x.length - 1)) * (W - L - R));
+const Y = (v: number) => T + (1 - v / 100) * (H - T - B);
+const STYLE = [
+  { stroke: "var(--chart-1)", dash: "" },
+  { stroke: "var(--chart-2)", dash: "6 4" },
+  { stroke: "var(--chart-3)", dash: "2 4" },
+  { stroke: "var(--chart-4)", dash: "10 3 2 3" },
+];
+const path = (pts: (number | null)[]) => pts.map((v, i) => (v == null ? "" : `${i === 0 || pts[i - 1] == null ? "M" : "L"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`)).join("");
+// end labels, nudged apart so they never overlap
+const ends = series.map((s, k) => {
+  const last = s.points.map((v, i) => [v, i] as const).filter(([v]) => v != null).pop()!;
+  return { k, y: Y(last[0] as number), v: last[0] as number, name: s.name };
+}).sort((a, b) => a.y - b.y);
+for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+const desc = series.map((s) => `${s.name}: ${s.points.filter((p) => p != null).join(", ")}`).join("; ");
+---
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${y} at steps ${x.join(", ")}. ${desc}.`}>
+    {[0, 25, 50, 75, 100].map((v) => (
+      <g>
+        <line class="grid" x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} />
+        <text class="tk" x={L - 8} y={Y(v) + 4} text-anchor="end">{v}</text>
+      </g>
+    ))}
+    {x.map((s, i) => <text class="tk" x={X(i)} y={H - B + 20} text-anchor="middle">{s}</text>)}
+    <text class="tk" x={L} y={H - 4}>training steps</text>
+    {series.map((s, k) => <path d={path(s.points)} fill="none" stroke={STYLE[k].stroke} stroke-width="2" stroke-dasharray={STYLE[k].dash} stroke-linejoin="round" stroke-linecap="round" />)}
+    {series.map((s, k) => s.points.map((v, i) => v != null && (
+      <g class="pt">
+        <circle cx={X(i)} cy={Y(v)} r="4" fill={STYLE[k].stroke} stroke="var(--color-paper-2)" stroke-width="2" />
+        <circle class="hit" cx={X(i)} cy={Y(v)} r="11" tabindex="0" role="img" aria-label={`${s.name}, step ${x[i]}: ${v}`}><title>{`${s.name}, step ${x[i]}: ${v}`}</title></circle>
+      </g>
+    )))}
+    {ends.map((e) => <text class="end" x={W - R + 10} y={e.y + 4}><tspan class="v">{e.v}</tspan> {e.name.length > 18 ? e.name.slice(0, 17) + "…" : e.name}</text>)}
+  </svg>
+  <ul class="legend" aria-hidden="true">
+    {series.map((s, k) => <li><svg width="24" height="8" viewBox="0 0 24 8"><line x1="0" x2="24" y1="4" y2="4" stroke={STYLE[k].stroke} stroke-width="2" stroke-dasharray={STYLE[k].dash} /></svg>{s.name}</li>)}
+  </ul>
+  <details class="numbers">
+    <summary>The numbers</summary>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th scope="col">Step</th>{series.map((s) => <th scope="col">{s.name}</th>)}</tr></thead>
+        <tbody>{x.map((st, i) => <tr><th scope="row">{st}</th>{series.map((s) => <td>{s.points[i] ?? "–"}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+</figure>

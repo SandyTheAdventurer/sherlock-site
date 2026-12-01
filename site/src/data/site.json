@@ -2,10 +2,10 @@
  "model_name": "Holmes",
  "project_name": "Sherlock",
  "repo_url": null,
- "synced": "2026-11-15",
- "repo_updated": "2026-11-15",
- "commits": 164,
- "research_commit": "64af19d",
+ "synced": "2026-12-01",
+ "repo_updated": "2026-12-01",
+ "commits": 167,
+ "research_commit": "966e925",
  "model": {
   "run": "runs/s2c-s0",
   "ckpt": "scored",
@@ -13,10 +13,10 @@
   "device": "cuda"
  },
  "verdicts": {
-  "pass": 7,
+  "pass": 8,
   "fail": 12,
   "mixed": 6,
-  "finding": 34
+  "finding": 35
  },
  "chapters": [
   {
@@ -540,6 +540,22 @@
    "chapter": "general",
    "date": "2026-11-15",
    "summary": "Prompt 8 flags gaps, and the silent losses left are what the final Baker extension adds."
+  },
+  {
+   "n": 60,
+   "title": "The standing mix doubled (s4, s4r): a re-slotting bug, then every bar passed and check A rose to 43.7",
+   "verdict": "pass",
+   "chapter": "general",
+   "date": "2026-11-15",
+   "summary": "The doubled mix needed no new tuning. A weak check on generated data cost a full run."
+  },
+  {
+   "n": 61,
+   "title": "Rewrite data for Wiggins: 5,359 training pairs in two tiers, and most of the slowness was the GPU setup",
+   "verdict": "finding",
+   "chapter": "general",
+   "date": "2026-12-01",
+   "summary": "Check the hardware before blaming the model. A shared time window needs a share per worker. The rewrite data is deep, not broad."
   }
  ],
  "charts": {

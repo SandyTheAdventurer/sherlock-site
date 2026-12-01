@@ -1,0 +1,176 @@
+---
+// How it works: the reverse experiment, the path a case takes, Baker in four layers, the referee, the store, how he
+// learned, and how to write a case for the chat.
+import Base from "../../layouts/Base.astro";
+import examples from "../../data/examples.json";
+import { site, u, paramsShort } from "../../lib";
+
+const ex = examples as any[];
+const soc = ex.find((e) => e.title === "Socrates, again");
+const gate = ex.find((e) => e.title === "The painted gate");
+const socLines = [...soc.case_lines, ...soc.lines];
+const LAYERS = [
+  { k: "english", name: "English", what: "what the site shows" },
+  { k: "words", name: "Your words", what: "the case grammar you write" },
+  { k: "holmes", name: "Holmes’s words", what: "his fixed vocabulary" },
+  { k: "slots", name: "Slots", what: "what the model reads" },
+];
+const clean = (s: string) => s.replace(/\s[.?]$/, "");
+// the painted gate: the step the referee rejects, and why
+const gateBad = gate.lines.filter((l: any) => l.kind === "step").pop();
+const gatePainted = gate.case_lines.find((l: any) => l.words.startsWith("gate is-painted"));
+
+// the store-scale chart (idea.md §0, through overrides.toml)
+const c = site.charts.store_scale;
+const W = 620, H = 290, L = 44, R = 96, T = 14, B = 44;
+const lx = (n: number) => Math.log10(n);
+const x0 = lx(c.lines[0]), x1 = lx(c.lines[c.lines.length - 1]);
+const X = (n: number) => L + ((lx(n) - x0) / (x1 - x0)) * (W - L - R);
+const Y = (v: number) => T + (1 - v / 100) * (H - T - B);
+const fmt = (n: number) => (n >= 1e6 ? `${n / 1e6}M` : n >= 1e3 ? `${n / 1e3}k` : `${n}`);
+const path = (vals: number[]) => vals.map((v, i) => `${i ? "L" : "M"}${X(c.lines[i]).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+const last = c.lines.length - 1;
+const series = [
+  { name: "Held-out shelf, accuracy", values: c.held, stroke: "var(--chart-1)", dash: "" },
+  { name: "Needed rule returned", values: c.recall, stroke: "var(--chart-2)", dash: "6 4" },
+];
+---
+<Base title="How it works" page="how" description={`How ${site.model_name} reasons: Baker, the referee that checks every line, and the store of rules he looks up.`}>
+  <main id="main" class="page how">
+    <header class="container page-head">
+      <h1>The skill in the weights. The facts on a shelf.</h1>
+      <p class="lead">Large language models store the world in their weights and reason as a side effect. Holmes is the reverse experiment.</p>
+    </header>
+
+    <section class="container block" aria-labelledby="path-h">
+      <div class="block-head">
+        <h2 id="path-h">The path a case takes</h2>
+        <p>{paramsShort} parameters, no pretraining, no web text. The weights learn only how to reason; every fact comes from outside, where it can be read, edited and cited.</p>
+      </div>
+      <ol class="flow">
+        <li><span class="ln">01</span><b>Your case</b><span>Facts and one question, in English or the case grammar.</span></li>
+        <li><span class="ln">02</span><b>Translator</b><span>Renames your words onto Holmes’s fixed vocabulary, then into slots.</span></li>
+        <li class="core"><span class="ln">03</span><b>Holmes</b><span>Writes his reasoning one line at a time. When he lacks a rule, he asks.</span></li>
+        <li><span class="ln">04</span><b>The store</b><span>Answers each <code class="baker">ask rules</code> line with the rules on its shelves.</span></li>
+        <li class="ref"><span class="ln">05</span><b>Referee</b><span>Checks every line against the case and the rules. Nothing is taken on trust.</span></li>
+      </ol>
+    </section>
+
+    <section class="container block" aria-labelledby="baker-h">
+      <div class="block-head">
+        <h2 id="baker-h">Baker: one case, four ways</h2>
+        <p>Baker is the language Holmes thinks in. The model never sees your words: it reads slots, and the site maps its lines back. This is the whole of a real solve, “{soc.title}”.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="One solve in four layers">
+        <table class="data layers-table">
+          <thead><tr><th scope="col">Line</th>{LAYERS.map((l) => <th scope="col">{l.name}<span class="th-sub">{l.what}</span></th>)}</tr></thead>
+          <tbody>
+            {socLines.map((l: any, i: number) => (
+              <tr class={`k-${l.kind}`}>
+                <th scope="row">{l.kind === "got" ? "store" : l.kind}</th>
+                <td>{l.english}</td>
+                <td><code class="baker">{clean(l.words)}</code></td>
+                <td><code class="baker">{clean(l.holmes)}</code></td>
+                <td><code class="baker">{clean(l.slots)}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container block split" aria-labelledby="ref-h">
+      <div class="block-head">
+        <h2 id="ref-h">A referee checks every line</h2>
+        <p>A right answer is not enough. The referee, a program and not a model, checks each line follows from the case and the rules it cites. A trace is <b>valid</b> only if every line does.</p>
+        <p>In “{gate.title}” Holmes says yes, the gate rusts. The rule he used needs the gate not to be painted. It is painted. The referee stops at that line.</p>
+      </div>
+      <figure class="caught">
+        <ol class="caught-lines">
+          <li><span class="ln">fact</span><span>{gatePainted.english}</span></li>
+          <li class="bad"><span class="ln">step</span><span>{gateBad.english}</span></li>
+          <li class="flag"><span class="ln">referee</span><span>Premise not established: the gate is painted. The answer “yes” is wrong; the referee derives “no”.</span></li>
+        </ol>
+        <figcaption>A saved solve by {gate.model.replace("runs/", "")}, shown as it happened.</figcaption>
+      </figure>
+    </section>
+
+    <section class="container block" aria-labelledby="store-h">
+      <div class="block-head">
+        <h2 id="store-h">The store, and why it stays small</h2>
+        <p>Rules sit on shelves Holmes looks up. Edit a rule and he follows the edit; hold a whole shelf out of training and he still uses it.</p>
+      </div>
+      <div class="figs">
+        <p class="fig"><span class="fig-n">99.8%</span><span>of edited rules followed: change the shelf and his answer changes with it.</span><a href={u("casebook/29/")}>Case 29</a></p>
+        <p class="fig"><span class="fig-n">96.1%</span><span>on a shelf held out of training, against 99.5% on the shelves he trained with.</span><a href={u("casebook/29/")}>Case 29</a></p>
+      </div>
+      <figure class="chart wide">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`As the store grows from ${c.lines[0]} to ${c.lines[last].toLocaleString("en")} rules, held-out accuracy falls from ${c.held[0]}% to ${c.held[last]}%, near chance at ${c.chance}%, because the needed rule is returned only ${c.recall[last]}% of the time.`}>
+          {[0, 50, 100].map((v) => <g><line class="grid" x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /><text class="tk" x={L - 8} y={Y(v) + 4} text-anchor="end">{v}%</text></g>)}
+          {c.lines.map((n: number) => <text class="tk" x={X(n)} y={H - B + 20} text-anchor="middle">{fmt(n)}</text>)}
+          <text class="tk" x={L} y={H - 4}>rules in the store, log scale</text>
+          <line class="chance" x1={L} x2={W - R} y1={Y(c.chance)} y2={Y(c.chance)} />
+          <text class="tk" x={L + 6} y={Y(c.chance) - 6}>chance, {c.chance}%</text>
+          {series.map((s) => <path d={path(s.values)} fill="none" stroke={s.stroke} stroke-width="2" stroke-dasharray={s.dash} stroke-linejoin="round" stroke-linecap="round" />)}
+          {series.map((s) => s.values.map((v: number, i: number) => (
+            <g class="pt"><circle cx={X(c.lines[i])} cy={Y(v)} r="4" fill={s.stroke} stroke="var(--color-paper-2)" stroke-width="2" />
+            <circle class="hit" cx={X(c.lines[i])} cy={Y(v)} r="11" tabindex="0" role="img" aria-label={`${s.name}: ${v}% with ${c.lines[i].toLocaleString("en")} rules`}><title>{`${s.name}: ${v}% with ${c.lines[i].toLocaleString("en")} rules`}</title></circle></g>
+          )))}
+          <text class="end" x={X(c.lines[last]) + 10} y={Y(c.held[last]) - 4}><tspan class="v">{c.held[last]}%</tspan> held out</text>
+          <text class="end" x={X(c.lines[last]) + 10} y={Y(c.recall[last]) + 14}><tspan class="v">{c.recall[last]}%</tspan> returned</text>
+        </svg>
+        <ul class="legend" aria-hidden="true">{series.map((s) => <li><svg width="24" height="8" viewBox="0 0 24 8"><line x1="0" x2="24" y1="4" y2="4" stroke={s.stroke} stroke-width="2" stroke-dasharray={s.dash} /></svg>{s.name}</li>)}</ul>
+        <figcaption>The store-scale test. Lookups stay fast, but past 20k rules the right one gets crowded out, so this store stays small and curated. Source: {c.source}.</figcaption>
+        <details class="numbers">
+          <summary>The numbers</summary>
+          <div class="table-wrap"><table class="data">
+            <thead><tr><th scope="col">Rules</th><th scope="col">Trained shelves</th><th scope="col">Held-out shelf</th><th scope="col">Rule returned</th></tr></thead>
+            <tbody>{c.lines.map((n: number, i: number) => <tr><th scope="row">{n.toLocaleString("en")}</th><td>{c.seen[i]}%</td><td>{c.held[i]}%</td><td>{c.recall[i]}%</td></tr>)}</tbody>
+          </table></div>
+        </details>
+      </figure>
+      <p class="more-link"><a class="btn btn--secondary" href={u("store/")}>Browse the store</a></p>
+    </section>
+
+    <section class="container block" aria-labelledby="learn-h">
+      <div class="block-head">
+        <h2 id="learn-h">How he learned</h2>
+        <p>No text from the web. A program writes cases and a solver writes the reasoning for each; Holmes learns by imitating those traces, then by passing bars fixed before each run.</p>
+      </div>
+      <ol class="learn">
+        <li><b>Generated cases</b><span>Millions of small cases with known answers, from a case generator called Moriarty.</span></li>
+        <li><b>Traces, not answers</b><span>Trained to write every step, he learns; trained on answers alone, the same model stays at chance. <a href={u("results/#bars")}>See the first result</a>.</span></li>
+        <li><b>Bars fixed first</b><span>Each step of the roadmap has a pass mark set before training starts. Misses are written up as failures. <a href={u("casebook/")}>The casebook</a>.</span></li>
+      </ol>
+    </section>
+
+    <section class="container block" id="write" aria-labelledby="write-h">
+      <div class="block-head">
+        <h2 id="write-h">Writing a case</h2>
+        <p>The chat takes either form. English is read against the words in the store; anything it can’t read, it tells you.</p>
+      </div>
+      <div class="write">
+        <figure>
+          <figcaption>English</figcaption>
+          <pre class="grammar">Rex is a dog.
+Rex does not bark.
+Every dragon breathes fire.
+Does Rex breathe air?</pre>
+        </figure>
+        <figure>
+          <figcaption>Case grammar</figcaption>
+          <pre class="grammar"><code class="baker">rex is-dog
+rex not barks
+if x is-dragon then x breathes-fire
+is rex breathes-air ?</code></pre>
+        </figure>
+        <ul class="rules-list">
+          <li>Facts first, one question last. Questions are yes or no; “can’t tell” is an answer too.</li>
+          <li>In the grammar, words are lowercase and joined with hyphens.</li>
+          <li>Bring your own rules with “every …” or <code class="baker">if x … then x …</code>.</li>
+        </ul>
+      </div>
+      <p class="more-link"><a class="btn btn--primary" href={u("chat/")}>Talk to Holmes</a></p>
+    </section>
+  </main>
+</Base>

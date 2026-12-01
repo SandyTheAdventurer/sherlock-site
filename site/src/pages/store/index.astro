@@ -1,0 +1,69 @@
+---
+// The store: every rule Holmes can look up, by shelf, searchable. A rule can go to the chat as the start of a case.
+import Base from "../../layouts/Base.astro";
+import store from "../../data/store.json";
+import { site, u } from "../../lib";
+const subjects = Object.entries(store.subjects as Record<string, string[]>);
+const rules = subjects.reduce((n, [, r]) => n + r.length, 0);
+const clean = (r: string) => r.replace(/\s\.$/, "");
+---
+<Base title="Store" page="store" description={`The ${rules} rules ${site.model_name} can look up, on ${subjects.length} shelves.`}>
+  <main id="main" class="page">
+    <header class="container page-head">
+      <h1>{rules} rules he can look up.</h1>
+      <p class="lead">Nothing here is in his weights. When a case needs a rule, he writes <code class="baker">ask rules</code> and the store answers from these shelves.</p>
+    </header>
+    <section class="container block store-page" aria-label="Shelves">
+      <div class="store-tools">
+        <label for="q">Search the rules</label>
+        <input class="search" id="q" type="search" placeholder="mammal, rust, contract" autocomplete="off" />
+        <p class="small" id="count" aria-live="polite">{rules} rules on {subjects.length} shelves.</p>
+      </div>
+      <nav class="shelf-nav" aria-label="Shelves">
+        {subjects.map(([nm, list]) => <a href={`#${nm}`}>{nm} <span>{list.length}</span></a>)}
+      </nav>
+      <div class="shelves">
+        {subjects.map(([nm, list]) => (
+          <section class="shelf" id={nm} aria-labelledby={`h-${nm}`}>
+            <h2 id={`h-${nm}`}>{nm}</h2>
+            <ul>
+              {list.map((r) => (
+                <li data-r={r}>
+                  <code class="baker">{clean(r)}</code>
+                  <button type="button" class="use" data-rule={clean(r)}>Use in chat</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p class="toast" id="toast" role="status" hidden></p>
+    </section>
+  </main>
+  <script>
+    const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    const q = document.getElementById("q") as HTMLInputElement | null;
+    const count = document.getElementById("count");
+    const items = [...document.querySelectorAll<HTMLLIElement>(".shelf li")];
+    q?.addEventListener("input", () => {
+      const t = q.value.trim().toLowerCase().replace(/\s+/g, "-");
+      let n = 0;
+      items.forEach((li) => { const on = !t || li.dataset.r!.includes(t); li.hidden = !on; if (on) n++; });
+      document.querySelectorAll<HTMLElement>(".shelf").forEach((s) => { s.hidden = !s.querySelector("li:not([hidden])"); });
+      if (count) count.textContent = t ? `${n} rules match.` : `${items.length} rules.`;
+    });
+    const toast = document.getElementById("toast");
+    document.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>(".use");
+      if (!b) return;
+      let draft = "";
+      try { draft = sessionStorage.getItem("holmes-draft") || ""; } catch {}
+      draft = (draft ? draft + "\n" : "") + b.dataset.rule;
+      try { sessionStorage.setItem("holmes-draft", draft); } catch {}
+      if (toast) {
+        toast.hidden = false;
+        toast.innerHTML = `Added to your case. <a href="${BASE}chat/">Open the chat</a>`;
+      }
+    });
+  </script>
+</Base>

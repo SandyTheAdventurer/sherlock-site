@@ -1,0 +1,46 @@
+---
+// One model card: what the model is, how it was trained, how it scored, and its weak spot, all from results.md.
+import Base from "../../../layouts/Base.astro";
+import DataTable from "../../../components/DataTable.astro";
+import results from "../../../data/results.json";
+import { site, u } from "../../../lib";
+
+export function getStaticPaths() {
+  return (results as any).models.map((m: any) => ({ params: { id: m.id }, props: { m } }));
+}
+const { m } = Astro.props as any;
+const t = m.score_table;
+const others = (results as any).models.filter((x: any) => x.id !== m.id);
+---
+<Base title={`Model card: ${m.name}`} page="results" description={`${m.name}: ${m.role}`}>
+  <main id="main" class="page">
+    <header class="container page-head">
+      <p class="crumbs"><a href={u("results/")}>Results</a>, <a href={u("results/#models")}>model cards</a></p>
+      <h1>{m.name}</h1>
+      <p class="lead">{m.role}</p>
+    </header>
+    <div class="container card-page">
+      <section aria-labelledby="facts-h" class="card-facts">
+        <h2 id="facts-h">The model</h2>
+        <dl class="facts">
+          <div><dt>Run</dt><dd><code>{m.run}</code></dd></div>
+          {m.facts.map(([k, v]: [string, string]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          <div><dt>Written up in</dt><dd>{m.sections.map((n: number, i: number) => <>{i > 0 && ", "}<a href={u(`casebook/${n}/`)}>case {n}</a></>)}</dd></div>
+        </dl>
+        <div class="weak">
+          <h3>Weak spot</h3>
+          <p>{m.weak}</p>
+        </div>
+      </section>
+      <section aria-labelledby="scores-h" class="card-scores">
+        <h2 id="scores-h">How it scored</h2>
+        <p class="small">{t.section_title}. From <a href={u(`casebook/${t.section}/`)}>case {t.section}</a>.</p>
+        <DataTable head={t.head} rows={t.rows} caption={`${m.name}: scores`} />
+      </section>
+    </div>
+    <nav class="container others" aria-label="Other model cards">
+      <h2>Other models</h2>
+      <ul>{others.map((o: any) => <li><a href={u(`results/models/${o.id}/`)}>{o.name}</a></li>)}</ul>
+    </nav>
+  </main>
+</Base>

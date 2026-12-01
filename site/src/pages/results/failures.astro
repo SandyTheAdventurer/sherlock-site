@@ -1,0 +1,48 @@
+---
+// Failure analysis: the error tables from results.md, then every experiment that failed or came out mixed.
+import Base from "../../layouts/Base.astro";
+import DataTable from "../../components/DataTable.astro";
+import results from "../../data/results.json";
+import { site, u } from "../../lib";
+const R = results as any;
+---
+<Base title="Failure analysis" page="results" description={`Where ${site.model_name} goes wrong: error tables and the failed experiments.`}>
+  <main id="main" class="page">
+    <header class="container page-head">
+      <p class="crumbs"><a href={u("results/")}>Results</a></p>
+      <h1>Where Holmes goes wrong.</h1>
+      <p class="lead">A wrong answer is easy to spot. These tables look at where the trace first went wrong, which is what the next experiment fixes.</p>
+    </header>
+
+    <section class="container block" aria-labelledby="kinds-h">
+      <h2 id="kinds-h" class="visually-hidden">Error tables</h2>
+      <div class="tables">
+        {R.failures.map((f: any) => (
+          <article class="tbl">
+            <h3>{f.title}</h3>
+            <p class="small">{f.note} <a href={u(`casebook/${f.section}/`)}>Case {f.section}</a>.</p>
+            <DataTable head={f.head} rows={f.rows} caption={f.title} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="container block" aria-labelledby="failed-h">
+      <div class="block-head">
+        <h2 id="failed-h">{R.failed_cases.length} experiments that failed or came out mixed</h2>
+        <p>Each one is kept in full in the casebook, with what was learned from it.</p>
+      </div>
+      <ol class="rows">
+        {R.failed_cases.slice().reverse().map((c: any) => (
+          <li>
+            <a href={u(`casebook/${c.n}/`)}>
+              <span class="ln">{c.n}</span>
+              <span class="row-main"><span class="row-t">{c.title}</span><span class="row-s">{c.summary}</span></span>
+              <span class={`vword ${c.verdict}`}>{c.verdict === "fail" ? "Failed" : "Mixed"}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</Base>

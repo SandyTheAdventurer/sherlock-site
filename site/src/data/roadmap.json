@@ -80,7 +80,7 @@
   "id": "4",
   "name": "Natural English",
   "what": "Wiggins retrained on LLM rewrites of Baker lines, wording free (design below)",
-  "bar": "_Bar to be set before the step starts_, of step 3's kind: on English from a source held out from training, accuracy within a few points of Baker",
+  "bar": "Bar to be set before the step starts, of step 3's kind: on English from a source held out from training, accuracy within a few points of Baker",
   "status": "next",
   "note": "Natural English, with wording left free. The bar is fixed before the step starts.",
   "cases": []
@@ -98,9 +98,9 @@
   "id": "6",
   "name": "Learned Moriarty",
   "what": "A model that invents cases to beat Holmes, using the stores",
-  "bar": "Holmes trained against Moriarty beats Holmes trained only on the programmed generator on held-out deep cases, by more than the gap between seeds",
-  "status": "planned",
-  "note": "A learned adversary that invents cases to beat Holmes.",
+  "bar": "Holmes trained against Moriarty beats Holmes trained only on the programmed generator on held-out deep cases, by more than the gap between seeds; and (added 2026-11-15, usefulness goal above) on held-out cases where the referee's search runs out of budget, Holmes finds checked answers at the same compute budget (bar set before the step starts)",
+  "status": "rerouted",
+  "note": "A learned adversary that invents cases to beat Holmes. Moved to Release 2 (its step 8) on 2026-11-16.",
   "cases": []
  },
  {

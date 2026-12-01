@@ -1,4 +1,4 @@
-/* A trace as a deduction wire: one brass line down Holmes's reasoning. Each lookup hangs off it as a hollow node with
+/* A trace as a deduction wire: one accent line down Holmes's reasoning. Each lookup hangs off it as a hollow node with
    the rules the store returned in a hairline well; each step is a numbered node on the wire; the answer ends it in its
    verdict colour. Baker (the model's own language) is mono; the English view is the body face. Tokens only. */
 .tr { --rail: 10px; --gut: var(--space-xl); font: 400 var(--text-xs)/1.65 var(--font-outlier); color: var(--color-ink-2); }
@@ -38,7 +38,7 @@
 
 /* a step: its number on the wire */
 .tr .step { color: var(--color-ink); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
-.tr .step .ck { flex: none; font: 400 var(--text-xs)/1 var(--font-outlier); color: var(--color-live); }
+.tr .step .ck { flex: none; font: 600 var(--text-xs)/1 var(--font-body); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-accent-wash); color: var(--color-accent-text); }
 .tr .step .no {
   position: absolute; top: 0; left: calc(var(--rail) - var(--gut) - 10px); width: 21px; height: 21px; border-radius: 50%;
   display: grid; place-items: center; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-accent);
@@ -60,7 +60,7 @@
 /* the referee's verdict */
 .tr .verdict { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-xs); font: 400 var(--text-sm)/1.5 var(--font-body); }
 .tr .verdict .checks { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
-.tr .verdict .ok { color: var(--color-success); }
+.tr .verdict .ok { color: var(--color-accent-text); font-weight: 600; }
 .tr .verdict .bad { color: var(--color-ink); }
 .tr .verdict .v-text { color: var(--color-ink-2); }
 .tr .verdict .v-text b { color: var(--color-ink); font-weight: 500; }
@@ -86,5 +86,5 @@
   .tr .thinking i { opacity: 0.6; }
 }
 
-/* in the console the case is already in the composer below, so the wire starts at the top */
-.out .tr .case { display: none; }
+
+

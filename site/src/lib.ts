@@ -26,3 +26,9 @@ export const STATUS: Record<string, { label: string; icon: string }> = {
 export const params = site.model?.params ?? 7408896;
 export const paramsShort = `${(params / 1e6).toFixed(1)}M`;
 export { site };
+
+/** Holmes's answers in plain words: true / false / unknown are what the referee and the model write. */
+export const SAY: Record<string, string> = { true: "Yes", false: "No", unknown: "Can’t tell" };
+
+/** Statuses as the roadmap says them. */
+export const STATE: Record<string, string> = { done: "Done", passed: "Passed", rerouted: "Rerouted", active: "In progress", next: "Next", planned: "Planned" };

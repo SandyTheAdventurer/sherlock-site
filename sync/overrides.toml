@@ -108,8 +108,8 @@ note = "Several turns: the problem, his questions, your answers, and \"why?\"."
 
 [roadmap."6"]
 name = "Learned Moriarty"
-status = "planned"
-note = "A learned adversary that invents cases to beat Holmes."
+status = "rerouted"
+note = "A learned adversary that invents cases to beat Holmes. Moved to Release 2 (its step 8) on 2026-11-16."
 
 # Steps that aren't rows of idea.md's table but are on the path to Release 1.
 [[extra_step]]

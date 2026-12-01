@@ -1,0 +1,11 @@
+---
+// The holmes mark: three lines of a trace, the last one checked. Drawn in the accent, so it follows the theme.
+interface Props { size?: number }
+const { size = 28 } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect width="32" height="32" rx="7" fill="var(--color-accent)" />
+  <rect x="7" y="8" width="18" height="3" rx="1.5" fill="var(--color-accent-ink)" />
+  <rect x="7" y="14.5" width="12" height="3" rx="1.5" fill="var(--color-accent-ink)" />
+  <path d="M7.5 22.5l3 3 6-6.5" fill="none" stroke="var(--color-accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

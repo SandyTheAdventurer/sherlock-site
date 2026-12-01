@@ -1,0 +1,54 @@
+---
+// The roadmap: Release 1's steps as a path lit up to the one in progress, then Release 2's plan.
+import Base from "../../layouts/Base.astro";
+import roadmap from "../../data/roadmap.json";
+import release2 from "../../data/release2.json";
+import { site, u, STATE } from "../../lib";
+const steps = roadmap as any[];
+const r2 = release2 as any[];
+const activeAt = Math.max(0, steps.findIndex((s) => s.status === "active"));
+const name = (s: any) => String(s.name).replace(/\s*\(Release 1\)\s*$/, "");
+const kind = (s: any) => (["done", "passed"].includes(s.status) ? "done" : s.status === "rerouted" ? "rerouted" : s.status === "active" ? "active" : "ahead");
+const passed = steps.filter((s) => kind(s) === "done").length;
+---
+<Base title="Roadmap" page="roadmap" description={`${site.model_name}'s roadmap: Release 1, step by step, and the plan for Release 2.`}>
+  <main id="main" class="page">
+    <header class="container page-head">
+      <h1>Most of the road is ahead.</h1>
+      <p class="lead">Release 1 is {steps.length} steps; {passed} are behind him. A step counts only when it clears a bar fixed before it started.</p>
+    </header>
+
+    <section class="container block" aria-labelledby="r1-h">
+      <div class="block-head"><h2 id="r1-h">Release 1</h2></div>
+      <ol class="road">
+        {steps.map((s, i) => (
+          <li class={`step ${kind(s)}`} aria-current={i === activeAt ? "step" : undefined}>
+            <span class="node" aria-hidden="true"></span>
+            <div class="step-top">
+              <h3>{name(s)}</h3>
+              <span class={`state ${kind(s)}`}>{STATE[s.status] ?? s.status}</span>
+            </div>
+            {(s.note || s.what) && <p>{s.note || s.what}</p>}
+            {s.bar && <p class="bar-line"><span>Done when</span> {s.bar}</p>}
+            {s.cases?.length > 0 && <p class="ev">Evidence: {s.cases.map((n: number, j: number) => <>{j > 0 && ", "}<a href={u(`casebook/${n}/`)}>case {n}</a></>)}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="container block" aria-labelledby="r2-h">
+      <div class="block-head">
+        <h2 id="r2-h">Release 2, planned</h2>
+        <p>Holmes learns from the checker, not from traces: problems he must solve himself, with the referee as the only judge. Nothing here has started.</p>
+      </div>
+      <ol class="plan">
+        {r2.map((s) => (
+          <li>
+            <span class="ln">{s.id}</span>
+            <div><h3>{s.name}</h3><p>{s.what}</p><p class="bar-line"><span>Done when</span> {s.bar}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</Base>

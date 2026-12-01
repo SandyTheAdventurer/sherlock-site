@@ -1,0 +1,56 @@
+[
+ {
+  "id": "1",
+  "name": "Calculation",
+  "what": "The equations scratchstore (parked entry below): Holmes holds and works with expressions, one checkable line at a time",
+  "bar": "Near-perfect checked calculations on held-out ones (bar set later)"
+ },
+ {
+  "id": "2",
+  "name": "Mathematics and physics",
+  "what": "First experiment: Holmes trained from the checker against Holmes trained from traces, same compute (entry below). Integrals and differential equations; physics problems set up from laws in the store (pick the law, write the equation, solve it, read the answer back as a quantity); search with backtracking; approximation and estimation; numerical simulation as a tool",
+  "bar": "(a) On hard problems from a source never trained on (textbook exercise lists, never our generator), more checked answers than SymPy at the same time limit; (b) chemistry held out entirely (rate laws and equilibrium use the same equations as physics): on it, within a few points of the trained areas; (c) the checker-trained Holmes beats the trace-trained one (margins set later)"
+ },
+ {
+  "id": "3",
+  "name": "Lemma store",
+  "what": "Holmes keeps what he proves and reuses it (Phase 3c, parked until now)",
+  "bar": "With it, clearly more hard problems solved than without, at the same budget"
+ },
+ {
+  "id": "4",
+  "name": "English",
+  "what": "Wiggins plans an English question into Baker questions, Holmes proves each, Wiggins answers only from proved lines",
+  "bar": "English questions within a few points of the same problems in Baker, on a held-out source"
+ },
+ {
+  "id": "5",
+  "name": "Rediscovery",
+  "what": "The rediscovery benchmark (parked entry below), brought into R2: Holmes gets a store cut off at a date and a goal that was reached after it, and must reach the goal by reasoning, asking and experimenting in a simulator. The example and end goal: the 1969 Moon landing, a rocket put on the Moon (and back) as in 1969 from a store holding only what was known before, with the trajectory, staging and guidance worked out and judged by a simulator. Smaller historical goals first, each with a store cut off before it was reached. Includes picking up a new pattern from examples given in the prompt",
+  "bar": "Reaches held-out goals in the simulator from the cut-off store, where the script's search runs out at the same budget (bar set later)"
+ },
+ {
+  "id": "6",
+  "name": "Code",
+  "what": "The code world, the interpreter as checker and tool, debugging (finding a bug is hard, checking a fix is running the tests)",
+  "bar": "Bar set later. Split rule: if mathematics and physics drop by more than the gap between seeds once code is added, or code scores clearly below a code-only model of the same size (one extra run), code becomes its own model, started from Holmes's weights"
+ },
+ {
+  "id": "7",
+  "name": "Reading material",
+  "what": "Wiggins turns a new textbook chapter into store rules, spot-checked",
+  "bar": "On a held-out chapter, within a few points of a hand-built store"
+ },
+ {
+  "id": "8",
+  "name": "Learned Moriarty",
+  "what": "Phase 4, moved here: warm-up by imitating the programmed generator, then RL against a frozen Holmes with the script as referee; penalty for invalid problems, reward when Holmes fails, bonus when the script's search runs out although a checkable answer exists; a league of past versions",
+  "bar": "(a) Holmes trained against Moriarty beats Holmes without on held-out hard problems by more than the gap between seeds; (b) on problems where the script's search runs out, Holmes finds checked answers at the same budget"
+ },
+ {
+  "id": "9",
+  "name": "Final test: HLE",
+  "what": "Humanity's Last Exam, run once at the end, under the same rules as MMLU-Pro",
+  "bar": "Subset fixed by subject name before any question is read: mathematics, physics, chemistry, plus computer science if step 6 passes; text-only questions. The bar is fixed before any question is read and must be able to fail (HLE is built for frontier models, so a raw score near zero would say nothing)"
+ }
+]

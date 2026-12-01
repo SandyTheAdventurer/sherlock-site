@@ -1,82 +1,109 @@
 ---
+// The intro: what Holmes is in one line, a saved solve replaying line by line, the way into the chat, and the pages.
 import Base from "../layouts/Base.astro";
-import TraceStack from "../components/home/TraceStack.astro";
-import StoreStack from "../components/home/StoreStack.astro";
-import Casebook from "../components/home/Casebook.astro";
-import Road from "../components/home/Road.astro";
-import Close from "../components/home/Close.astro";
-import "../styles/trace.css";
 import examples from "../data/examples.json";
-import { API, site, paramsShort } from "../lib";
+import roadmap from "../data/roadmap.json";
+import results from "../data/results.json";
+import store from "../data/store.json";
 import { traceHtml, type Solution } from "../scripts/trace";
+import { site, u, paramsShort, SAY } from "../lib";
 
-type Example = Solution & { title: string; blurb?: string; facts: string[]; question: string; hero?: boolean };
-const ex = examples as unknown as Example[];
-const ok = (e: Example) => e.answer === e.truth && e.valid;
-// The case the console opens on: the first one marked for the hero that the model solved with every line valid.
-const demo = Math.max(0, ex.findIndex((e) => e.hero && ok(e)));
-const caseText = (e: Example) => {
-  const q = e.question.trim().replace(/^is\s+/i, "").replace(/\s*\?$/, "");
-  return [...e.facts.map((f) => f.trim().replace(/\s*\.$/, "")), `is ${q} ?`].join("\n");
-};
-const note = (e: Example) => `${e.blurb ?? ""} ${ok(e) ? "Solved, every line checks." : e.answer !== e.truth ? "Holmes got this one wrong." : "Right answer, but a line fails the check."}`.trim();
+const hero = (examples as any[]).filter((e) => e.hero && e.answer === e.truth && e.valid);
+const first = hero.find((e) => e.title === "The sleeping bear") ?? hero[0];
+const reel = [first, ...hero.filter((e) => e !== first)];
+const rules = Object.values(store.subjects as Record<string, string[]>).reduce((n, r) => n + r.length, 0);
+const shelves = Object.keys(store.subjects).length;
+const now = (roadmap as any[]).find((s) => s.status === "active");
+const latest = (results as any).models[0];
+const v = site.verdicts;
+const steps = (s: Solution) => s.lines.filter((l) => l.kind === "step").length;
+const asks = (s: Solution) => s.lines.filter((l) => l.kind === "ask").length;
+const model = (first.model || "").replace("runs/", "");
+
+const pages = [
+  { href: "how-it-works/", name: "How it works", fact: `Baker, the referee and the store: why a ${paramsShort} model can show every step.` },
+  { href: "results/", name: "Results", fact: `The latest model, ${latest.name}, against every bar. Training curves, model cards and failures.` },
+  { href: "casebook/", name: "Casebook", fact: `${site.cases.length} experiments as they landed: ${v.pass} passed, ${v.fail} failed, ${v.mixed} mixed, ${v.finding} findings.` },
+  { href: "roadmap/", name: "Roadmap", fact: `Now: ${String(now?.name ?? "").replace(/\s*\(Release 1\)/, "").toLowerCase()}. Release 2 is planned in full.` },
+  { href: "store/", name: "Store", fact: `${rules} rules on ${shelves} shelves. Every one is a line he can look up.` },
+];
 ---
-<Base home>
-  <main>
-    <section class="hero" id="try" aria-labelledby="hero-h">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1 id="hero-h">holmes <span class="verb">reasons</span>.<br />he doesn’t remember.</h1>
-          <p class="lead">A {paramsShort}-parameter model, trained from scratch, that shows every checked step.</p>
-          <div class="actions">
-            <a class="btn btn--secondary" href="#casebook">read the casebook</a>
-          </div>
-        </div>
-
-        <div class="console" id="console" data-api={API}>
-          <div class="cases" role="group" aria-label="Saved cases">
-            {ex.map((e, i) => (
-              <button type="button" class="case-pill" data-example={i} aria-pressed={i === demo ? "true" : "false"} title={note(e)}>{e.title}{!ok(e) && <span class="miss">{e.answer !== e.truth ? "wrong" : "slip"}</span>}</button>
-            ))}
-          </div>
-          <div class="out" id="out" aria-live="polite">
-            <div class="out-tools">
-              <span class="readout" id="source">saved solve of {(ex[demo].model || "").replace("runs/", "")}</span>
-              <div class="layers" role="group" aria-label="View">
-                <button type="button" data-layer="english" aria-pressed="true">english</button>
-                <button type="button" data-layer="words" aria-pressed="false">your words</button>
-                <button type="button" data-layer="holmes" aria-pressed="false">holmes’s words</button>
-                <button type="button" data-layer="slots" aria-pressed="false">model’s view</button>
-              </div>
-            </div>
-            <div class="trace" id="trace-out" set:html={traceHtml(ex[demo], "english")}></div>
-          </div>
-          <form class="composer" id="composer" autocomplete="off">
-            <label class="visually-hidden" for="input">Your case: facts, one a line, then a yes-or-no question</label>
-            <textarea id="input" name="case" rows="3" spellcheck="false" placeholder={"rex is-dog\nrex not barks\nis rex breathes-air ?"}>{caseText(ex[demo])}</textarea>
-            <div class="composer-row">
-              <span class="uplink readout" id="uplink" data-state="wait" role="status">connecting to the laptop</span>
-              <span class="solve-side">
-                <kbd>ctrl ↵</kbd>
-                <button class="btn btn--primary" type="submit" id="send">solve</button>
-              </span>
-            </div>
-          </form>
+<Base>
+  <main id="main" class="intro">
+    <section class="container hero" aria-labelledby="hero-h">
+      <h1 id="hero-h">Every step of his reasoning, checked.</h1>
+      <div class="hero-foot">
+        <p class="lead">Holmes is a {paramsShort} model from scratch. He looks facts up and never memorises them.</p>
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href={u("chat/")}>Talk to Holmes</a>
+          <a class="btn btn--secondary btn--lg" href={u("how-it-works/")}>How it works</a>
         </div>
       </div>
     </section>
 
-    <TraceStack />
-    <StoreStack />
-    <Casebook />
-    <Road />
-    <Close />
+    <section class="container reel" aria-labelledby="reel-h" data-reel>
+      <div class="reel-head">
+        <h2 id="reel-h" class="reel-title"><span data-reel-title>{first.title}</span></h2>
+        <button type="button" class="btn btn--ghost btn--sm reel-pause" data-reel-pause hidden aria-pressed="false">Pause</button>
+        <p class="reel-meta" data-reel-meta>Saved solve by {model}: {SAY[first.answer]}, {steps(first)} step{steps(first) === 1 ? "" : "s"}, {asks(first)} lookup{asks(first) === 1 ? "" : "s"}, every line checked by the referee.</p>
+      </div>
+      <div class="reel-body" id="reel" set:html={traceHtml(first, "english")} />
+      <script type="application/json" id="reel-data" set:html={JSON.stringify(reel)} />
+    </section>
+
+    <section class="container index" aria-labelledby="index-h">
+      <h2 id="index-h" class="visually-hidden">Inside the project</h2>
+      <ol class="index-list">
+        {pages.map((p, i) => (
+          <li>
+            <a href={u(p.href)}>
+              <span class="ln" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="nm">{p.name}</span>
+              <span class="fact">{p.fact}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
   </main>
-
-  <script type="application/json" id="examples-data" set:html={JSON.stringify(ex)}></script>
-  <div id="boot" data-demo={demo} hidden></div>
+  <script>
+    import { renderTrace, wireMore, type Solution } from "../scripts/trace";
+    wireMore();
+    const SAY: Record<string, string> = { true: "Yes", false: "No", unknown: "Can’t tell" };
+    const root = document.getElementById("reel");
+    const reel: (Solution & { title: string })[] = JSON.parse(document.getElementById("reel-data")?.textContent || "[]");
+    const title = document.querySelector("[data-reel-title]");
+    const meta = document.querySelector("[data-reel-meta]");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pauseBtn = document.querySelector<HTMLButtonElement>("[data-reel-pause]");
+    let paused = false;
+    if (root && reel.length && !reduce) {
+      let i = 0;
+      let player: ReturnType<typeof renderTrace> | null = null;
+      if (pauseBtn) {
+        pauseBtn.hidden = false;
+        pauseBtn.addEventListener("click", () => {
+          paused = !paused;
+          pauseBtn.setAttribute("aria-pressed", String(paused));
+          pauseBtn.textContent = paused ? "Play" : "Pause";
+          if (paused) player?.stop(); else play();
+        });
+      }
+      const play = async () => {
+        if (paused) return;
+        const s = reel[i % reel.length];
+        if (title) title.textContent = s.title;
+        const n = (k: string) => s.lines.filter((l) => l.kind === k).length;
+        if (meta) meta.textContent = `Saved solve by ${(s.model || "").replace("runs/", "")}: ${SAY[s.answer ?? ""] ?? "no answer"}, ${n("step")} step${n("step") === 1 ? "" : "s"}, ${n("ask")} lookup${n("ask") === 1 ? "" : "s"}, every line checked by the referee.`;
+        const p = (player = renderTrace(root, s, { layer: "english", animate: true }));
+        await p.done;
+        if (paused || player !== p) return;
+        await new Promise((r) => setTimeout(r, 5200));
+        if (paused || player !== p) return;
+        i++;
+        play();
+      };
+      setTimeout(play, 400);
+    }
+  </script>
 </Base>
-
-<script>
-  import "../scripts/app";
-</script>
