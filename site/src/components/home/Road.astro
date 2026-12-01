@@ -1,0 +1,44 @@
+---
+// The road to release 1: the roadmap as a path, lit in brass up to the step in progress, then what that step is.
+import roadmap from "../../data/roadmap.json";
+import { site, u } from "../../lib";
+const steps = roadmap as any[];
+const activeAt = Math.max(0, steps.findIndex((s) => s.status === "active"));
+const now = steps[activeAt];
+const next = steps[activeAt + 1];
+const name = (s: any) => String(s.name).replace(/\s*\(Release 1\)\s*$/, "");
+const kind = (s: any) => (s.status === "done" || s.status === "passed" ? "done" : s.status === "rerouted" ? "rerouted" : s.status === "active" ? "active" : "ahead");
+const state = (s: any) => ({ done: "done", passed: "passed", rerouted: "rerouted", active: "in progress", next: "next", planned: "planned" } as Record<string, string>)[s.status] ?? s.status;
+---
+<section class="section" id="roadmap" aria-labelledby="road-h">
+  <div class="container">
+    <div class="head-block">
+      <h2 id="road-h">most of the road is ahead.</h2>
+      <p class="lead">Release 1 is ten steps. A step counts when it clears a bar fixed before it started.</p>
+    </div>
+
+    <ol class="road">
+      {steps.map((s, i) => (
+        <li class={`${kind(s)} ${i < activeAt ? "lit" : ""} ${i >= activeAt ? "ahead" : ""}`} aria-current={i === activeAt ? "step" : undefined}>
+          <span class="node" aria-hidden="true"></span>
+          <span class="name">{name(s)}</span>
+          <span class="state">{state(s)}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="now">
+      <div>
+        <h3>now: {name(now).toLowerCase()}</h3>
+        <p>{now.note}</p>
+      </div>
+      <dl>
+        <div><dt>done when</dt><dd>{now.bar}</dd></div>
+        {next && <div><dt>then</dt><dd>{next.note || name(next)}</dd></div>}
+        {now.cases?.length > 0 && (
+          <div><dt>the evidence so far</dt><dd>{now.cases.map((n: number, i: number) => <>{i > 0 && ", "}<a href={u(`casebook/${n}/`)}>case {n}</a></>)}</dd></div>
+        )}
+      </dl>
+    </div>
+  </div>
+</section>

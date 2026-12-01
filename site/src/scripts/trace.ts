@@ -42,7 +42,7 @@ function blocks(lines: Line[]): Block[] {
 
 const SHOWN = 3;
 
-function blockHtml(b: Block, layer: Layer, stepNo: number): string {
+function blockHtml(b: Block, layer: Layer, stepNo: number, checked = false, right = true): string {
   if (b.type === "ask") {
     const more = b.got.length - SHOWN;
     const gots = b.got.map((g, i) =>
@@ -50,18 +50,18 @@ function blockHtml(b: Block, layer: Layer, stepNo: number): string {
     const none = b.got.length === 0 ? '<li class="none">nothing on this</li>' : "";
     return `<div class="b ask">
       <div class="who">Holmes asks</div>
-      <div class="q">${layer === "english" ? "" : '<span class="verb">ask rules</span> '}<b>${show(b.ask, layer, layer === "slots" ? null : "ask")}</b></div>
+      <div class="q">${layer === "english" || layer === "slots" ? "" : '<span class="verb-ask">ask rules</span> '}<b>${show(b.ask, layer, layer === "slots" ? null : "ask")}</b></div>
       <div class="store"><div class="who s">The store returns ${b.got.length || "no"} rule${b.got.length === 1 ? "" : "s"}</div>
         <ul>${gots}${none}</ul>
         ${more > 0 ? `<button type="button" class="more" aria-expanded="false">Show ${more} more</button>` : ""}
       </div></div>`;
   }
   if (b.type === "step")
-    return `<div class="b step"><span class="no">${stepNo}</span><span class="t">${show(b.line, layer)}</span></div>`;
+    return `<div class="b step"><span class="no">${stepNo}</span><span class="t">${show(b.line, layer)}</span>${checked ? '<span class="ck">checks</span>' : ""}</div>`;
   if (b.type === "answer") {
     const a = b.line.words.replace(/^answer\s*:?\s*/, "").replace(/\s\.$/, "");
     const said = layer === "english" && b.line.english ? `<span class="said">${esc(b.line.english)}</span>` : "";
-    return `<div class="b answer ${esc(a)}"><span class="who">Answer</span><span class="stamp ${esc(a)}">${esc(a)}</span>${said}</div>`;
+    return `<div class="b answer ${esc(a)} ${right ? "right" : "wrong"}"><span class="who">Answer</span><span class="stamp ${esc(a)}">${esc(a)}</span>${said}</div>`;
   }
   return `<div class="b other">${show(b.line, layer)}</div>`;
 }
@@ -70,11 +70,39 @@ export function verdictHtml(sol: Solution): string {
   const right = sol.answer === sol.truth;
   const said = sol.answer ?? "nothing";
   return `<div class="verdict">
-    <span class="chip ${right ? "pass" : "fail"}">${right ? "✓ right" : "✗ wrong"}</span>
-    <span class="chip ${sol.valid ? "pass" : "fail"}">${sol.valid ? "✓ every line checks" : "✗ trace has errors"}</span>
-    <span class="v-text">Holmes said <b>${esc(said)}</b>; the referee derives <b>${esc(sol.truth)}</b>${sol.ms ? `, in ${sol.ms} ms` : ""}</span>
+    <div class="checks">
+      <span class="${right ? "ok" : "bad"}">${right ? "right answer" : "wrong answer"}</span>
+      <span class="${sol.valid ? "ok" : "bad"}">${sol.valid ? "every line checks" : "a line fails the check"}</span>
+    </div>
+    <span class="v-text">Holmes said <b>${esc(said)}</b>; the referee derives <b>${esc(sol.truth)}</b>${sol.ms ? `, in ${sol.ms} ms` : ""}.</span>
     ${!sol.valid && sol.errors.length ? `<details><summary>What the checker flagged</summary><ul>${sol.errors.map((e) => `<li><code>${esc(e)}</code></li>`).join("")}</ul></details>` : ""}
   </div>`;
+}
+
+/** The whole trace (or its first `visible` blocks) as HTML: used live, and at build time for the page's captures. */
+export function traceHtml(sol: Solution, layer: Layer = "english", visible = Infinity, excerpt = false): string {
+  const bl = blocks(sol.lines);
+  let step = 0;
+  const caseHtml = sol.case_lines.map((c) =>
+    `<li class="${c.kind}">${show(c, layer)}${c.kind === "question" && layer !== "slots" && layer !== "english" ? " ?" : ""}</li>`).join("");
+  const body = bl.slice(0, visible).map((b) => blockHtml(b, layer, b.type === "step" ? ++step : step, sol.valid, sol.answer === sol.truth)).join("");
+  return `<div class="tr" data-layer="${layer}">
+      <div class="case"><div class="who">The case</div><ol>${caseHtml}</ol></div>
+      <div class="lines">${body}</div>
+      ${visible >= bl.length ? verdictHtml(sol) : excerpt ? `<p class="cut">the first ${visible} of ${bl.length} moves</p>` : '<div class="thinking" aria-hidden="true"><i></i><i></i><i></i></div>'}
+    </div>`;
+}
+
+/** "Show N more" on a lookup's rules, anywhere on the page (live traces and the build-time captures). */
+export function wireMore(doc: Document = document) {
+  doc.addEventListener("click", (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>(".tr .more");
+    if (!btn) return;
+    const store = btn.closest(".store")!;
+    const open = store.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Show fewer" : `Show ${store.querySelectorAll(".extra").length} more`;
+  });
 }
 
 export interface Player { setLayer(l: Layer): void; stop(): void; done: Promise<void> }
@@ -87,27 +115,10 @@ export function renderTrace(root: HTMLElement, sol: Solution, opts: { layer?: La
   const animate = (opts.animate ?? true) && !reduce;
 
   const draw = (visible: number) => {
-    let step = 0;
-    const caseHtml = sol.case_lines.map((c) =>
-      `<li class="${c.kind}">${show(c, layer)}${c.kind === "question" && layer !== "slots" && layer !== "english" ? " ?" : ""}</li>`).join("");
-    const body = bl.slice(0, visible).map((b) => blockHtml(b, layer, b.type === "step" ? ++step : step)).join("");
-    root.innerHTML = `<div class="tr" data-layer="${layer}">
-      <div class="case"><div class="who">The case</div><ol>${caseHtml}</ol></div>
-      <div class="lines">${body}</div>
-      ${visible >= bl.length ? verdictHtml(sol) : '<div class="thinking" aria-hidden="true"><i></i><i></i><i></i></div>'}
-    </div>`;
+    root.innerHTML = traceHtml(sol, layer, visible);
     const last = root.querySelector(".lines")?.lastElementChild;
     if (animate && last) last.classList.add("fresh");
   };
-
-  root.addEventListener("click", (e) => {
-    const btn = (e.target as Element).closest<HTMLButtonElement>(".more");
-    if (!btn) return;
-    const store = btn.closest(".store")!;
-    const open = store.classList.toggle("open");
-    btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Show fewer" : `Show ${store.querySelectorAll(".extra").length} more`;
-  });
 
   let shown = animate ? 0 : bl.length;
   const done = (async () => {

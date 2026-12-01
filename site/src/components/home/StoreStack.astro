@@ -1,0 +1,104 @@
+---
+// The facts live outside him: two measured figures, the store-scale test, and the shelves themselves.
+import store from "../../data/store.json";
+import { site, u } from "../../lib";
+const subjects = Object.entries(store.subjects as Record<string, string[]>);
+const rules = subjects.reduce((n, [, r]) => n + r.length, 0);
+const STRUCT = new Set(["if", "then", "and", "not", "x", "y", "z", "."]);
+
+// The store-scale chart: the held-out shelf (brass, the line the argument rests on) against the share of lookups that
+// return the needed rule, on a log axis of store size; chance as a muted rule.
+const c = site.charts.store_scale;
+const W = 640, H = 300, L = 40, R = 104, T = 16, B = 44;
+const lx = (n: number) => Math.log10(n);
+const x0 = lx(c.lines[0]), x1 = lx(c.lines[c.lines.length - 1]);
+const X = (n: number) => L + ((lx(n) - x0) / (x1 - x0)) * (W - L - R);
+const Y = (v: number) => T + (1 - v / 100) * (H - T - B);
+const fmt = (n: number) => (n >= 1e6 ? `${n / 1e6}M` : n >= 1e3 ? `${n / 1e3}k` : `${n}`);
+const path = (vals: number[]) => vals.map((v, i) => `${i ? "L" : "M"}${X(c.lines[i]).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+const last = c.lines.length - 1;
+const series = [
+  { key: "held", name: "held-out shelf, accuracy", values: c.held, stroke: "var(--color-accent)", dash: "" },
+  { key: "recall", name: "needed rule returned", values: c.recall, stroke: "var(--color-ink-2)", dash: "4 3" },
+];
+---
+<section class="section" id="store" aria-labelledby="store-h">
+  <div class="container stack stack--wide">
+    <div class="pane">
+      <h2 id="store-h">the facts live outside him.</h2>
+      <p class="lead">Large language models store the world in their weights and reason as a side effect. Holmes is the reverse experiment.</p>
+      <p class="pane-note">No pretraining and no web text, one 4 GB laptop GPU. The weights hold only the skill of reasoning; the rules sit on shelves he looks up, where they can be read, edited and cited.</p>
+    </div>
+    <div class="captures">
+      <div class="pair">
+        <figure class="capture">
+          <div class="well figure-well">
+            <p class="big">99.8<small>%</small></p>
+            <p>of edited rules followed: change the shelf, and his answer changes with it.</p>
+          </div>
+          <figcaption>step 2, <a href={u("casebook/29/")}>case 29</a></figcaption>
+        </figure>
+        <figure class="capture">
+          <div class="well figure-well">
+            <p class="big">96.1<span class="vs">against</span>99.5</p>
+            <p>on a shelf held out of training, against the shelves he trained with.</p>
+          </div>
+          <figcaption>step 2, <a href={u("casebook/29/")}>case 29</a></figcaption>
+        </figure>
+      </div>
+
+      <figure class="capture chart">
+        <div class="well blueprint">
+          <div class="chart-key" aria-hidden="true">
+            <span class="k-held"><i></i>held-out shelf, accuracy</span>
+            <span class="k-recall"><i></i>needed rule returned</span>
+          </div>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`As the store grows from ${c.lines[0]} to ${c.lines[last].toLocaleString("en")} rules, held-out accuracy falls from ${c.held[0]}% to ${c.held[last]}%, near chance at ${c.chance}%, because the needed rule is returned only ${c.recall[last]}% of the time.`}>
+            {[0, 50, 100].map((v) => <text x={L - 10} y={Y(v) + 4} text-anchor="end">{v}%</text>)}
+            {c.lines.map((n) => <text x={X(n)} y={H - B + 22} text-anchor="middle">{fmt(n)}</text>)}
+            <text x={(L + W - R) / 2} y={H - 4} text-anchor="middle">rules in the store, log scale</text>
+            <line x1={L} x2={W - R} y1={Y(c.chance)} y2={Y(c.chance)} stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="1 4" />
+            <text x={L + 6} y={Y(c.chance) - 6}>chance, {c.chance}%</text>
+            {series.map((s) => <path d={path(s.values)} fill="none" stroke={s.stroke} stroke-width="2" stroke-dasharray={s.dash} stroke-linejoin="round" stroke-linecap="round" />)}
+            {series.map((s) => s.values.map((v, i) => (
+              <g>
+                <circle cx={X(c.lines[i])} cy={Y(v)} r="4" fill={s.stroke} stroke="var(--color-paper-2)" stroke-width="2" />
+                <circle class="dot-hit" cx={X(c.lines[i])} cy={Y(v)} r="12" tabindex="0" role="img"
+                  aria-label={`${s.name}: ${v}% with ${c.lines[i].toLocaleString("en")} rules`} data-tip={`${s.name}: ${v}% with ${c.lines[i].toLocaleString("en")} rules`} />
+              </g>
+            )))}
+            <text class="lbl-brass" x={X(c.lines[last]) + 10} y={Y(c.held[last]) - 6}>{c.held[last]}%</text>
+            <text class="lbl-end" x={X(c.lines[last]) + 10} y={Y(c.recall[last]) + 14}>{c.recall[last]}%</text>
+          </svg>
+          <details>
+            <summary>the numbers</summary>
+            <table class="data-table">
+              <thead><tr><th>rules</th><th>trained shelves</th><th>held-out shelf</th><th>rule returned</th></tr></thead>
+              <tbody>{c.lines.map((n, i) => <tr><td>{n.toLocaleString("en")}</td><td>{c.seen[i]}%</td><td>{c.held[i]}%</td><td>{c.recall[i]}%</td></tr>)}</tbody>
+            </table>
+          </details>
+        </div>
+        <figcaption><b>the store-scale test</b>: lookups stay fast, but past 20k rules the right one gets crowded out. So this store stays small and curated.</figcaption>
+      </figure>
+
+      <figure class="capture">
+        <div class="well">
+          <div class="shelf-tools">
+            <label for="store-search">{rules} rules on {subjects.length} shelves. Click a word to add it to your case.</label>
+            <input class="search" id="store-search" type="search" placeholder="mammal, rust, contract" autocomplete="off" />
+            <p class="added" id="store-added" aria-live="polite"></p>
+          </div>
+          <div class="shelves" id="shelves">
+            {subjects.map(([name, list]) => (
+              <details class="shelf">
+                <summary><span class="nm">{name}</span><span class="n">{list.length}</span></summary>
+                <ul>{list.map((r) => <li data-r={r}>{r.split(" ").map((w) => STRUCT.has(w) ? <span class="sw">{w} </span> : <><button type="button" class="w">{w}</button>{" "}</>)}</li>)}</ul>
+              </details>
+            ))}
+          </div>
+        </div>
+        <figcaption><b>the shelves</b> behind this page, linted for contradictions</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -2,16 +2,18 @@
 import "../styles/global.css";
 import { u, site, paramsShort } from "../lib";
 
-interface Props { title?: string; description?: string; back?: boolean }
-const { title, back = false, description = `${site.model_name}: a ${paramsShort}-parameter reasoning model trained from scratch. It looks up what it knows and shows every step. Pose it a case.` } = Astro.props;
-const fullTitle = title ? `${title} · ${site.model_name}` : `${site.model_name} · reasoning first`;
+interface Props { title?: string; description?: string; home?: boolean }
+const { title, home = false, description = `${site.model_name}: a ${paramsShort}-parameter reasoning model trained from scratch. It keeps no facts in its weights, asks a store, and shows every checked step.` } = Astro.props;
+const fullTitle = title ? `${title}, ${site.model_name}` : `${site.model_name}, a model that reasons`;
+// On the home page the section links stay on the page; elsewhere they lead back to it.
+const at = (id: string) => (home ? `#${id}` : u(`#${id}`));
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0a0b10" />
+  <meta name="theme-color" content="#120f1d" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta property="og:title" content={fullTitle} />
@@ -19,23 +21,53 @@ const fullTitle = title ? `${title} · ${site.model_name}` : `${site.model_name}
   <link rel="icon" href={u("favicon.svg")} type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style is:global>html, body { overflow-x: clip; }</style>
 </head>
 <body>
-  {back && (
-    <header class="backbar">
-      <a href={u("")} class="home"><span class="mark" aria-hidden="true"></span>{site.model_name}<small>part of {site.project_name}</small></a>
-      <a href={u("#casebook")} class="btn ghost">← Casebook</a>
-    </header>
-  )}
+  <header class="mast">
+    <div class="container mast-in">
+      <nav class="mast-l" aria-label="How it works">
+        <a href={at("trace")}>the trace</a>
+        <a href={at("store")}>the store</a>
+      </nav>
+      <a class="wordmark" href={u("")} aria-label={`${site.model_name}, home`}>holmes</a>
+      <nav class="mast-r" aria-label="The research">
+        <a href={at("casebook")}>casebook</a>
+        <a href={at("roadmap")}>roadmap</a>
+      </nav>
+    </div>
+  </header>
+
   <slot />
+
+  <footer class="foot">
+    <div class="container">
+      <blockquote class="attic">
+        <p>“I consider that a man’s brain originally is like a little empty attic, and you have to stock it with such furniture as you choose.”</p>
+        <cite>Sherlock Holmes, in <span class="work">A Study in Scarlet</span>, 1887</cite>
+      </blockquote>
+      <div class="foot-row">
+        <nav class="foot-links" aria-label="Footer">
+          <a href={at("try")}>try a case</a>
+          <a href={at("trace")}>the trace</a>
+          <a href={at("store")}>the store</a>
+          <a href={at("casebook")}>casebook</a>
+          <a href={at("roadmap")}>roadmap</a>
+        </nav>
+        <p class="colophon">
+          {site.model_name} is part of {site.project_name}. Synced {site.synced} from research commit <code>{site.research_commit}</code>, {site.commits} commits in. Results are from one seed unless a case says otherwise.
+        </p>
+      </div>
+    </div>
+  </footer>
+
   <div class="tip" role="tooltip" id="tip"></div>
   <script>
-    // One tooltip for every [data-tip] element (chart marks, verdict cells).
+    // One tooltip for every [data-tip] element (chart marks): no delay on focus, a short wait on hover.
     const tip = document.getElementById("tip")!;
-    const show = (e: Event) => {
-      const el = (e.target as Element).closest?.("[data-tip]");
-      if (!el) return;
+    let timer = 0;
+    const place = (el: Element) => {
       tip.textContent = el.getAttribute("data-tip");
       tip.classList.add("on");
       const r = el.getBoundingClientRect();
@@ -43,18 +75,14 @@ const fullTitle = title ? `${title} · ${site.model_name}` : `${site.model_name}
       const y = r.top - tip.offsetHeight - 8 < 8 ? r.bottom + 8 : r.top - tip.offsetHeight - 8;
       tip.style.left = `${x}px`; tip.style.top = `${y}px`;
     };
-    const hide = (e: Event) => { if ((e.target as Element).closest?.("[data-tip]")) tip.classList.remove("on"); };
-    document.addEventListener("pointerover", show);
-    document.addEventListener("focusin", show);
+    document.addEventListener("pointerover", (e) => {
+      const el = (e.target as Element).closest?.("[data-tip]");
+      if (el) { clearTimeout(timer); timer = window.setTimeout(() => place(el), 300); }
+    });
+    document.addEventListener("focusin", (e) => { const el = (e.target as Element).closest?.("[data-tip]"); if (el) place(el); });
+    const hide = (e: Event) => { if ((e.target as Element).closest?.("[data-tip]")) { clearTimeout(timer); tip.classList.remove("on"); } };
     document.addEventListener("pointerout", hide);
     document.addEventListener("focusout", hide);
   </script>
 </body>
 </html>
-
-<style>
-  .backbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(10, 11, 16, .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
-  .home { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 1.25rem/1 var(--display); }
-  .home small { color: var(--ink-3); font: 400 .8rem var(--sans); }
-  .mark { width: 14px; height: 14px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
-</style>

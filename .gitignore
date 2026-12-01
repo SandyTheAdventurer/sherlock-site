@@ -4,3 +4,6 @@ site/.astro/
 **/__pycache__/
 .env
 *.log
+
+# Hallmark design-lint records
+.hallmark/

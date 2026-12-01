@@ -1,0 +1,51 @@
+---
+// The casebook: an index of the research's chapters with their verdicts, the latest case leading.
+import { site, u } from "../../lib";
+const cases = site.cases;
+const latest = cases[cases.length - 1];
+const chapters = site.chapters.map((ch: any, i: number) => {
+  const next = site.chapters[i + 1];
+  const own = cases.filter((c) => c.chapter === ch.id);
+  const count = (v: string) => own.filter((c) => c.verdict === v).length;
+  const lastN = own.length ? own[own.length - 1].n : ch.from;
+  return { ...ch, to: next ? next.from - 1 : lastN, n: own.length, pass: count("pass"), fail: count("fail"), mixed: count("mixed"), finding: count("finding") };
+});
+const v = site.verdicts;
+const chTitle = (id: string) => site.chapters.find((c: any) => c.id === id)?.title ?? "";
+---
+<section class="section" id="casebook" aria-labelledby="casebook-h">
+  <div class="container">
+    <div class="head-block">
+      <h2 id="casebook-h">{cases.length} experiments, failures included.</h2>
+      <p class="lead">Every result goes in as it lands: {v.pass} passed, {v.fail} failed, {v.mixed} mixed, {v.finding} findings.</p>
+    </div>
+
+    <a class="cb-lead" href={u(`casebook/${latest.n}/`)}>
+      <span class="cb-meta">
+        <span class="label">case {latest.n}</span>
+        <span class={`verdict-word ${latest.verdict}`}>{latest.verdict}</span>
+        <time class="label" datetime={latest.date}>{latest.date}</time>
+      </span>
+      <span>
+        <h3>{latest.title}</h3>
+        <p>{latest.summary}</p>
+      </span>
+    </a>
+
+    <ol class="chapters">
+      {chapters.map((ch) => (
+        <li class="chapter-row">
+          <span class="label">cases {ch.from} to {ch.to}</span>
+          <h3><a href={u(`casebook/#${ch.id}`)}>{ch.title}</a></h3>
+          <span class="tally">
+            {ch.pass > 0 && <span class="pass"><b>{ch.pass}</b> passed</span>}
+            {ch.fail > 0 && <span class="fail"><b>{ch.fail}</b> failed</span>}
+            {ch.mixed > 0 && <span><b>{ch.mixed}</b> mixed</span>}
+            {ch.finding > 0 && <span><b>{ch.finding}</b> {ch.finding === 1 ? "finding" : "findings"}</span>}
+          </span>
+        </li>
+      ))}
+    </ol>
+    <p class="cb-all"><a class="btn btn--secondary" href={u("casebook/")}>all {cases.length} cases</a></p>
+  </div>
+</section>

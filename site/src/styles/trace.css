@@ -1,86 +1,90 @@
-/* A trace as a deduction wire: one rail down Holmes's reasoning. Store lookups hang off it as cyan nodes with the
-   rules they returned (cyan is always the store); steps are numbered yellow nodes (they are a sequence); the verdict
-   stamp ends the wire in its own colour. Baker layers are monospace (the model's language); English is the body face. */
-.tr { font-family: var(--mono); font-size: .82rem; line-height: 1.6; --rail: 11px; --gut: 30px; }
-.tr .who { font: 600 .85rem/1.2 var(--sans); color: var(--ink-3); margin-bottom: 4px; }
-.tr .sw { color: var(--ink-3); }
+/* A trace as a deduction wire: one brass line down Holmes's reasoning. Each lookup hangs off it as a hollow node with
+   the rules the store returned in a hairline well; each step is a numbered node on the wire; the answer ends it in its
+   verdict colour. Baker (the model's own language) is mono; the English view is the body face. Tokens only. */
+.tr { --rail: 10px; --gut: var(--space-xl); font: 400 var(--text-xs)/1.65 var(--font-outlier); color: var(--color-ink-2); }
+.tr .who { font: 400 var(--text-xs)/1.3 var(--font-body); color: var(--color-muted); text-transform: lowercase; margin-bottom: var(--space-2xs); }
+.tr .sw { color: var(--color-muted); }
 
-.tr .case { padding: 10px 14px; border-left: 2px solid var(--yellow); background: var(--yellow-soft); margin-bottom: 14px; }
-.tr .case .who { color: var(--yellow); }
+.tr .case { padding-bottom: var(--space-md); margin-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .tr .case ol { list-style: none; margin: 0; padding: 0; }
-.tr .case li { overflow-wrap: anywhere; }
-.tr .case li.question { color: var(--yellow); font-weight: 600; margin-top: 2px; }
+.tr .case li { color: var(--color-ink); overflow-wrap: anywhere; }
+.tr .case li.question { color: var(--color-ink); margin-top: var(--space-2xs); }
 
-/* the rail */
-.tr .lines { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: var(--gut); }
-.tr .lines:not(:empty)::before {
-  content: ""; position: absolute; left: var(--rail); top: 8px; bottom: 8px; width: 2px;
-  background: linear-gradient(var(--line-2), var(--line-2) calc(100% - 24px), transparent);
-}
+/* the wire */
+.tr .lines { position: relative; display: grid; gap: var(--space-sm); padding-left: var(--gut); }
+.tr .lines:not(:empty)::before { content: ""; position: absolute; left: var(--rail); top: var(--space-xs); bottom: var(--space-xs); width: var(--rule-hair); background: var(--color-accent); }
 .tr .b { position: relative; overflow-wrap: anywhere; }
-.tr .b.fresh { animation: tr-in .3s ease both; }
-@keyframes tr-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.tr .b.fresh { animation: tr-in var(--dur-long) var(--ease-out) both; }
+@keyframes tr-in { from { opacity: 0; transform: translateY(4px); } }
 
-/* a lookup: a cyan node on the rail, the question beside it, the store's rules branching off */
+/* a lookup: a hollow node, the question, the store's rules in a well */
 .tr .ask::before {
-  content: ""; position: absolute; left: calc(var(--rail) + 1px - var(--gut) - 5px); top: 6px; width: 10px; height: 10px;
-  background: var(--bg-2); border: 2px solid var(--cyan); transform: rotate(45deg);
+  content: ""; position: absolute; top: 5px; left: calc(var(--rail) - var(--gut) - 4px); width: 9px; height: 9px;
+  border-radius: 50%; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-accent);
 }
-.tr .ask .who { color: var(--ink-2); }
-.tr .ask .q .verb { color: var(--ink-3); }
-.tr .ask .q b { color: var(--ink); font-weight: 500; }
-.tr .store { position: relative; margin: 6px 0 0; padding: 7px 12px; border-left: 2px solid var(--cyan); background: var(--cyan-soft); }
-.tr .store .who.s { color: var(--cyan); font-weight: 500; }
+.tr .ask .q { color: var(--color-ink); }
+.tr .ask .q .verb-ask { color: var(--color-muted); }
+.tr .ask .q b { font-weight: 400; }
+.tr .store { margin-top: var(--space-xs); padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md); border-left: var(--rule-hair) solid var(--color-rule-2); }
 .tr .store ul { margin: 0; padding: 0; list-style: none; }
-.tr .store li { color: var(--ink-2); }
+.tr .store li { color: var(--color-ink-2); }
 .tr .store li.extra { display: none; }
 .tr .store.open li.extra { display: list-item; }
-.tr .store li.none { color: var(--ink-3); font-style: italic; }
-.tr .more { margin-top: 3px; background: none; border: 0; color: var(--cyan); font: 500 .8rem var(--sans); cursor: pointer; padding: 2px 0; }
-.tr .more:hover { text-decoration: underline; }
+.tr .store li.none { color: var(--color-muted); }
+.tr .more { margin-top: var(--space-2xs); min-height: 28px; padding: 0; border: 0; background: none; color: var(--color-ink-2); font: 400 var(--text-xs) var(--font-body); text-transform: lowercase; text-decoration: underline; text-decoration-color: var(--color-rule-2); cursor: pointer; }
+.tr .more:hover { text-decoration-color: var(--color-accent); color: var(--color-ink); }
+.tr .more:active { color: var(--color-accent); }
+.tr .more:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* a step: the number sits on the rail, the line beside it */
-.tr .step { padding: 6px 10px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--ink); }
+/* a step: its number on the wire */
+.tr .step { color: var(--color-ink); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
+.tr .step .ck { flex: none; font: 400 var(--text-xs)/1 var(--font-outlier); color: var(--color-live); }
 .tr .step .no {
-  position: absolute; left: calc(var(--rail) + 1px - var(--gut) - 11px); top: 5px; width: 22px; height: 20px;
-  display: grid; place-items: center; background: var(--yellow); color: #000;
-  font: 700 .72rem/1 var(--sans); font-variant-numeric: tabular-nums; clip-path: var(--chamfer-sm);
+  position: absolute; top: 0; left: calc(var(--rail) - var(--gut) - 10px); width: 21px; height: 21px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-accent);
+  font: 400 11px/1 var(--font-outlier); color: var(--color-accent);
 }
 
-/* the verdict: the wire ends in its colour */
-.tr .answer { display: flex; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; --v: var(--red); }
-.tr .answer.true { --v: var(--mint); }
-.tr .answer.unknown { --v: var(--ink-2); }
-.tr .answer::before {
-  content: ""; position: absolute; left: calc(var(--rail) + 1px - var(--gut) - 7px); top: 13px; width: 14px; height: 14px;
-  background: var(--v); box-shadow: 0 0 10px var(--v);
+/* the answer: the wire ends in its verdict */
+.tr .answer { --v: var(--verdict-false); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); margin-top: var(--space-2xs); }
+.tr .answer.right { --v: var(--verdict-true); }
+.tr .answer::before { content: ""; position: absolute; top: 10px; left: calc(var(--rail) - var(--gut) - 6px); width: 13px; height: 13px; border-radius: 50%; background: var(--v); }
+.tr .answer.wrong::before { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-ink-2); }
+.tr .answer .who { margin: 0; }
+.tr .stamp { font: 400 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--v); text-transform: lowercase; }
+.tr .answer .said { flex-basis: 100%; color: var(--color-ink); font: 400 var(--text-md)/1.5 var(--font-body); }
+
+.tr .other { color: var(--color-muted); }
+.tr .cut { margin-top: var(--space-md); padding-left: var(--gut); font: 400 var(--text-xs)/1.4 var(--font-body); color: var(--color-muted); }
+
+/* the referee's verdict */
+.tr .verdict { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-xs); font: 400 var(--text-sm)/1.5 var(--font-body); }
+.tr .verdict .checks { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.tr .verdict .ok { color: var(--color-success); }
+.tr .verdict .bad { color: var(--color-ink); }
+.tr .verdict .v-text { color: var(--color-ink-2); }
+.tr .verdict .v-text b { color: var(--color-ink); font-weight: 500; }
+.tr .verdict details { color: var(--color-ink-2); }
+.tr .verdict summary { cursor: pointer; color: var(--color-muted); }
+.tr .verdict summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.tr .verdict ul { margin: var(--space-xs) 0 0; padding-left: var(--space-lg); }
+
+.tr .thinking { display: flex; gap: var(--space-2xs); padding: var(--space-xs) 0; }
+.tr .thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); animation: tr-dot 1.2s var(--ease-in-out) infinite; }
+.tr .thinking i:nth-child(2) { animation-delay: 0.2s; }
+.tr .thinking i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tr-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+/* English: sentences, so the body face */
+.tr[data-layer="english"] { font: 400 var(--text-md)/1.55 var(--font-body); }
+.tr[data-layer="english"] .step .no { top: 1px; }
+.tr[data-layer="english"] .ask::before { top: 7px; }
+.tr[data-layer="english"] .store li { font-size: var(--text-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tr .b.fresh, .tr .thinking i { animation: none; }
+  .tr .thinking i { opacity: 0.6; }
 }
-.tr .answer .who { margin: 0; color: var(--ink-2); }
-.tr .stamp {
-  font: 700 1.05rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 7px 14px 6px;
-  border: 2px solid currentColor; color: var(--v); transform: rotate(-2deg); text-shadow: 0 0 12px var(--v);
-}
-.tr .answer.unknown .stamp { text-shadow: none; }
-.tr .answer .said { color: var(--ink); font: 500 .98rem var(--sans); }
 
-.tr .other { color: var(--ink-2); }
-
-.tr .verdict { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--sans); font-size: .88rem; }
-.tr .verdict .v-text { color: var(--ink-2); flex-basis: 100%; }
-.tr .verdict .v-text b { color: var(--ink); }
-.tr .verdict details { flex-basis: 100%; font-size: .82rem; color: var(--ink-2); }
-.tr .verdict code { font-size: .78rem; }
-.tr .thinking { display: flex; gap: 5px; padding: 8px 2px; }
-.tr .thinking i { width: 8px; height: 3px; background: var(--yellow); animation: tr-dot 1s infinite steps(2); }
-.tr .thinking i:nth-child(2) { animation-delay: .2s; } .tr .thinking i:nth-child(3) { animation-delay: .4s; }
-@keyframes tr-dot { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
-
-/* English: sentences, so the body face and a little more room */
-.tr[data-layer="english"] { font-family: var(--sans); font-size: .95rem; line-height: 1.5; }
-.tr[data-layer="english"] .case li.question { font-weight: 600; }
-
-/* view switch */
-.layers { display: inline-flex; border: 1px solid var(--line-2); flex-wrap: wrap; }
-.layers button { border: 0; background: none; padding: 6px 11px; font: 500 .82rem/1 var(--sans); color: var(--ink-3); cursor: pointer; }
-.layers button:hover { color: var(--ink); }
-.layers button[aria-pressed="true"] { background: var(--yellow); color: #000; }
+/* in the console the case is already in the composer below, so the wire starts at the top */
+.out .tr .case { display: none; }

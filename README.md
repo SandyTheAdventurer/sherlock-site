@@ -19,21 +19,18 @@ The public face of **Holmes** (part of the **Sherlock** project): a 7.4M-paramet
 
 ## The page
 
-One page: the project on the left, the chat with Holmes on the right.
+One showcase page, top to bottom, plus a casebook list and a page per case.
 
 | Part | What it is | Content from |
 |---|---|---|
-| Side panel | **About**, **Roadmap**, **Casebook** and **Store** as tabs, read beside the chat. Drag its edge to resize (300 px up to the window less 420 px for the chat); click the edge, the ‹ button or press `[` to fold it to a spine of the page keys, and click a key to open it again. Width, fold and the last tab are remembered per browser. On phones it is a drawer opened with ☰ | below |
-| About tab (`#about`, key `A`) | the idea, how it works, two evidence charts | `site.json` |
-| Roadmap tab (`#roadmap`, `R`) | each step, its bar, status and evidence | `idea.md` §0 + `overrides.toml` |
-| Casebook tab (`#casebook`, `C`; `#case-57` opens one) | every results section with its verdict; filters; a case opens in the tab | `results.md` via sync |
-| Store tab (`#store`, `S`) | every rule Holmes can look up; click a word to add it to your case | `api/store/` |
-| Chat | Holmes introduces himself and replays a saved case. Visitors write facts and a question; Holmes solves it live through the API, with every lookup and step shown. Each reply reads as plain English by default (`holmes.english.plain_en`; site-side word fixes in `ENGLISH` in `api/holmes_api/solver.py`) and switches to your words, Holmes's words or the model's slot tokens. "New case" clears it | the API; saved cases in `examples.json` when the laptop is off |
-| Buttons above the composer | every saved case, replayed exactly as solved (✓ right and valid; ✗ a slip) | `sync/examples.toml` |
+| Hero (`#try`) | "holmes reasons. he doesn't remember." beside the console: saved cases as pills (marked *wrong* or *slip* where Holmes missed), the trace as a brass wire with each step of a valid trace marked *checks*, and a composer. Online, Holmes solves your case live through the API; offline, saved cases replay exactly. The trace reads as plain English by default (`holmes.english.plain_en`; site-side word fixes in `ENGLISH` in `api/holmes_api/solver.py`) and switches to your words, Holmes's words or the model's slots | the API; `examples.json` (from `sync/examples.toml`) |
+| Every line is checked (`#trace`) | one saved solve in three views, then one where Holmes slips and the referee says so | `examples.json` |
+| The facts live outside him (`#store`) | the reverse-experiment idea, two measured figures, the store-scale chart, and every rule Holmes can look up (click a word to add it to your case) | `site.json`, `roadmap.json`, `api/store/` |
+| Casebook (`#casebook`) | the latest case, then each chapter with its verdict counts | `results.md` via sync |
+| Roadmap (`#roadmap`) | the steps as a path, lit up to the one in progress, with its bar and evidence | `idea.md` §0 + `overrides.toml` |
+| `/casebook/` and `/casebook/N/` | every case by chapter; each case as its own page, readable without JavaScript. Old `#case-N` links forward there | `results.md` via sync |
 
-Tabs are URL hashes, so links can point at a page or a case. `/casebook/N/` also exists as a standalone page (readable without JavaScript); the casebook tab loads its article from there. The tab pages lay out by the panel's width (container queries), not the window's.
-
-The look: colour by source. Signal yellow is Holmes and anything you press, netrunner cyan is only the store, mint and red are only verdicts. Chakra Petch in sentence case for everything read, JetBrains Mono only for Baker (the model's language). Holmes's trace is a deduction wire: lookups and numbered steps on one rail, ending in the verdict's colour. Dark only. Chart series use darker steps of the same hues (`--s1..3` in `global.css`), checked with the dataviz palette validator against the dark surface.
+The look comes from a Hallmark redesign (theme Lumen, night): a violet-black ground, lowercase Instrument Serif heads over Geist, Geist Mono only for Baker and machine readouts, one brass accent (the primary button, focus rings, the trace's wire) and one rose verb in the hero. Tokens live in `site/src/styles/tokens.css`; the stamp at the top of `global.css` records the decisions and waivers. Dark only.
 
 ## Updating the site as Holmes moves on
 

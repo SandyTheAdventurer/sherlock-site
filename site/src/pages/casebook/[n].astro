@@ -1,9 +1,8 @@
 ---
-// A standalone page per results section: shareable and readable without JavaScript. The casebook panel on the main
-// page fetches this page and shows its .case-article inside the overlay.
+// A standalone page per results section: shareable and readable without JavaScript.
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { site, u, VERDICT, type Verdict } from "../../lib";
+import { site, u } from "../../lib";
 
 export async function getStaticPaths() {
   const entries = await getCollection("cases");
@@ -12,37 +11,28 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as any;
 const { Content } = await render(entry);
 const d = entry.data;
-const v = VERDICT[d.verdict as Verdict];
 const chapter = site.chapters.find((c: any) => c.id === d.chapter);
 const i = site.cases.findIndex((c) => c.n === d.n);
 const prev = site.cases[i - 1], next = site.cases[i + 1];
 ---
-<Base title={`Case ${d.n}`} description={d.summary || d.title} back>
-  <main class="page">
-    <article class="case-article">
-      <div class="meta">
-        <span class="no">Case #{String(d.n).padStart(3, "0")}</span>
-        <span class={`chip ${d.verdict}`}>{v.icon} {v.label}</span>
-        {chapter && <span class="muted small">{chapter.title}</span>}
-        {d.date && <time class="muted small" datetime={d.date}>{d.date}</time>}
-      </div>
-      <h1>{d.title}</h1>
-      {d.summary && <p class="sum">{d.summary}</p>}
-      <div class="prose"><Content /></div>
-    </article>
-    <nav class="pager">
-      {prev ? <a href={u(`casebook/${prev.n}/`)}><span>‹ #{prev.n}</span>{prev.title}</a> : <span></span>}
-      {next ? <a class="nx" href={u(`casebook/${next.n}/`)}><span>#{next.n} ›</span>{next.title}</a> : <span></span>}
-    </nav>
+<Base title={`Case ${d.n}`} description={d.summary || d.title}>
+  <main class="case-page">
+    <div class="container">
+      <article class="case-article">
+        <p class="case-meta">
+          <span class="no">case {d.n}</span>
+          <span class={`verdict-word ${d.verdict}`}>{d.verdict}</span>
+          {chapter && <a href={u(`casebook/#${chapter.id}`)}>{chapter.title.toLowerCase()}</a>}
+          {d.date && <time datetime={d.date}>{d.date}</time>}
+        </p>
+        <h1>{d.title}</h1>
+        {d.summary && <p class="sum">{d.summary}</p>}
+        <div class="prose"><Content /></div>
+      </article>
+      <nav class="pager" aria-label="Neighbouring cases">
+        {prev ? <a href={u(`casebook/${prev.n}/`)}><span class="k">previous, case {prev.n}</span><span class="t">{prev.title}</span></a> : <span></span>}
+        {next ? <a class="nx" href={u(`casebook/${next.n}/`)}><span class="k">next, case {next.n}</span><span class="t">{next.title}</span></a> : <span></span>}
+      </nav>
+    </div>
   </main>
 </Base>
-
-<style>
-  .page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
-  .pager { display: grid; gap: 10px; margin-top: 48px; }
-  @media (min-width: 720px) { .pager { grid-template-columns: 1fr 1fr; } }
-  .pager a { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; clip-path: var(--chamfer-sm); }
-  .pager a span { font: 500 var(--t-1) var(--sans); color: var(--yellow); }
-  .pager a.nx { text-align: right; }
-  .pager a:hover { border-color: var(--yellow-dim); }
-</style>
