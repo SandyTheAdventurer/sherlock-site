@@ -1,35 +1,10 @@
 ---
-// Every results section, by chapter: the casebook in full.
-import Base from "../../layouts/Base.astro";
-import { site, u } from "../../lib";
-const v = site.verdicts;
-const WORD: Record<string, string> = { pass: "Passed", fail: "Failed", mixed: "Mixed", finding: "Finding" };
+// The experiment log moved under Results; old links land there.
+import { u } from "../../lib";
+const to = u("results/experiments/");
 ---
-<Base title="Casebook" page="casebook" description={`All ${site.cases.length} experiments behind ${site.model_name}, failures included.`}>
-  <main id="main" class="page">
-    <header class="container page-head">
-      <h1>{site.cases.length} experiments, as they landed.</h1>
-      <p class="lead">{v.pass} passed, {v.fail} failed, {v.mixed} mixed, {v.finding} findings. Every one is the research log’s own write-up.</p>
-      <nav class="subnav" aria-label="Chapters">{site.chapters.map((ch: any) => <a href={`#${ch.id}`}>{ch.title}</a>)}</nav>
-    </header>
-    {site.chapters.slice().reverse().map((ch: any) => (
-      <section class="container block chapter" id={ch.id} aria-labelledby={`h-${ch.id}`}>
-        <div class="block-head">
-          <h2 id={`h-${ch.id}`}>{ch.title}</h2>
-          <p>{ch.blurb}</p>
-        </div>
-        <ol class="rows">
-          {site.cases.filter((c) => c.chapter === ch.id).reverse().map((c) => (
-            <li>
-              <a href={u(`casebook/${c.n}/`)}>
-                <span class="ln">{c.n}</span>
-                <span class="row-main"><span class="row-t">{c.title}</span><span class="row-s">{c.summary}</span></span>
-                <span class={`vword ${c.verdict}`}>{WORD[c.verdict]}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-    ))}
-  </main>
-</Base>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moved: experiments</title><meta http-equiv="refresh" content={`0; url=${to}`} /><link rel="canonical" href={to} />
+<style>body { font-family: system-ui, sans-serif; padding: 16px; }</style></head>
+<body><p>The experiments moved to <a href={to}>Results, experiments</a>.</p></body></html>

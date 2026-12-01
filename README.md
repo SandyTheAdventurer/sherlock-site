@@ -24,11 +24,10 @@ Several pages, each with one job. A top bar links them all, with a light/dark to
 
 | Route | What it is | Content from |
 |---|---|---|
-| `/` | The intro: one line on what Holmes is, a saved solve replaying line by line (with a pause button), the way into the chat, and the other pages | `examples.json` (`hero = true` cases) |
-| `/chat/` | The chat: one running thread. Write in **English** or the **case grammar** (a toggle). English is read against the store's own English (`phrases.json`, from `plain_en`), so it understands store words, new kinds ("Rex is a dragon") and words a case's own rule brings ("Every dragon breathes fire"); anything else gets a message naming the sentence. Each user message shows what Holmes was actually given. Each answer opens its full trace in a side panel, in four layers (English, your words, Holmes's words, slots). While the laptop is off, the composer is disabled and says "Holmes is offline right now." | the API |
+| `/` | The intro: one line on what Holmes is, a saved solve replaying line by line (with a pause button), the way into the chat, and the other pages (How it works, Roadmap, Results, Store) | `examples.json` (`hero = true` cases) |
+| `/chat/` | The chat, with the **casebook** beside it: the saved cases (`sync/examples.toml`), each replayed into the thread exactly as Holmes solved it, wrong answers included, and working while the laptop is off. One running thread. Write in **English** or the **case grammar** (a toggle). English is read against the store's own English (`phrases.json`, from `plain_en`), so it understands store words, new kinds ("Rex is a dragon") and words a case's own rule brings ("Every dragon breathes fire"); anything else gets a message naming the sentence. Each user message shows what Holmes was actually given. Each answer opens its full trace in a side panel, in four layers (English, your words, Holmes's words, slots). While the laptop is off, the composer is disabled and says "Holmes is offline right now." | the API |
 | `/how-it-works/` | The reverse experiment, the path a case takes, one solve in all four layers, the referee catching a real slip, the store (and the store-scale chart), how he learned, and how to write a case | `examples.json`, `site.json` |
-| `/results/` | The latest model against every bar, training curves, comparisons, model cards; `/results/failures/` and `/results/models/<id>/` | `results.json` (tables copied from results.md, picked in `sync/results.toml`) |
-| `/casebook/`, `/casebook/N/` | Every experiment by chapter, newest first; a page per case, readable without JavaScript | `results.md` via sync |
+| `/results/` | The latest model against every bar, training curves, comparisons, the newest experiments, model cards; `/results/failures/`, `/results/models/<id>/`, and `/results/experiments/` with a page per experiment (`/results/experiments/N/`, readable without JavaScript). Old `/casebook/N/` links forward there | `results.json` (tables copied from results.md, picked in `sync/results.toml`); `results.md` via sync |
 | `/roadmap/` | Release 1's steps as a path, then Release 2's plan | `idea.md`'s two step tables + `overrides.toml` |
 | `/store/` | Every rule, searchable by shelf; "Use in chat" sends a rule to the chat composer | `api/store/` |
 
@@ -46,7 +45,7 @@ cd site && npm run build         # or commit and push: the Pages workflow builds
 
 The pin is the publishing decision: nothing in `~/sherlock` reaches the site until it is pushed and the submodule is moved to it. Code (`holmes/`) for the API and the Docker image comes from the pinned commit too. Checkpoints don't: `runs/` is git-ignored, so they come from `~/sherlock/runs` (`HOLMES_RUNS`). The Pages workflow doesn't check out the submodule; it builds from the committed `site/src/data` and `site/src/content`, so CI never needs access to the private repo.
 
-What sync does automatically: new results sections become casebook pages with a verdict (from the title's PASS/FAIL wording), a date (from git) and a summary (the section's numbered findings). New sections go into the last chapter.
+What sync does automatically: new results sections become experiment pages with a verdict (from the title's PASS/FAIL wording), a date (from git) and a summary (the section's numbered findings). New sections go into the last chapter.
 
 What stays by hand, in `sync/overrides.toml`:
 - **Roadmap status** (`[roadmap."4"] status = "active"`), and the cases that decided it.
@@ -57,7 +56,7 @@ What stays by hand, in `sync/overrides.toml`:
 
 **Results pages** are picked in `sync/results.toml`: each benchmark, curve, failure table and model card names a results section and the position of a table in it (0 = first), with the start of its caption; sync copies the table from the pinned results.md and stops if the caption no longer matches, so a moved table can't show the wrong numbers. Model card facts are transcribed there, each from the section it cites.
 
-Example cases for the intro's replay live in `sync/examples.toml`. Every one is shown as Holmes solved it, wrong answers and invalid traces included.
+Saved cases for the chat's casebook and the intro's replay live in `sync/examples.toml`. Every one is shown as Holmes solved it, wrong answers and invalid traces included.
 
 ## The store
 

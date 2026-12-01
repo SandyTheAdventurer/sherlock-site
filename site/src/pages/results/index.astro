@@ -19,13 +19,14 @@ const [lead, ...rest] = R.benchmarks;
         <a href="#compare">Comparisons</a>
         <a href={u("results/failures/")}>Failure analysis</a>
         <a href="#models">Model cards</a>
+        <a href={u("results/experiments/")}>All {site.cases.length} experiments</a>
       </nav>
     </header>
 
     <section class="container block" id="bars" aria-labelledby="bars-h">
       <div class="block-head">
         <h2 id="bars-h">{lead.title}</h2>
-        <p>{lead.note} From <a href={u(`casebook/${lead.section}/`)}>case {lead.section}</a>.</p>
+        <p>{lead.note} From <a href={u(`results/experiments/${lead.section}/`)}>experiment {lead.section}</a>.</p>
       </div>
       <DataTable head={lead.head} rows={lead.rows} caption={lead.title} mark={lead.head.length - 1} />
     </section>
@@ -39,7 +40,7 @@ const [lead, ...rest] = R.benchmarks;
         {R.curves.map((c: any) => (
           <article class="curve">
             <h3>{c.title}</h3>
-            <p class="small">{c.note} <a href={u(`casebook/${c.section}/`)}>Case {c.section}</a>.</p>
+            <p class="small">{c.note} <a href={u(`results/experiments/${c.section}/`)}>Experiment {c.section}</a>.</p>
             <LineChart x={c.x} series={c.series} y={c.y} title={c.title} />
           </article>
         ))}
@@ -55,11 +56,30 @@ const [lead, ...rest] = R.benchmarks;
         {rest.map((b: any) => (
           <article class="tbl">
             <h3>{b.title}</h3>
-            <p class="small">{b.note} <a href={u(`casebook/${b.section}/`)}>Case {b.section}</a>.</p>
+            <p class="small">{b.note} <a href={u(`results/experiments/${b.section}/`)}>Experiment {b.section}</a>.</p>
             <DataTable head={b.head} rows={b.rows} caption={b.title} />
           </article>
         ))}
       </div>
+    </section>
+
+    <section class="container block" id="experiments" aria-labelledby="exp-h">
+      <div class="block-head">
+        <h2 id="exp-h">Every experiment, as it landed</h2>
+        <p>{site.cases.length} write-ups from the research log: {site.verdicts.pass} passed, {site.verdicts.fail} failed, {site.verdicts.mixed} mixed, {site.verdicts.finding} findings. The newest first.</p>
+      </div>
+      <ol class="rows">
+        {site.cases.slice(-5).reverse().map((c) => (
+          <li>
+            <a href={u(`results/experiments/${c.n}/`)}>
+              <span class="ln">{c.n}</span>
+              <span class="row-main"><span class="row-t">{c.title}</span><span class="row-s">{c.summary}</span></span>
+              <span class={`vword ${c.verdict}`}>{({ pass: "Passed", fail: "Failed", mixed: "Mixed", finding: "Finding" } as Record<string, string>)[c.verdict]}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="more-link"><a class="btn btn--secondary" href={u("results/experiments/")}>All {site.cases.length} experiments</a></p>
     </section>
 
     <section class="container block" id="failures" aria-labelledby="fail-h">
@@ -81,7 +101,7 @@ const [lead, ...rest] = R.benchmarks;
             <a class="card" href={u(`results/models/${m.id}/`)}>
               <span class="card-nm">{m.name}</span>
               <span class="card-role">{m.role}</span>
-              <span class="card-meta">{m.facts[0][1]}, case {m.sections.join(", ")}</span>
+              <span class="card-meta">{m.facts[0][1]}, experiment {m.sections.join(", ")}</span>
             </a>
           </li>
         ))}

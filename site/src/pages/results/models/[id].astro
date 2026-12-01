@@ -25,7 +25,7 @@ const others = (results as any).models.filter((x: any) => x.id !== m.id);
         <dl class="facts">
           <div><dt>Run</dt><dd><code>{m.run}</code></dd></div>
           {m.facts.map(([k, v]: [string, string]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-          <div><dt>Written up in</dt><dd>{m.sections.map((n: number, i: number) => <>{i > 0 && ", "}<a href={u(`casebook/${n}/`)}>case {n}</a></>)}</dd></div>
+          <div><dt>Written up in</dt><dd>{m.sections.map((n: number, i: number) => <>{i > 0 && ", "}<a href={u(`results/experiments/${n}/`)}>experiment {n}</a></>)}</dd></div>
         </dl>
         <div class="weak">
           <h3>Weak spot</h3>
@@ -34,7 +34,7 @@ const others = (results as any).models.filter((x: any) => x.id !== m.id);
       </section>
       <section aria-labelledby="scores-h" class="card-scores">
         <h2 id="scores-h">How it scored</h2>
-        <p class="small">{t.section_title}. From <a href={u(`casebook/${t.section}/`)}>case {t.section}</a>.</p>
+        <p class="small">{t.section_title}. From <a href={u(`results/experiments/${t.section}/`)}>experiment {t.section}</a>.</p>
         <DataTable head={t.head} rows={t.rows} caption={`${m.name}: scores`} />
       </section>
     </div>

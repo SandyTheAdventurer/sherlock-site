@@ -2,18 +2,43 @@
 // The chat: one running thread of cases and answers. Each answer opens its full trace in the side panel.
 // English by default (read against the store's own English), or the case grammar, as the visitor picks.
 import Base from "../../layouts/Base.astro";
+import examples from "../../data/examples.json";
 import { API, u } from "../../lib";
+// The casebook: the saved cases, each as Holmes really solved it (wrong answers and failed checks included).
+const cases = (examples as any[]).map((e, i) => ({ i, title: e.title, blurb: e.blurb,
+  mark: e.answer !== e.truth ? "Wrong answer" : e.valid ? "Right, every line checks" : "Right, but a line fails",
+  cls: e.answer !== e.truth ? "bad" : e.valid ? "ok" : "slip" }));
 ---
 <Base title="Chat" page="chat" app description="Bring Holmes a case in plain English or in his case grammar, and open every checked step of his answer.">
   <main id="main" class="chat" data-api={API}>
+    <aside class="casebook" id="casebook" aria-labelledby="cb-h">
+      <div class="cb-head">
+        <h2 id="cb-h">Casebook</h2>
+        <p>Saved cases, exactly as Holmes solved them. They replay even while he is offline.</p>
+      </div>
+      <ol class="cb-list">
+        {cases.map((c) => (
+          <li>
+            <button type="button" class="cb-case" data-case={c.i}>
+              <span class="cb-t">{c.title}</span>
+              <span class="cb-b">{c.blurb}</span>
+              <span class={`cb-m ${c.cls}`}>{c.mark}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </aside>
     <div class="chat-col">
-      <p class="status" id="status" data-state="checking" role="status">Checking whether Holmes is awake…</p>
+      <div class="chat-top">
+        <button type="button" class="btn btn--secondary btn--sm cb-toggle" id="cb-toggle" aria-controls="casebook" aria-expanded="false">Casebook</button>
+        <p class="status" id="status" data-state="checking" role="status">Checking whether Holmes is awake…</p>
+      </div>
 
       <ol class="thread" id="thread" aria-live="polite" aria-label="Conversation">
         <li class="empty" id="empty">
           <h1>Bring Holmes a case.</h1>
           <p>A few facts and one yes-or-no question. He answers, and every line of his reasoning opens beside the chat, checked by a referee.</p>
-          <p class="empty-more">New here? <a href={u("how-it-works/#write")}>How to write a case</a>.</p>
+          <p class="empty-more">Or open a saved case from the casebook. New here? <a href={u("how-it-works/#write")}>How to write a case</a>.</p>
         </li>
       </ol>
 
@@ -52,6 +77,7 @@ import { API, u } from "../../lib";
       <div class="panel-body" id="panel-body"></div>
     </aside>
   </main>
+  <script type="application/json" id="cases-data" set:html={JSON.stringify(examples)} />
   <script>
     import "../../scripts/chat";
   </script>

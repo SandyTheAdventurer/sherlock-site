@@ -142,7 +142,7 @@ async function ask(text: string, parsed: Parsed) {
   }
 }
 
-function answer(li: HTMLLIElement, sol: Solution) {
+function answer(li: HTMLLIElement, sol: Solution, saved = "") {
   const i = solved.push(sol) - 1;
   const right = sol.answer === sol.truth;
   const said = SAY[sol.answer ?? ""] ?? "No answer.";
@@ -155,12 +155,39 @@ function answer(li: HTMLLIElement, sol: Solution) {
         <li class="${right ? "ok" : "bad"}">${right ? "Right answer" : `Wrong: the referee derives ${esc(SAY[sol.truth] ?? sol.truth)}`}</li>
         <li class="${sol.valid ? "ok" : "bad"}">${sol.valid ? "Every line checks" : "A line fails the check"}</li>
       </ul>
-      <p class="facts">${plural(n("step"), "step")}, ${plural(n("ask"), "lookup")}${sol.ms ? `, ${sol.ms} ms` : ""}</p>
+      <p class="facts">${saved ? `${esc(saved)}: ` : ""}${plural(n("step"), "step")}, ${plural(n("ask"), "lookup")}${sol.ms ? `, ${sol.ms} ms` : ""}</p>
       <button type="button" class="btn btn--secondary btn--sm" data-open="${i}" aria-controls="panel" aria-expanded="false">Show his reasoning</button>
     </div>`;
   li.dataset.sol = String(i);
   open(i);
+  li.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
+
+// ------------------------------------------------------------ the casebook: saved solves, replayed into the thread
+type Saved = Solution & { title: string };
+const cases: Saved[] = JSON.parse($("#cases-data")?.textContent || "[]");
+const casebook = $("#casebook")!;
+const cbToggle = $<HTMLButtonElement>("#cb-toggle")!;
+function replay(i: number) {
+  const c = cases[i];
+  if (!c) return;
+  const said = c.case_lines.map((l) => l.english || l.words).join(" ");
+  const grammar = c.case_lines.map((l) => l.words).join("\n");
+  add(`<p class="from-cb">From the casebook: ${esc(c.title)}</p><div class="msg">${esc(said)}</div><p class="read-as"><span>Read as</span><code class="baker">${esc(grammar)}</code></p>`, "you");
+  const li = add("", "holmes");
+  answer(li, c, `Saved solve by ${(c.model || "").replace("runs/", "")}`);
+  $$<HTMLButtonElement>(".cb-case").forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.case) === i)));
+  setDrawer(false);
+}
+function setDrawer(on: boolean) {
+  casebook.classList.toggle("open", on);
+  cbToggle.setAttribute("aria-expanded", String(on));
+}
+casebook.addEventListener("click", (e) => {
+  const b = (e.target as Element).closest<HTMLButtonElement>(".cb-case");
+  if (b) replay(Number(b.dataset.case));
+});
+cbToggle.addEventListener("click", () => setDrawer(!casebook.classList.contains("open")));
 
 // ------------------------------------------------------------ the side panel
 function draw() {
@@ -195,7 +222,11 @@ thread.addEventListener("click", (e) => {
   if (i === openAt && !panel.hidden) close(); else { open(i); $("#panel-close")?.focus(); }
 });
 $("#panel-close")?.addEventListener("click", close);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (casebook.classList.contains("open")) { setDrawer(false); cbToggle.focus(); }
+  else if (!panel.hidden) close();
+});
 $$<HTMLButtonElement>("[data-layer]").forEach((b) => b.addEventListener("click", () => {
   layer = b.dataset.layer as Layer;
   $$<HTMLButtonElement>("[data-layer]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

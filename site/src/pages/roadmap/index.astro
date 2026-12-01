@@ -30,7 +30,7 @@ const passed = steps.filter((s) => kind(s) === "done").length;
             </div>
             {(s.note || s.what) && <p>{s.note || s.what}</p>}
             {s.bar && <p class="bar-line"><span>Done when</span> {s.bar}</p>}
-            {s.cases?.length > 0 && <p class="ev">Evidence: {s.cases.map((n: number, j: number) => <>{j > 0 && ", "}<a href={u(`casebook/${n}/`)}>case {n}</a></>)}</p>}
+            {s.cases?.length > 0 && <p class="ev">Evidence: {s.cases.map((n: number, j: number) => <>{j > 0 && ", "}<a href={u(`results/experiments/${n}/`)}>experiment {n}</a></>)}</p>}
           </li>
         ))}
       </ol>

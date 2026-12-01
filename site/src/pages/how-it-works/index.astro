@@ -101,8 +101,8 @@ const series = [
         <p>Rules sit on shelves Holmes looks up. Edit a rule and he follows the edit; hold a whole shelf out of training and he still uses it.</p>
       </div>
       <div class="figs">
-        <p class="fig"><span class="fig-n">99.8%</span><span>of edited rules followed: change the shelf and his answer changes with it.</span><a href={u("casebook/29/")}>Case 29</a></p>
-        <p class="fig"><span class="fig-n">96.1%</span><span>on a shelf held out of training, against 99.5% on the shelves he trained with.</span><a href={u("casebook/29/")}>Case 29</a></p>
+        <p class="fig"><span class="fig-n">99.8%</span><span>of edited rules followed: change the shelf and his answer changes with it.</span><a href={u("results/experiments/29/")}>Experiment 29</a></p>
+        <p class="fig"><span class="fig-n">96.1%</span><span>on a shelf held out of training, against 99.5% on the shelves he trained with.</span><a href={u("results/experiments/29/")}>Experiment 29</a></p>
       </div>
       <figure class="chart wide">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`As the store grows from ${c.lines[0]} to ${c.lines[last].toLocaleString("en")} rules, held-out accuracy falls from ${c.held[0]}% to ${c.held[last]}%, near chance at ${c.chance}%, because the needed rule is returned only ${c.recall[last]}% of the time.`}>
@@ -140,7 +140,7 @@ const series = [
       <ol class="learn">
         <li><b>Generated cases</b><span>Millions of small cases with known answers, from a case generator called Moriarty.</span></li>
         <li><b>Traces, not answers</b><span>Trained to write every step, he learns; trained on answers alone, the same model stays at chance. <a href={u("results/#bars")}>See the first result</a>.</span></li>
-        <li><b>Bars fixed first</b><span>Each step of the roadmap has a pass mark set before training starts. Misses are written up as failures. <a href={u("casebook/")}>The casebook</a>.</span></li>
+        <li><b>Bars fixed first</b><span>Each step of the roadmap has a pass mark set before training starts. Misses are written up as failures. <a href={u("results/experiments/")}>Every experiment</a>.</span></li>
       </ol>
     </section>
 

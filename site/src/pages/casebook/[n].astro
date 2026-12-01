@@ -1,35 +1,13 @@
 ---
-// A page per results section: shareable and readable without JavaScript.
-import { getCollection, render } from "astro:content";
-import Base from "../../layouts/Base.astro";
+// Old /casebook/N/ links forward to the experiment's new page.
 import { site, u } from "../../lib";
-
-export async function getStaticPaths() {
-  const entries = await getCollection("cases");
-  return entries.map((entry: any) => ({ params: { n: String(entry.data.n) }, props: { entry } }));
+export function getStaticPaths() {
+  return site.cases.map((c) => ({ params: { n: String(c.n) } }));
 }
-const { entry } = Astro.props as any;
-const { Content } = await render(entry);
-const d = entry.data;
-const chapter = site.chapters.find((c: any) => c.id === d.chapter);
-const i = site.cases.findIndex((c) => c.n === d.n);
-const prev = site.cases[i - 1], next = site.cases[i + 1];
-const WORD: Record<string, string> = { pass: "Passed", fail: "Failed", mixed: "Mixed", finding: "Finding" };
+const to = u(`results/experiments/${Astro.params.n}/`);
 ---
-<Base title={`Case ${d.n}`} page="casebook" description={d.summary || d.title}>
-  <main id="main" class="page">
-    <article class="container case">
-      <header class="page-head">
-        <p class="crumbs"><a href={u("casebook/")}>Casebook</a>{chapter && <>, <a href={u(`casebook/#${chapter.id}`)}>{chapter.title}</a></>}</p>
-        <p class="case-meta"><span class="ln">Case {d.n}</span><span class={`vword ${d.verdict}`}>{WORD[d.verdict]}</span>{d.date && <time datetime={d.date}>{d.date}</time>}</p>
-        <h1>{d.title}</h1>
-        {d.summary && <p class="lead">{d.summary}</p>}
-      </header>
-      <div class="prose"><Content /></div>
-    </article>
-    <nav class="container pager" aria-label="Neighbouring cases">
-      {prev ? <a href={u(`casebook/${prev.n}/`)}><span class="k">Previous, case {prev.n}</span><span class="t">{prev.title}</span></a> : <span></span>}
-      {next ? <a class="nx" href={u(`casebook/${next.n}/`)}><span class="k">Next, case {next.n}</span><span class="t">{next.title}</span></a> : <span></span>}
-    </nav>
-  </main>
-</Base>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moved: experiment {Astro.params.n}</title><meta http-equiv="refresh" content={`0; url=${to}`} /><link rel="canonical" href={to} />
+<style>body { font-family: system-ui, sans-serif; padding: 16px; }</style></head>
+<body><p>Experiment {Astro.params.n} moved to <a href={to}>its new page</a>.</p></body></html>

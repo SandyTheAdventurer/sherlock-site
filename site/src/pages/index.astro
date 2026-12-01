@@ -22,9 +22,8 @@ const model = (first.model || "").replace("runs/", "");
 
 const pages = [
   { href: "how-it-works/", name: "How it works", fact: `Baker, the referee and the store: why a ${paramsShort} model can show every step.` },
-  { href: "results/", name: "Results", fact: `The latest model, ${latest.name}, against every bar. Training curves, model cards and failures.` },
-  { href: "casebook/", name: "Casebook", fact: `${site.cases.length} experiments as they landed: ${v.pass} passed, ${v.fail} failed, ${v.mixed} mixed, ${v.finding} findings.` },
   { href: "roadmap/", name: "Roadmap", fact: `Now: ${String(now?.name ?? "").replace(/\s*\(Release 1\)/, "").toLowerCase()}. Release 2 is planned in full.` },
+  { href: "results/", name: "Results", fact: `${latest.name} against every bar, model cards, and all ${site.cases.length} experiments: ${v.pass} passed, ${v.fail} failed, ${v.mixed} mixed.` },
   { href: "store/", name: "Store", fact: `${rules} rules on ${shelves} shelves. Every one is a line he can look up.` },
 ];
 ---

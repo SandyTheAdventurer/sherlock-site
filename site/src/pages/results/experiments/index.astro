@@ -1,0 +1,36 @@
+---
+// Every results section, by chapter: the research log in full.
+import Base from "../../../layouts/Base.astro";
+import { site, u } from "../../../lib";
+const v = site.verdicts;
+const WORD: Record<string, string> = { pass: "Passed", fail: "Failed", mixed: "Mixed", finding: "Finding" };
+---
+<Base title="Experiments" page="results" description={`All ${site.cases.length} experiments behind ${site.model_name}, failures included.`}>
+  <main id="main" class="page">
+    <header class="container page-head">
+      <p class="crumbs"><a href={u("results/")}>Results</a></p>
+      <h1>{site.cases.length} experiments, as they landed.</h1>
+      <p class="lead">{v.pass} passed, {v.fail} failed, {v.mixed} mixed, {v.finding} findings. Every one is the research log’s own write-up.</p>
+      <nav class="subnav" aria-label="Chapters">{site.chapters.map((ch: any) => <a href={`#${ch.id}`}>{ch.title}</a>)}</nav>
+    </header>
+    {site.chapters.slice().reverse().map((ch: any) => (
+      <section class="container block chapter" id={ch.id} aria-labelledby={`h-${ch.id}`}>
+        <div class="block-head">
+          <h2 id={`h-${ch.id}`}>{ch.title}</h2>
+          <p>{ch.blurb}</p>
+        </div>
+        <ol class="rows">
+          {site.cases.filter((c) => c.chapter === ch.id).reverse().map((c) => (
+            <li>
+              <a href={u(`results/experiments/${c.n}/`)}>
+                <span class="ln">{c.n}</span>
+                <span class="row-main"><span class="row-t">{c.title}</span><span class="row-s">{c.summary}</span></span>
+                <span class={`vword ${c.verdict}`}>{WORD[c.verdict]}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</Base>
